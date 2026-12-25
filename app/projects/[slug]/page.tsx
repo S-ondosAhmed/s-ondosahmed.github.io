@@ -43,19 +43,43 @@ export default async function Detail(props: Props) {
       <h1>{p.title}</h1>
       <p className="lead">{p.summary}</p>
       <div className="tools">{p.tools}</div>
-      <figure>
-        {p.slug === "analog-ic" ? <Ota /> : <Art p={p} />}
-        <figcaption>
-          Conceptual illustration ·{" "}
-          {p.slug === "analog-ic"
-            ? "Example five-transistor OTA with a differential input pair and current mirror. The original simulation schematic is not shown."
-            : p.figure}
-        </figcaption>
-      </figure>
+      {p.slug === "soda-controller" ? (
+        <MockScreen p={p} />
+      ) : (
+        <figure>
+          {p.slug === "analog-ic" ? <Ota /> : <Art p={p} />}
+          <figcaption>
+            Conceptual illustration ·{" "}
+            {p.slug === "analog-ic"
+              ? "Example five-transistor OTA with a differential input pair and current mirror. The original simulation schematic is not shown."
+              : p.figure}
+          </figcaption>
+        </figure>
+      )}
+      {p.slug === "analog-ic" && (
+        <section className="row">
+          <h2>How an OTA works</h2>
+          <div>
+            <p className="equation">Iout ≈ gm × (Vin+ − Vin−)</p>
+            <p>
+              For small signals around the bias point, the OTA converts a
+              voltage difference into a current. Its transconductance, gm, is
+              measured in siemens (A/V). The{" "}
+              <Link className="underline" href="/#amplifier">
+                voltage amplifier model
+              </Link>{" "}
+              instead scales voltage by a dimensionless ratio.
+            </p>
+          </div>
+        </section>
+      )}
       {[
-        ["Overview", p.objective],
+        ["Objective", p.objective],
         ["My contribution", p.role],
-        ["Design & implementation", p.approach + " " + p.analysis],
+        [
+          p.slug === "radar" ? "Signal analysis" : "Approach",
+          p.approach + " " + p.analysis,
+        ],
       ].map(([label, copy]) => (
         <section className="row" key={label}>
           <h2>{label}</h2>
@@ -63,10 +87,14 @@ export default async function Detail(props: Props) {
         </section>
       ))}
       <section className="row">
-        <h2>Results &amp; verification</h2>
+        <h2>
+          {p.slug === "radar" || p.slug === "aleef"
+            ? "Outcome"
+            : "Results & checks"}
+        </h2>
         <p>{p.result}</p>
       </section>
-      <MockScreen p={p} />
+      {p.slug !== "soda-controller" && <MockScreen p={p} />}
       <section className="row">
         <h2>Engineering lesson</h2>
         <p>{p.lesson}</p>
@@ -80,7 +108,7 @@ export default async function Detail(props: Props) {
               href={"/projects/" + r.slug}
               key={r.slug}
             >
-              {r.title} ↗
+              {r.title} ↗<span className="related-tools">{r.tools}</span>
             </Link>
           ))}
         </div>

@@ -1,5 +1,9 @@
 # Sondos Ahmed · Engineering portfolio
 
+[Portfolio](https://s-ondosahmed.github.io/) · [Projects](https://s-ondosahmed.github.io/projects/)
+
+![Homepage including the interactive amplifier](public/portfolio-preview.jpg)
+
 A statically generated Next.js App Router portfolio with strict TypeScript, Tailwind CSS v4, local fonts via next/font, Lucide, Motion and original SVG figures. No server secrets, CMS, analytics, external font calls or database are required.
 
 ## Local development
@@ -21,6 +25,12 @@ npm start
 ```
 
 ## GitHub Pages
+
+For automatic publishing, choose GitHub Actions in Settings → Pages and allow the source branch to deploy to the github-pages environment. The workflow in .github/workflows/publish.yml builds, checks and publishes each push to source directly. It leaves main as the last manually exported snapshot. Use one publishing method at a time.
+
+To refresh the repository banner, run `node qa/banner.cjs` with the production server running at localhost:3000 before exporting. The public folder includes both the banner and the release README, so each export preserves them.
+
+### Manual branch publishing
 
 This repository has two branches. Edit the Next.js app on **source**. The default **main** branch is a static website served from its root by GitHub Pages. Under Settings → Pages, select Deploy from a branch, main, /(root). The public origin is https://s-ondosahmed.github.io/.
 

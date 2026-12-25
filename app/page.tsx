@@ -42,8 +42,9 @@ export default function Home() {
           <h1>Sondos Ahmed</h1>
           <div className="role">{degree} Student</div>
           <p>
-            I design CMOS amplifiers in Cadence Virtuoso, simulate BJT audio
-            circuits and verify digital controllers in Verilog.
+            I explore semiconductor physics through circuit design, from a CMOS
+            amplifier in Cadence Virtuoso to a BJT speaker driver. I also build
+            and test digital controllers in Verilog.
           </p>
           <div className="academic">
             {education.school}
@@ -83,8 +84,8 @@ export default function Home() {
           </Link>
         </div>
         <p className="caption">
-          Conceptual illustrations · Open a project for the design and
-          verification details.
+          Each case study pairs a conceptual illustration with my design
+          decisions and checks.
         </p>
         <div className="cards">
           {projects.slice(0, 4).map((p) => (

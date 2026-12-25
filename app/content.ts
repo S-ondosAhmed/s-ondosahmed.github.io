@@ -41,16 +41,16 @@ export const projects: Project[] = [
     category: "Electronics",
     tools: "Cadence Virtuoso · CMOS",
     summary:
-      "I compared a CMOS operational transconductance amplifier’s DC operating point and AC response with theoretical predictions.",
+      "I designed a CMOS operational transconductance amplifier (OTA) and compared its simulated response with hand calculations.",
     objective:
-      "Evaluate how an OTA converts a differential input voltage into an output current, and check the conditions under which it operates as intended.",
-    role: "I designed the operational transconductance amplifier (OTA) in Cadence Virtuoso, established its bias conditions and simulated its small-signal response.",
+      "Find the input range over which the OTA can amplify small differential signals while keeping its transistors in saturation.",
+    role: "I built the schematic in Cadence Virtuoso, set the bias conditions and ran DC and AC simulations.",
     approach:
-      "I separated the operating-point checks from the frequency response. Small-signal analysis depends on the bias conditions established at DC.",
+      "At DC, I checked transistor saturation, power consumption and the input common-mode range (ICMR).",
     analysis:
-      "I checked transistor saturation and the input common-mode range, then evaluated gain, gain-bandwidth product, phase margin and power consumption.",
+      "I then used the AC response to evaluate gain, gain-bandwidth product and phase margin.",
     result:
-      "I compared calculated and simulated performance, verified transistor saturation and checked the input common-mode range (ICMR). The comparison covered gain, bandwidth, stability and power consumption.",
+      "I verified saturation at the operating point and compared the simulated gain, bandwidth, stability and power consumption with theoretical predictions.",
     figure: "Integrated circuit package and signal connections",
   },
   {
@@ -67,11 +67,10 @@ export const projects: Project[] = [
       "Combine voltage amplification with sufficient output current for a speaker.",
     role: "I designed the amplifier stages, analyzed voltage and current gain, and developed a regulated 12 V DC supply.",
     approach:
-      "I studied common-emitter stages for voltage gain and a common-emitter / common-collector combination for driving the load. A common collector buffers the signal while providing current gain.",
-    analysis:
-      "I calculated the gains and simulated the circuit in LTspice and Proteus. The power supply provided a regulated DC source for the amplifier.",
+      "I studied common-emitter stages for voltage gain, then examined how a common-collector buffer could supply current to the speaker.",
+    analysis: "I simulated the multistage circuit in LTspice and Proteus.",
     result:
-      "I compared the voltage and current gains in LTspice and Proteus with my calculations. The amplifier drove a speaker with stable amplification.",
+      "I checked simulated voltage and current gain against my calculations. The amplifier drove a speaker with stable amplification.",
     figure:
       "BJT amplification stage and speaker, with bias and supply details omitted",
   },
@@ -93,7 +92,7 @@ export const projects: Project[] = [
     analysis:
       "I implemented clocked state transitions, conditional outputs and reset logic to return the controller to its starting state.",
     result:
-      "I used ModelSim and Quartus to verify the controller against different coin sequences. The testbench made it possible to inspect the order of state changes and outputs.",
+      "I used the testbench in ModelSim to check when the controller dispensed a drink and returned change for different coin sequences.",
     figure: "Transaction states from idle through payment to dispensing",
   },
   {
@@ -114,7 +113,7 @@ export const projects: Project[] = [
     analysis:
       "I examined how convolving an echo with a time-reversed, complex-conjugated copy of the transmitted waveform produces a narrow peak at the matching delay.",
     result:
-      "The presentation linked pulse compression and frequency analysis to Earth observation. Sentinel-1 illustrated the application of these methods to satellite imaging.",
+      "My presentation used Sentinel-1 to explain how the timing of compressed echoes maps to target range in an Earth observation image.",
     figure: "Radar satellite and illuminated ground swath",
   },
   {
@@ -131,9 +130,9 @@ export const projects: Project[] = [
       "Identify trends that could inform the selection of efficient, cost-effective solar panels.",
     role: "I prepared large performance datasets, analyzed correlations and created MATLAB visualizations.",
     approach:
-      "I cleaned the performance records before comparing trends in energy output and panel efficiency.",
+      "I cleaned the records and plotted panel efficiency alongside energy output.",
     analysis:
-      "I examined associations between performance variables and panel efficiency and visualized the comparisons in MATLAB.",
+      "I then used correlation analysis to examine how other variables tracked efficiency.",
     result:
       "The MATLAB visualizations helped identify high-performing panels. Correlation showed which variables moved together, without establishing causation.",
     figure: "Solar cells arranged in a photovoltaic module",

@@ -26,7 +26,7 @@ const examples: Record<string, [string, string]> = {
   ],
   "soda-controller": [
     "Controller testbench",
-    "Try a transaction with a sample price of three credits. This teaching model is independent of the original Verilog.",
+    "Illustrative state transitions. Reset clears the balance from any state. Credit values are examples, independent of the original Verilog.",
   ],
   radar: [
     "Pulse compression",

@@ -115,8 +115,8 @@ export function Filters({
 }
 const notes = [
   "Input peak is the largest voltage above zero.",
-  "Gain scales voltage without changing frequency.",
-  "Output peak equals input peak × gain, up to any limit.",
+  "Voltage gain is a ratio (V/V). It changes amplitude, preserving frequency in linear operation.",
+  "Real amplifiers have limited output swing. Peaks flatten when the signal exceeds that range.",
 ];
 function wave(x: number, peak: number, scale: number, limit = Infinity) {
   const points = [],
@@ -209,7 +209,11 @@ export function Amplifier() {
             </g>
             <g stroke={active === 2 ? "#502064" : "#8551a5"}>
               <path d="M350 110h32" />
-              <polyline points={output.points} />
+              <polyline
+                key={out + ":" + limit}
+                className="trace"
+                points={output.points}
+              />
               {clipped && (
                 <path d={output.clipped} stroke="#a43835" strokeWidth="5" />
               )}
@@ -220,10 +224,10 @@ export function Amplifier() {
               {gain}×
             </text>
             <text x="94" y="37">
-              Input · {amp} V
+              In · {amp} V
             </text>
             <text x="466" y="27">
-              Output · {peak} V
+              Out · {peak} V
             </text>
           </g>
         </svg>
@@ -292,7 +296,7 @@ export function Amplifier() {
         {notes[active] ??
           (clipped
             ? "Clipping · " + out + " V requested, limited to 2 V peak."
-            : "Select a signal or adjust the sliders to explore gain.")}
+            : "Adjust the gain to see how it changes the output peak.")}
       </p>
       <Link prefetch={false} href="/projects/audio-amplifier">
         See the BJT audio amplifier →

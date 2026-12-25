@@ -1087,3 +1087,78 @@ figcaption {
   width: auto;
   margin: auto;
 }
+
+.actions .solid {
+  font-weight: 700;
+  padding-inline: 22px;
+  box-shadow: 0 3px 8px #382b451a;
+}
+.scope svg {
+  font-size: 20px;
+}
+.states {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto 18px;
+}
+.equation {
+  font: 500 1rem var(--mono);
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trace {
+    animation: signal 220ms ease-out;
+  }
+  @keyframes signal {
+    from {
+      stroke-width: 4;
+      stroke: #583279;
+    }
+    to {
+      stroke-width: 3;
+    }
+  }
+  .states rect,
+  .states text {
+    transition: fill 180ms ease;
+  }
+}
+@media (max-width: 760px) {
+  .actions .solid {
+    padding-inline: 9px;
+  }
+  .scope svg {
+    font-size: 23px;
+  }
+  .hero {
+    padding-block: 16px 24px;
+    gap: 18px;
+  }
+  .amp .limitline {
+    margin-top: 6px;
+  }
+  .amp p {
+    min-height: 3em;
+    margin-top: 4px;
+  }
+  .amp label {
+    min-height: 44px;
+  }
+  .states {
+    width: calc(100% + 20px);
+    margin-inline: -10px;
+  }
+}
+@media (max-width: 365px) {
+  .actions .solid {
+    padding-inline: 4px;
+  }
+}
+.related-tools {
+  display: block;
+  color: #625c69;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+}
