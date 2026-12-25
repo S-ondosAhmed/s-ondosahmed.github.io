@@ -1,0 +1,91 @@
+import "./style.css";
+import localFont from "next/font/local";
+import Link from "next/link";
+import Image from "next/image";
+import { Download, ArrowUpRight, ArrowUp } from "lucide-react";
+import { CopyEmail, Navigation } from "./interactive";
+import { name, email, linkedin, degree } from "./content";
+import { base } from "./url";
+const display = localFont({
+  src: "../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
+  variable: "--display",
+  weight: "200 800",
+});
+const body = localFont({
+  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+});
+const mono = localFont({
+  src: "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
+  variable: "--mono",
+});
+export const metadata = {
+  metadataBase: new URL(base),
+  title: { default: "Sondos Ahmed | " + degree, template: "%s | Sondos Ahmed" },
+  description:
+    "Engineering portfolio of Sondos Ahmed, a student at Egypt University of Informatics working on analog circuits, Verilog and signal processing.",
+};
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body
+        className={[display.variable, body.className, mono.variable].join(" ")}
+      >
+        <a href="#main" className="skip">
+          Skip to content
+        </a>
+        <header id="top">
+          <div className="wrap flex items-center justify-between">
+            <Link prefetch={false} href="/" aria-label="Sondos Ahmed home">
+              <Image src="/sa.svg" width={76} height={40} alt="SA" priority />
+            </Link>
+            <Navigation>
+              <Link prefetch={false} href="/projects">
+                Projects
+              </Link>
+              <Link prefetch={false} href="/#experience">
+                Experience
+              </Link>
+              <Link prefetch={false} href="/about">
+                About
+              </Link>
+              <a href="#contact">Contact</a>
+              <a className="btn" href="/Sondos-Ahmed-CV.pdf" download>
+                <Download />
+                Download CV
+              </a>
+            </Navigation>
+          </div>
+        </header>
+        <main className="wrap" id="main">
+          {children}
+        </main>
+        <footer id="contact">
+          <div className="wrap">
+            <h2>Let’s connect.</h2>
+            <p>
+              For engineering opportunities, academic collaboration, or
+              questions about my projects, feel free to reach out.
+            </p>
+            <div className="flex items-center flex-wrap gap-x-6 gap-y-2">
+              <a href={"mailto:" + email}>{email}</a>
+              <CopyEmail />
+              <a href={linkedin}>
+                LinkedIn <ArrowUpRight />
+              </a>
+              <a href="/Sondos-Ahmed-CV.pdf" download>
+                Download CV <Download />
+              </a>
+            </div>
+            <div className="foot flex justify-between items-center">
+              <span>© {name}</span>
+              <a href="#top">
+                Back to top <ArrowUp />
+              </a>
+            </div>
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="#493358" viewBox="0 0 560 200" role="img" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none">
+<circle cx="280" cy="100" r="78" fill="#efe6f7">
+</circle>
+<ellipse cx="280" cy="100" rx="78" ry="24" stroke-dasharray="4 4">
+</ellipse>
+<path d="M280 5v190m-115-95h230M209 170L351 30" stroke-width="1">
+</path>
+<path stroke="#8352a7" stroke-width="4" d="M280 100l-53-55">
+</path>
+<circle cx="227" cy="45" r="5" fill="currentColor">
+</circle>
+</svg>

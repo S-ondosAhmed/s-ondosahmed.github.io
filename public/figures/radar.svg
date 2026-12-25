@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="#493358" viewBox="0 0 560 200" role="img" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none">
+<path d="M36 186Q264 130 530 186M244 94L148 170H398L294 94" fill="#e4d5f1">
+</path>
+<path d="M244 94q27 15 54 0">
+</path>
+<path d="M228 109q44 15 88 0">
+</path>
+<path d="M212 124q61 15 122 0">
+</path>
+<path d="M196 139q78 15 156 0">
+</path>
+<g transform="rotate(-10 280 60)">
+<path d="M105 62H449">
+</path>
+<rect x="244" y="29" width="72" height="61" fill="#d7bfe9">
+</rect>
+<path d="M232 82q48 64 96 0Z" fill="white">
+</path>
+<rect x="82" y="41" width="25" height="43" fill="#b498cf">
+</rect>
+<rect x="109" y="41" width="25" height="43" fill="#b498cf">
+</rect>
+<rect x="136" y="41" width="25" height="43" fill="#b498cf">
+</rect>
+<rect x="163" y="41" width="25" height="43" fill="#b498cf">
+</rect>
+<rect x="190" y="41" width="25" height="43" fill="#b498cf">
+</rect>
+<rect x="344" y="41" width="25" height="43" fill="#b498cf">
+</rect>
+<rect x="371" y="41" width="25" height="43" fill="#b498cf">
+</rect>
+<rect x="398" y="41" width="25" height="43" fill="#b498cf">
+</rect>
+<rect x="425" y="41" width="25" height="43" fill="#b498cf">
+</rect>
+<rect x="452" y="41" width="25" height="43" fill="#b498cf">
+</rect>
+</g>
+</svg>

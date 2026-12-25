@@ -1,0 +1,88 @@
+# Sondos Ahmed · Engineering portfolio
+
+A statically generated Next.js App Router portfolio with strict TypeScript, Tailwind CSS v4, local fonts via next/font, Lucide, Motion and original SVG figures. No server secrets, CMS, analytics, external font calls or database are required.
+
+## Local development
+
+Use Node.js 24 LTS with npm. Run the following commands in the directory containing package.json.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000. For a production check, stop the dev server first and run
+
+```sh
+npm run typecheck
+npm run lint
+npm run build
+npm start
+```
+
+## GitHub Pages
+
+This repository has two branches. Edit the Next.js app on **source**. The default **main** branch is a static website served from its root by GitHub Pages. Under Settings → Pages, select Deploy from a branch, main, /(root). The public origin is https://s-ondosahmed.github.io/.
+
+To publish changes, commit the updated source on the source branch, then run these commands from its clean checkout in a POSIX shell. The separate worktree prevents the source from being copied to the published site.
+
+```sh
+npm ci
+npm run lint
+npm run typecheck
+npm run pages
+git fetch origin main
+git worktree add --detach ../portfolio-publish origin/main
+rsync -av --delete --exclude='.git' out/ ../portfolio-publish/
+git -C ../portfolio-publish add -A
+git -C ../portfolio-publish diff --cached --stat
+```
+
+Inspect the staged changes before publishing. Keep .nojekyll at the root so the static assets in _next are served.
+
+```sh
+git -C ../portfolio-publish commit -m "Publish updated portfolio"
+git -C ../portfolio-publish push origin HEAD:main
+git worktree remove ../portfolio-publish
+```
+
+Use `python3 -m http.server 8080 --directory out` to preview the static build locally. The server build and QA scripts below use the regular Next.js configuration. The Pages build exports directory routes and PNG social previews.
+
+## Optional Vercel deployment
+
+1. Put only this portfolio folder in a Git repository. Exclude private CVs, attachments, design drafts and test screenshots. The public folder is served verbatim.
+2. Import the repository into Vercel. If using a monorepo, choose the directory containing this package.json as the project root. Select Next.js, Node.js 24 and the default build and output settings.
+3. Set SITE_URL to the final HTTPS origin without a trailing slash when using a custom domain. Otherwise the build uses VERCEL_PROJECT_PRODUCTION_URL when available. Local builds default to http://localhost:3000. Rebuild after changing the origin.
+4. Deploy a preview. Check the social image, sitemap.xml, robots.txt, the download link, mail link and LinkedIn. Clipboard support requires HTTPS or localhost. Confirm the owner is comfortable publishing the email address, CGPA and original CV content before promoting the preview.
+5. Promote the verified preview to production. For another host, set SITE_URL before building and serve with npm start behind HTTPS.
+
+## Editing
+
+- app/content.ts holds all eight projects, categories, credentials, experience, education, interests and contact data. Use stable unique slugs. The first four projects are featured. The detail routes and sitemap follow this list. Update the project count in app/projects/page.tsx if adding work.
+- Each project has a technical lesson and two related slugs. Keep these references valid when renaming pages. Filter links use the category in lowercase with hyphens, e.g. /projects?category=digital-design.
+- public/figures contains one editable SVG per project, named by slug. app/art.tsx renders them and contains a separate illustrative OTA schematic. These are conceptual drawings. app/examples.tsx and app/transaction.tsx contain labeled mockups and a sample vending state model. None are original lab evidence.
+- To replace a mockup, place the authorized screenshot in public/evidence, strip personal data and metadata, and add an entry to the artifacts object in app/examples.tsx. Use the project slug as the key and supply src, width, height, alt and caption. The image automatically replaces the teaching example. Use captions that identify the test setup, units and source. Only report measurements that can be verified.
+- app/interactive.tsx contains the menu, clipboard fallback, filter state and sine-wave model. Input amplitude and output are peak volts. Both traces use the same vertical scale, which expands when clipping is off and output exceeds 2 V. The optional ±2 V limit belongs only to the model.
+- app/about/page.tsx contains the biography. To replace the MOSFET cross-section with an approved photograph, pass a portrait object containing src, width and height to AboutFigure. Store the file in public and remove location metadata first.
+- app/content.ts accepts a third optional value in each credential tuple for an official verification URL. Only add publicly accessible, verified URLs. Without a URL, no verification link appears.
+- app/page.tsx holds the introduction and Person structured data. app/layout.tsx handles navigation, footer, fonts and metadata. app/style.css defines the layout, keyboard focus and reduced motion. app/opengraph-image.tsx produces the default social graphic. app/preview.tsx and app/social/[slug]/route.ts generate individual project previews. public/sa.svg and app/icon.svg are the full and small monograms.
+- public/Sondos-Ahmed-CV.pdf is the two-page public CV. Its standalone LaTeX source is cv/main.tex. Compile with pdfLaTeX or Overleaf and use the PDF filename above. Verify the visible text, links, annotations and metadata before replacing it. Keep private phone numbers and telephone links out of the public version.
+
+## Testing
+
+With a production server running, set CHROME_PATH to the absolute path of Chrome or Chromium (default /usr/bin/chromium). Set TEST_URL for a different local port, without a trailing slash. Run npm run qa. Playwright Core uses the installed browser. The script tests the home page, projects, all eight case studies, About and a missing route. It checks horizontal overflow at 320, 375, 390, 768, 1024, 1440 and 1920 px, captures mobile and desktop screenshots, runs axe-core checks and exercises navigation, filter persistence through navigation and reload, clipping, reset, credentials, copying, download integrity, controller state changes and project preview URLs. Outputs are under qa/screens and are ignored by Git.
+
+Review screenshots, test touch targets and tab order manually, and verify the downloaded file against public/Sondos-Ahmed-CV.pdf. Automated scans cannot certify full accessibility. Repeat mobile Lighthouse on the deployed URL because hosting and device conditions affect scores.
+
+Run node qa/mobile.cjs with the same environment settings for Chromium touch emulation, mobile axe checks, category controls and a clipping screenshot. Desktop QA writes qa/screens/verified.pdf and compares it byte for byte with the public CV. For screenshots on a new machine, run npm run qa before the mobile suite.
+
+## Replacing the examples
+
+- Analog IC — export an authorized Virtuoso schematic, operating-point report and frequency response. Label the supply, bias and load conditions for each comparison.
+- Audio amplifier — add the circuit, input/output traces with scale and load, or an approved build photograph.
+- Soda controller — add the original testbench waveform and mark reset, coin input, dispense and change signals.
+- Radar — include a presentation slide with its references and preserve the analysis-only scope.
+- Solar — include a MATLAB figure with axes, units and data source.
+- Quantum — include an original course illustration of the state representation.
+- Exam scheduler — use a sanitized run with fictional student identifiers.
+- Aleef — use team-approved screens or the business canvas with sensitive financial data removed.

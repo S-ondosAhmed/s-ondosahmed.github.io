@@ -1,0 +1,302 @@
+"use client";
+import { useState, useRef, useSyncExternalStore } from "react";
+import { Menu, X, RotateCcw, Copy, Check } from "lucide-react";
+import { useAnimateMini, useReducedMotion } from "motion/react";
+import Link from "next/link";
+import { email, categories } from "./content";
+export function Navigation({ children }: { children: React.ReactNode }) {
+  const [open, set] = useState(false),
+    button = useRef<HTMLButtonElement>(null);
+  return (
+    <div
+      className="navigation"
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) set(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          set(false);
+          button.current?.focus();
+        }
+      }}
+    >
+      <button
+        className="toggle"
+        ref={button}
+        aria-expanded={open}
+        aria-controls="links"
+        onClick={() => set(!open)}
+      >
+        {open ? <X /> : <Menu />}Menu
+      </button>
+      <nav
+        id="links"
+        className={open ? "opened" : ""}
+        onClick={() => set(false)}
+      >
+        {children}
+      </nav>
+    </div>
+  );
+}
+export function CopyEmail() {
+  const [msg, set] = useState("");
+  return (
+    <button
+      className="copy"
+      aria-live="polite"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(email);
+          set("Copied");
+        } catch {
+          set("Select address to copy");
+        }
+        setTimeout(() => set(""), 3000);
+      }}
+    >
+      {msg === "Copied" ? <Check /> : <Copy />}
+      {msg || "Copy email"}
+    </button>
+  );
+}
+function subscribe(notify: () => void) {
+  window.addEventListener("popstate", notify);
+  window.addEventListener("categorychange", notify);
+  return () => {
+    window.removeEventListener("popstate", notify);
+    window.removeEventListener("categorychange", notify);
+  };
+}
+function filterName() {
+  const value = new URLSearchParams(location.search).get("category");
+  return (
+    categories.find((c) => c.toLowerCase().replaceAll(" ", "-") === value) ??
+    "All"
+  );
+}
+function selectCategory(category: string) {
+  const url = new URL(location.href);
+  if (category === "All") url.searchParams.delete("category");
+  else
+    url.searchParams.set(
+      "category",
+      category.toLowerCase().replaceAll(" ", "-"),
+    );
+  history.replaceState(null, "", url);
+  window.dispatchEvent(new Event("categorychange"));
+}
+export function Filters({
+  items,
+}: {
+  items: { category: string; card: React.ReactNode }[];
+}) {
+  const filter = useSyncExternalStore(subscribe, filterName, () => "All");
+  return (
+    <>
+      <div className="filters">
+        {categories.map((c) => (
+          <button
+            key={c}
+            aria-pressed={c === filter}
+            onClick={() => selectCategory(c)}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
+      <div className="cards" aria-live="polite">
+        {items
+          .filter((i) => filter === "All" || i.category === filter)
+          .map((i) => i.card)}
+      </div>
+    </>
+  );
+}
+const notes = [
+  "Input peak is the largest voltage above zero.",
+  "Gain scales voltage without changing frequency.",
+  "Output peak equals input peak × gain, up to any limit.",
+];
+function wave(x: number, peak: number, scale: number, limit = Infinity) {
+  const points = [],
+    clipped = [];
+  let drawing = false;
+  for (let i = 0; i <= 336; i++) {
+    const voltage = peak * Math.sin((Math.PI * i) / 56);
+    const point =
+      x +
+      i / 2 +
+      "," +
+      (110 - scale * Math.max(-limit, Math.min(voltage, limit))).toFixed(2);
+    points.push(point);
+    const cut = Math.abs(voltage) > limit;
+    if (cut) clipped.push((drawing ? "L" : "M") + point);
+    drawing = cut;
+  }
+  return { points: points.join(" "), clipped: clipped.join(" ") };
+}
+export function Amplifier() {
+  const [amp, A] = useState(0.5),
+    [gain, G] = useState(3),
+    [active, set] = useState(-1);
+  const reduced = useReducedMotion();
+  const [resetIcon, animate] = useAnimateMini<HTMLSpanElement>();
+  const [limit, enable] = useState(true);
+  const out = Number((amp * gain).toFixed(2)),
+    peak = limit ? Math.min(out, 2) : out;
+  const scale = 68 / Math.max(2, peak);
+  const output = wave(382, out, scale, limit ? 2 : Infinity);
+  const clipped = out > peak;
+  return (
+    <section className="amp" id="amplifier" aria-label="Explore an amplifier">
+      <div className="flex justify-between items-center">
+        <div>
+          <h2>Explore an amplifier</h2>
+          <small>Simplified educational model</small>
+        </div>
+        <button
+          className="reset"
+          aria-label="Reset amplifier"
+          onClick={() => {
+            if (!reduced && resetIcon.current)
+              animate(
+                resetIcon.current,
+                { transform: ["rotate(-90deg)", "rotate(0deg)"] },
+                { duration: 0.22 },
+              );
+            A(0.5);
+            G(3);
+            enable(true);
+            set(-1);
+          }}
+        >
+          <span ref={resetIcon}>
+            <RotateCcw />
+          </span>
+        </button>
+      </div>
+      <div className="scope">
+        <svg
+          viewBox="0 0 560 220"
+          role="img"
+          aria-label={
+            "Input " +
+            amp +
+            " volts, gain " +
+            gain +
+            ", output peak " +
+            peak.toFixed(2) +
+            " volts" +
+            (clipped ? ", clipped" : "")
+          }
+        >
+          <g
+            strokeWidth="3"
+            fill="none"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          >
+            <g stroke={active === 0 ? "#54266f" : "#8b65ae"}>
+              <polyline points={wave(10, amp, scale).points} />
+              <path d="M178 110H224" />
+            </g>
+            <g stroke="#412d50">
+              <path
+                fill={active === 1 ? "#e0ceef" : "#faf9f6"}
+                d="M224 38V182L350 110Z"
+              />
+            </g>
+            <g stroke={active === 2 ? "#502064" : "#8551a5"}>
+              <path d="M350 110h32" />
+              <polyline points={output.points} />
+              {clipped && (
+                <path d={output.clipped} stroke="#a43835" strokeWidth="5" />
+              )}
+            </g>
+          </g>
+          <g textAnchor="middle" fill="currentColor">
+            <text x="268" y="117">
+              {gain}×
+            </text>
+            <text x="94" y="37">
+              Input · {amp} V
+            </text>
+            <text x="466" y="27">
+              Output · {peak} V
+            </text>
+          </g>
+        </svg>
+        {["Input", "Gain", "Output"].map((n, i) => (
+          <button
+            key={n}
+            aria-label={n + " explanation"}
+            aria-pressed={active === i}
+            onFocus={() => set(i)}
+            onClick={() => set(i)}
+            onBlur={() => set(-1)}
+            onMouseEnter={() => set(i)}
+            onMouseLeave={(e) => {
+              if (document.activeElement !== e.currentTarget) set(-1);
+            }}
+          />
+        ))}
+      </div>
+      {[
+        {
+          label: "Input peak",
+          val: amp,
+          min: 0.1,
+          max: 1,
+          set: A,
+          unit: " V",
+        },
+        { label: "Voltage gain", val: gain, min: 1, max: 5, set: G, unit: "×" },
+      ].map(({ label, val, min, max, set: change, unit }) => (
+        <label key={label}>
+          {label}
+          <input
+            type="range"
+            aria-label={label}
+            step={0.1}
+            min={min}
+            max={max}
+            value={val}
+            aria-valuetext={val + unit}
+            style={{
+              backgroundSize:
+                ((val - min) / (max - min)) * 100 + "% 4px,100% 4px",
+            }}
+            onChange={(e) => change(+e.target.value)}
+          />
+          <b>
+            {val}
+            {unit}
+          </b>
+        </label>
+      ))}
+      <div className="limitline">
+        <span>
+          V<sub>out</sub> = A<sub>v</sub> × V<sub>in</sub>
+        </span>
+        <label>
+          <input
+            type="checkbox"
+            checked={limit}
+            onChange={(e) => enable(e.target.checked)}
+          />
+          Clip at ±2 V
+        </label>
+      </div>
+      <p aria-live="polite" className={clipped ? "clipped" : ""}>
+        {notes[active] ??
+          (clipped
+            ? "Clipping · " + out + " V requested, limited to 2 V peak."
+            : "Select a signal or adjust the sliders to explore gain.")}
+      </p>
+      <Link prefetch={false} href="/projects/audio-amplifier">
+        See the BJT audio amplifier →
+      </Link>
+    </section>
+  );
+}

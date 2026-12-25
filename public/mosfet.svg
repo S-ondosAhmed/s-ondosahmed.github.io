@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300">
+<defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse"><path stroke="#c1add4" stroke-width="1" d="M0 6L6 0"/></pattern></defs>
+<g fill="#e6d7f2" stroke="#4d365f" stroke-width="2" stroke-linejoin="round">
+<path d="M85 134L172 92H635L548 134V245H85Z"/>
+<path d="M548 134L635 92V202L548 245Z" fill="#bda1d8"/>
+<path d="M85 134H548V245H85Z" fill="url(#h)"/>
+<path d="M130 134H258V160Q258 183 234 183H154Q130 183 130 160ZM375 134H503V160Q503 183 479 183H399Q375 183 375 160Z" fill="#ba9cd9"/>
+<path d="M130 134L217 92H345L258 134ZM375 134L462 92H590L503 134Z" fill="url(#h)"/>
+<path fill="white" d="M247 134V122H386L473 80V92L386 134Z"/>
+<path d="M247 122V88L334 46H473V80L386 122Z" fill="#9573b2"/>
+<path d="M247 88H386L473 46H334Z" fill="url(#h)"/>
+<path d="M386 88V134M221 114V70H158M492 114V70H555M389 67V37" fill="none"/>
+<path d="M258 137H375" stroke-dasharray="4 3" stroke-width="4" stroke="#774b9c"/>
+</g>
+<g fill="#382b45" font-size="21" font-family="monospace" text-anchor="middle"><text x="389" y="29">Gate</text><text x="107" y="76">Source</text><text x="598" y="76">Drain</text><text x="193" y="164">n+</text><text x="439" y="164">n+</text><text x="316" y="221">p-type silicon</text></g></svg>
