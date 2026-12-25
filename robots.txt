@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://s-ondosahmed.github.io/sitemap.xml

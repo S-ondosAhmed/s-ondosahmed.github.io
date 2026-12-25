@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="#493358" viewBox="0 0 560 200" role="img" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none">
+<path d="M48 105H161M161 83v44m0-22 39-25V56l-7-4 14-6-14-6 14-6-7-3v-9M161 105l39 25v29m-16 0h32m-26 6h20m-13 6h6M200 72h64m0-17v34m10-34v34m0-17h103">
+</path>
+<circle cx="200" cy="18" r="5">
+</circle>
+<circle cx="183" cy="105" r="39">
+</circle>
+<path fill="currentColor" d="M184 127l13 1-7-11Z">
+</path>
+<circle cx="43" cy="105" r="5">
+</circle>
+<circle cx="200" cy="72" r="3" fill="currentColor">
+</circle>
+<g transform="translate(337 39) skewX(-12) skewY(-7)">
+<rect x="8" y="6" width="124" height="146" rx="10" fill="#a386be">
+</rect>
+<rect width="124" height="146" rx="10" fill="#f7f1fa">
+</rect>
+<ellipse cx="62" cy="73" rx="53" ry="60" stroke-width="2" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="51.25" ry="58" stroke-width="0.7" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="49.5" ry="56" stroke-width="0.7" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="47.75" ry="54" stroke-width="0.7" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="46" ry="52" stroke-width="0.7" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="44.25" ry="50" stroke-width="2" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="42.5" ry="48" stroke-width="0.7" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="40.75" ry="46" stroke-width="0.7" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="39" ry="44" stroke-width="0.7" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="37.25" ry="42" stroke-width="0.7" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="35.5" ry="40" stroke-width="2" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="33.75" ry="38" stroke-width="0.7" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="32" ry="36" stroke-width="0.7" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="30.25" ry="34" stroke-width="0.7" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="28.5" ry="32" stroke-width="0.7" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="26.75" ry="30" stroke-width="2" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="25" ry="28" stroke-width="0.7" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="23.25" ry="26" stroke-width="0.7" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="21.5" ry="24" stroke-width="0.7" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="19.75" ry="22" stroke-width="0.7" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="18" ry="20" stroke-width="2" fill="none">
+</ellipse>
+<ellipse cx="62" cy="73" rx="16.25" ry="18" stroke-width="0.7" fill="#ad89c7">
+</ellipse>
+<g>
+<circle cx="11" cy="12" r="4">
+</circle>
+<circle cx="11" cy="134" r="4">
+</circle>
+</g>
+<g>
+<circle cx="113" cy="12" r="4">
+</circle>
+<circle cx="113" cy="134" r="4">
+</circle>
+</g>
+</g>
+<path transform="translate(0 0)" stroke="#9065ad" d="M460 86q18 20 0 40">
+</path>
+<path transform="translate(15 0)" stroke="#9065ad" d="M460 73q29 33 0 66">
+</path>
+<path transform="translate(30 0)" stroke="#9065ad" d="M460 60q40 46 0 92">
+</path>
+</svg>

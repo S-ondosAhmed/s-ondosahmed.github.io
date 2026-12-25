@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="#493358" viewBox="0 0 560 200" role="img" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none">
+<path d="M114 90h118l-9-6m9 6-9 6m101-6h114l-9-6m9 6-9 6M480 132v28H72v-26l-6 10m6-10 6 10">
+</path>
+<g>
+<circle cx="72" cy="90" r="44" fill="#e7dbf4">
+</circle>
+<text fill="#493358" stroke="none" text-anchor="middle" font-family="monospace" font-size="19" x="72" y="96">Idle</text>
+</g>
+<g>
+<circle cx="276" cy="90" r="44" fill="#e7dbf4">
+</circle>
+<text fill="#493358" stroke="none" text-anchor="middle" font-family="monospace" font-size="19" x="276" y="96">Credit</text>
+</g>
+<g>
+<circle cx="480" cy="90" r="44" fill="#e7dbf4">
+</circle>
+<text fill="#493358" stroke="none" text-anchor="middle" font-family="monospace" font-size="19" x="480" y="96">Vend</text>
+</g>
+<text fill="#493358" stroke="none" text-anchor="middle" font-family="monospace" font-size="19" x="172" y="74">coin</text>
+<text fill="#493358" stroke="none" text-anchor="middle" font-family="monospace" font-size="19" x="381" y="74">paid</text>
+<text fill="#493358" stroke="none" text-anchor="middle" font-family="monospace" font-size="19" x="280" y="184">reset</text>
+</svg>

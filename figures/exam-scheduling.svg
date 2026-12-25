@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="#493358" viewBox="0 0 560 200" role="img" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none">
+<path d="M165 52h72v96h-72m72-48h80l-10-7m10 7-10 7">
+</path>
+<g>
+<rect x="40" y="25" width="125" height="54" rx="6">
+</rect>
+<text fill="#493358" stroke="none" text-anchor="middle" font-family="monospace" font-size="19" x="103" y="58">Students</text>
+</g>
+<g>
+<rect x="40" y="121" width="125" height="54" rx="6">
+</rect>
+<text fill="#493358" stroke="none" text-anchor="middle" font-family="monospace" font-size="19" x="103" y="154">Courses</text>
+</g>
+<rect x="335" y="32" width="164" height="136" rx="12" fill="#e1ceee">
+</rect>
+<path d="M335 70h164m-130-53v30m92-30v30">
+</path>
+<rect x="358" y="85" width="16" height="12">
+</rect>
+<rect x="392" y="85" width="16" height="12">
+</rect>
+<rect x="426" y="85" width="16" height="12">
+</rect>
+<rect x="460" y="85" width="16" height="12">
+</rect>
+<rect x="358" y="111" width="16" height="12">
+</rect>
+<rect x="392" y="111" width="16" height="12">
+</rect>
+<rect x="426" y="111" width="16" height="12">
+</rect>
+<rect x="460" y="111" width="16" height="12">
+</rect>
+<rect x="358" y="137" width="16" height="12">
+</rect>
+<rect x="392" y="137" width="16" height="12">
+</rect>
+<rect x="426" y="137" width="16" height="12">
+</rect>
+<rect x="460" y="137" width="16" height="12">
+</rect>
+</svg>
