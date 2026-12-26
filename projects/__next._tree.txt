@@ -4,4 +4,4 @@
 :HL["/_next/static/media/manrope_latin_wght_normal-s.p.0qrm-m0mth6sk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"projects","h":96,"c":"$Q2"}]]
-0:{"b":"lTAnW4B6bShDeOARUSmpn","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"TV7xCJE4ktRXEvZLvsLSL","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
