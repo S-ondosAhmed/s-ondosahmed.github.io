@@ -42,6 +42,7 @@ jobs:
           pdfinfo /tmp/main.pdf
           test "$(pdfinfo /tmp/main.pdf | awk '/Pages:/ {print $2}')" = 2
           cp /tmp/main.pdf public/Sondos-Ahmed-CV.pdf
+      - run: node qa/privacy.cjs
       - run: node scripts/thumbs.mjs
       - run: npm run build
       - name: Test desktop, mobile, accessibility and downloads
@@ -54,6 +55,7 @@ jobs:
           node qa/mobile.cjs
           node qa/banner.cjs
           node qa/review.cjs
+          node qa/visual.cjs
       - run: npm run pages
       - name: Exercise the final Pages export
         run: |
