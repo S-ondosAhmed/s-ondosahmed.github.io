@@ -1,6 +1,8 @@
 #define BLYNK_TEMPLATE_ID "TMPL4t-yV2-eY"
 #define BLYNK_TEMPLATE_NAME "CSE231 Project Home Management and Security System"
-#define BLYNK_AUTH_TOKEN "THGUmbs1_XdIi205_t_QL6eUnD6f677z"
+// Define BLYNK_AUTH_TOKEN, WIFI_SSID, WIFI_PASSWORD, CORRECT_PASSWORD
+// and ADMIN_PASS as strings in a private secrets.h before compiling.
+#include "secrets.h"
 #define BLYNK_PRINT Serial
 #include <WiFi.h>
 #include <WiFiClient.h>
@@ -11,8 +13,8 @@
 #include <ESP32Servo.h>
 
 
-char ssid[] = "Sample Username";
-char pass[] = "Sample Password";
+char ssid[] = WIFI_SSID;
+char pass[] = WIFI_PASSWORD;
 
 #define RX_FROM_UNO 34
 #define BUZZER_PIN 5
@@ -21,8 +23,6 @@ char pass[] = "Sample Password";
 #define LED_RED_PIN   4
 #define LED_GREEN_PIN 2
 #define LED_BLUE_PIN  15
-#define CORRECT_PASSWORD "1234"
-#define ADMIN_PASS "9999"
 
 const byte ROWS=4;
 const byte COLS=4;
@@ -316,8 +316,8 @@ BLYNK_WRITE(V20){
   lcd.clear();
   lcd.setCursor(0,0);
   bool gen_code=param.asInt();
-  char keycode[5]="0000";
-  char randkeycode[5]="0000";
+  char keycode[5]={0};
+  char randkeycode[5]={0};
   char usercode[5];
   
   if(gen_code){
