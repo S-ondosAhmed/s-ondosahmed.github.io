@@ -351,12 +351,12 @@ input::-moz-range-thumb {
   margin: 18px 0 7px;
   letter-spacing: 0.02em;
 }
-.project h3 {
+.project :is(h2,h3) {
   display: flex;
   justify-content: space-between;
   gap: 12px;
 }
-.project h3 svg {
+.project :is(h2,h3) svg {
   width: 24px;
 }
 .project p,

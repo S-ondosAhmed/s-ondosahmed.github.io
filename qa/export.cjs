@@ -1,0 +1,42 @@
+const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require('node:assert/strict');
+const base=process.env.TEST_URL;
+(async()=>{
+ const b=await chromium.launch({executablePath:process.env.CHROME_PATH});
+ try{
+ const files=fs.readdirSync('out',{recursive:true});
+ const ids=new Set();
+ for(const f of files){
+  assert(!/\.(zip|docx?|pptx?|pcapng?|ino|env|pem)$/i.test(f),f);
+  if(!/\.(html|txt|css)$/.test(f))continue;
+  const s=fs.readFileSync('out/'+f,'utf8').replaceAll('\\','');
+  for(const [,asset] of s.matchAll(/(_next\/static\/[\w.\-\/]+\.(?:css|js|woff2?|png|svg|jpg))/g))assert(files.includes(asset),f+' missing '+asset);
+  if(f.endsWith('.html')){const id=s.match(/"b":"([\w-]+)"/);if(id)ids.add(id[1])}
+ }
+ assert(ids.size<=1,'Mixed builds');
+ const routes=[...fs.readFileSync("out/sitemap.xml","utf8").matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+ const errors=[];
+ for(const route of [...routes,'/404.html']){
+ const p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+ p.on("pageerror",e=>errors.push(e.message));
+ p.on("response",r=>{if(r.status()>=400)errors.push(r.url())});
+ await p.goto(base+route,{waitUntil:"networkidle"});
+ assert(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor==='rgb(250, 249, 246)'&&document.documentElement.scrollWidth<=innerWidth),route);
+ assert(await p.locator('footer a[href="https://github.com/S-ondosAhmed"]').count(),route);
+ await p.evaluate(()=>Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()})));
+ if(route==='/'){
+ await p.setViewportSize({width:667,height:320});
+ if(await p.locator('.toggle').isVisible()){await p.locator('.toggle').click();await p.locator('nav a').last().scrollIntoViewIfNeeded();assert((await p.locator('nav a').last().boundingBox()).y<300);await p.keyboard.press('Escape')}
+ await p.getByText('Try clipping',{exact:true}).click();
+ assert.match(await p.locator('.readings').innerText(),/5 V requested · 2 V delivered/);
+ await p.getByRole('checkbox').uncheck();assert.match(await p.locator('.readings').innerText(),/5 V delivered/);
+ }
+ if(route==='/projects/udp-reliability/'){await p.getByText("5% loss",{exact:true}).click();assert.match(await p.locator('.experiment').innerText(),/39 retransmissions/)}
+ if(route==='/overview/'){for(const focus of ["analog","communications","embedded"]){
+ await p.goto(base+route+"?focus="+focus,{waitUntil:'networkidle'});assert.equal((String((await p.pdf({format:"A4"})).toString("latin1")).match(/\/Type\s*\/Page\b/g)||[]).length,1)
+ }}
+ await p.close();
+ }
+ assert.deepEqual(errors,[]);
+ console.log('All static routes, CSS, scripts, illustrations, GitHub, print and control checks passed');
+ }finally{await b.close()}
+})();

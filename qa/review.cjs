@@ -6,7 +6,7 @@ const fs=require("node:fs");
   try {
     const home=process.env.TEST_URL||"http://localhost:3000";
     const page=await browser.newPage({baseURL:home,reducedMotion:"reduce",viewport:{width:390,height:844}});
-    const folder="public/review";
+    const folder="qa/screens/review";
     fs.mkdirSync(folder,{recursive:true});
     const capture=async name=>page.screenshot({path:folder+"/"+name+".jpg",quality:86});
     const visit=async route=>{await page.goto(route,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready)};
@@ -36,6 +36,7 @@ const fs=require("node:fs");
     const bytes=await page.pdf({format:"A4",preferCSSPageSize:true});
     const count=(bytes.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length;
     console.log("Review: recruiter A4 pages",count);
+    assert.equal(count,1);
     await capture("print");
   } finally {await browser.close()}
 })();

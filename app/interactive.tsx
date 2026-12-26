@@ -105,7 +105,8 @@ export function Filters({
           </button>
         ))}
       </div>
-      <div className="cards" aria-live="polite">
+      <div className="sr-only" role="status">{items.filter(i=>filter==="All"||i.category===filter).length} projects in {filter}</div>
+      <div className="cards">
         {items
           .filter((i) => filter === "All" || i.category === filter)
           .map((i) => i.card)}
@@ -118,12 +119,12 @@ const notes = [
   "Voltage gain is a ratio (V/V). It changes amplitude, preserving frequency in linear operation.",
   "Real amplifiers have limited output swing. Peaks flatten when the signal exceeds that range.",
 ];
-function wave(x: number, peak: number, scale: number, limit = Infinity) {
+function wave(x: number, peak: number, scale: number, limit = Infinity, frequency = 1) {
   const points = [],
     clipped = [];
   let drawing = false;
   for (let i = 0; i <= 336; i++) {
-    const voltage = peak * Math.sin((Math.PI * i) / 56);
+    const voltage = peak * Math.sin((Math.PI * i * frequency) / 56);
     const point =
       x +
       i / 2 +
@@ -145,8 +146,11 @@ export function Amplifier() {
   const [limit, enable] = useState(true);
   const out = Number((amp * gain).toFixed(2)),
     peak = limit ? Math.min(out, 2) : out;
-  const scale = 68 / Math.max(2, peak);
-  const output = wave(382, out, scale, limit ? 2 : Infinity);
+  const [frequency, tune] = useState(1);
+  const [overlay, compare] = useState(false);
+  const span = limit ? 2 : 5;
+  const scale = 68 / span;
+  const output = wave(382, out, scale, limit ? 2 : Infinity, frequency);
   const clipped = out > peak;
   return (
     <section className="amp" id="amplifier" aria-label="Explore an amplifier">
@@ -166,7 +170,7 @@ export function Amplifier() {
                 { duration: 0.22 },
               );
             A(0.5);
-            G(3);
+            G(3); tune(1); compare(false);
             enable(true);
             set(-1);
           }}
@@ -198,7 +202,7 @@ export function Amplifier() {
             strokeLinecap="round"
           >
             <g stroke={active === 0 ? "#54266f" : "#8b65ae"}>
-              <polyline points={wave(10, amp, scale).points} />
+              <polyline points={wave(10, amp, scale, Infinity, frequency).points} />
               <path d="M178 110H224" />
             </g>
             <g stroke="#412d50">
@@ -214,6 +218,7 @@ export function Amplifier() {
                 className="trace"
                 points={output.points}
               />
+              {overlay && <polyline stroke="#794314" strokeDasharray="5 4" points={wave(382,amp,scale,Infinity,frequency).points}/>}
               {clipped && (
                 <path d={output.clipped} stroke="#a43835" strokeWidth="5" />
               )}
@@ -243,7 +248,7 @@ export function Amplifier() {
             onMouseLeave={(e) => {
               if (document.activeElement !== e.currentTarget) set(-1);
             }}
-          />
+          >{n} ⓘ</button>
         ))}
       </div>
       {[
@@ -279,9 +284,10 @@ export function Amplifier() {
           </b>
         </label>
       ))}
+      <label>Frequency<input type="range" min="1" max="3" step="1" value={frequency} aria-valuetext={frequency+" kHz"} onChange={e=>tune(+e.target.value)}/><b>{frequency} kHz</b></label>
       <div className="limitline">
         <span>
-          V<sub>out</sub> = A<sub>v</sub> × V<sub>in</sub>
+          V<sub>ideal</sub> = A<sub>v</sub> × V<sub>in</sub>
         </span>
         <label>
           <input
@@ -292,6 +298,8 @@ export function Amplifier() {
           Clip at ±2 V
         </label>
       </div>
+      <div className="readings">3 ms · ±{span} V scale · {out} V requested · {peak} V delivered</div>
+      <div className="lab-buttons"><button aria-pressed={overlay} onClick={()=>compare(!overlay)}>Overlay input {overlay?"✓":""}</button><button onClick={()=>{A(1);G(5);enable(true)}}>Try clipping</button></div>
       <p aria-live="polite" className={clipped ? "clipped" : ""}>
         {notes[active] ??
           (clipped

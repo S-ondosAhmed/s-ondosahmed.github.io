@@ -1,3 +1,7 @@
+import { Lab } from "../../labs";
+import {Share} from "../../share";
+import {evidence,trials} from "../../catalog";
+import {base} from "../../url";
 import Image from "next/image";
 import { MockScreen } from "../../examples";
 import { projects } from "../../content";
@@ -19,11 +23,11 @@ export async function generateMetadata(props: Props) {
   return {
     title: p.title,
     description: p.summary,
-    alternates: { canonical: "/projects/" + p.slug },
+    alternates: { canonical: "/projects/" + p.slug + "/" },
     openGraph: {
       title: p.title + " | Sondos Ahmed",
       description: p.summary,
-      url: "/projects/" + p.slug,
+      url: "/projects/" + p.slug + "/",
       images: [
         { url: "/social/" + p.slug, width: 1200, height: 630, alt: p.title },
       ],
@@ -42,6 +46,10 @@ export default async function Detail(props: Props) {
     .filter((item) => item !== undefined);
   return (
     <article className="inside study">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify([
+        {"@context":"https://schema.org","@type":"CreativeWork",name:p.title,description:p.summary,author:{"@type":"Person",name:"Sondos Ahmed Abdullah Ali"},url:base+"/projects/"+p.slug+"/"},
+        {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:["Home","Projects",p.title].map((name,i)=>({"@type":"ListItem",position:i+1,name,item:base+["/","/projects/","/projects/"+p.slug+"/"][i]}))}
+      ])}}/>
       <Link href="/projects">← All projects</Link>
       <small>{p.category}</small>
       <h1>{p.title}</h1>
@@ -50,6 +58,7 @@ export default async function Detail(props: Props) {
       <nav className="study-nav" aria-label="Case study">
         <a href="#contribution">My contribution</a>
         <a href="#checks">Results</a>
+        {evidence[p.slug]&&<a href="#evidence">{evidence[p.slug].label}</a>}
         {note && <a href="#note">Project note ↓</a>}
       </nav>
       {p.slug === "protecto" && <div className="tools">NAID · Biomedical internship · 14 July – 8 September 2025</div>}
@@ -106,7 +115,7 @@ export default async function Detail(props: Props) {
       </section>
       {p.slug !== "soda-controller" && <MockScreen p={p} />}
       {p.slug === "smart-home" && (
-        <figure className="measured">
+        <figure id="evidence" className="measured">
           <a href="/figures/home-schematic.jpg" aria-label="Open the original team schematic">
             <Image src="/figures/home-schematic.jpg" alt="ESP32 and Arduino wiring with gas, temperature and motion sensors, fingerprint reader, keypad, servo motors and fan driver." width={1017} height={806} />
           </a>
@@ -114,7 +123,7 @@ export default async function Detail(props: Props) {
         </figure>
       )}
       {p.slug === "acoustic-modem" && (
-        <figure className="measured">
+        <figure id="evidence" className="measured">
           <a href="/figures/ber.png" aria-label="Open original Manchester BER plot">
             <Image src="/figures/ber.png" alt="Measured Manchester BER decreases across four recordings from L4 to L1 as estimated Eb/N₀ increases, close to the theoretical curve." width={1344} height={811} />
           </a>
@@ -122,11 +131,11 @@ export default async function Detail(props: Props) {
         </figure>
       )}
       {p.slug === "udp-reliability" && (
-        <figure className="delivery">
+        <figure id="evidence" className="delivery">
           <table>
             <caption>Original messages delivered out of 600</caption>
             <thead><tr><th scope="col">Loss</th><th scope="col">UDP</th><th scope="col">With retries</th><th scope="col">Extra sends</th></tr></thead>
-            <tbody>{[[0,600,0],[5,575,39],[15,515,104]].map(([loss,received,extra])=>(
+            <tbody>{trials.map(({loss,received,extra})=>(
               <tr key={loss}><th scope="row">{loss}%</th><td>{received}</td><td>600</td><td>{extra}</td></tr>
             ))}</tbody>
           </table>
@@ -143,11 +152,14 @@ export default async function Detail(props: Props) {
           {p.slug === "radar" && <Pulse />}
           {p.slug === "audio-amplifier" && <Link href="/#amplifier">Try the voltage gain and clipping model →</Link>}
           {p.slug === "soda-controller" && <a href="#transaction">Step through a transaction ↑</a>}
+          <Lab slug={p.slug}/>
           <h3>Try this check</h3>
           <p>{note[3]}</p>
+          <Share target="#note" label="Copy note link"/>
           <aside><b>What I learned</b><p>{p.lesson}</p></aside>
         </section>
       )}
+      {["analog-ic","udp-reliability","radar"].includes(p.slug)&&<a className="evidence-link" href={"/?certificate="+(p.slug==="analog-ic"?"mosfets":p.slug==="radar"?"nilesat":"cisco")+"#credentials"}>View related training certificate ↗</a>}
       <section className="row">
         <h2>Related projects</h2>
         <div>

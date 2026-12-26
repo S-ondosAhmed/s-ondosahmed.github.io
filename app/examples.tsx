@@ -232,6 +232,7 @@ function Screen({ id }: { id: string }) {
 }
 export function MockScreen({ p }: { p: Project }) {
   const file = artifacts[p.slug];
+  if (file && p.slug==="soda-controller") return <><Transaction/><figure><Image src={file.src} width={file.width} height={file.height} alt={file.alt}/><figcaption>{file.caption}</figcaption></figure></>;
   if (file)
     return (
       <figure>

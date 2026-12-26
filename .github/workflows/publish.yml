@@ -32,6 +32,7 @@ jobs:
           test "$(pdfinfo /tmp/main.pdf | awk '/Pages:/ {print $2}')" = 2
           cp /tmp/main.pdf public/Sondos-Ahmed-CV.pdf
       - run: npm ci
+      - run: node scripts/thumbs.mjs
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run build
@@ -46,6 +47,13 @@ jobs:
           node qa/banner.cjs
           node qa/review.cjs
       - run: npm run pages
+      - name: Exercise the final Pages export
+        run: |
+          python3 -m http.server 3000 --directory out &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          curl --retry 12 --retry-connrefused -fsS http://localhost:3000/ -o /dev/null
+          node qa/export.cjs
       - name: Check static release
         run: |
           test -s out/index.html
@@ -58,6 +66,11 @@ jobs:
           for slug in acoustic-modem smart-home udp-reliability radar; do
             grep -q 'id="note"' "out/projects/$slug/index.html"
           done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-review
+          path: qa/screens/
+          retention-days: 5
       - uses: actions/upload-artifact@v4
         with:
           name: website

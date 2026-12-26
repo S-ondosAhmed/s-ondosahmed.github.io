@@ -8,5 +8,5 @@ export default function sitemap() {
     "/about",
     "/overview",
     ...projects.map((p) => "/projects/" + p.slug),
-  ].map((path) => ({ url: base + path }));
+  ].map((path) => ({ url: base + path + "/" }));
 }

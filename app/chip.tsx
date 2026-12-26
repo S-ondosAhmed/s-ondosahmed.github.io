@@ -13,9 +13,10 @@ const pads = [-48,-28,-8,12,32,52];
 
 // The projection maps chip layout coordinates onto the board plane.
 export function Chip() {
+  const [split, expand] = useState(false);
   const [active, select] = useState(0);
   return (
-    <figure className="chip" data-layer={active}>
+    <figure className="chip" data-exploded={split} data-layer={active}>
       <svg viewBox="0 0 600 366" role="img" aria-label="Cutaway of a wire-bonded integrated circuit. A patterned silicon die connects to metal leads on all four sides.">
         <defs>
           <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
@@ -58,7 +59,7 @@ export function Chip() {
           <path d="M-125 87L-106 106H106V-106L87 -125Z" fill="#422e55" stroke="#382845"/>
           <path d="M-125 87H87L106 106H-106Z" fill="#654d78"/>
         </g>
-        <g transform="matrix(1 .54 -1 .54 300 181)" strokeLinejoin="round">
+        <g className="silicon-stack"><g transform="matrix(1 .54 -1 .54 300 181)" strokeLinejoin="round">
           <rect x="-106" y="-106" width="212" height="212" rx="5" fill="#e8ddf1" stroke="#523862" strokeWidth="2"/>
           <rect x="-98" y="-98" width="196" height="196" rx="3" fill="#f6f1fb" stroke="#ac93c0"/>
           <circle cx="-97" cy="97" r="3" fill="#4a315f"/>
@@ -84,7 +85,7 @@ export function Chip() {
             })}
           </g>)}
         </g>
-        <g className="wires" fill="none" stroke="#9d5d23" strokeWidth="1.55">
+        </g><g className="wires" fill="none" stroke="#9d5d23" strokeWidth="1.55">
           {sides.flatMap((angle,k)=>pads.map((x,i)=>{
             const map=(u:number,v:number)=>[u-v,-u-v,-u+v,u+v][k];
             const X=300+map(x,65), Y=176.68+.54*map(65,-x), xx=300+map(tracks[i],89), yy=181+.54*map(89,-tracks[i]);
@@ -98,6 +99,7 @@ export function Chip() {
           <circle cx="239" cy="144" r="4" stroke="white"/><circle cx="405" cy="198" r="4" stroke="white"/><circle cx="389" cy="291" r="4" stroke="white"/>
         </g>
       </svg>
+      <button className="explode" aria-pressed={split} onClick={()=>expand(!split)}>{split?"Reassemble":"Separate layers"}</button>
       <div className="chip-keys" role="group" aria-label="Explore the chip illustration">
         {layers.map(([name],i)=><button key={name} aria-pressed={active===i}
           onClick={()=>select(i)} onFocus={()=>select(i)} onPointerEnter={e=>{if(e.pointerType==="mouse")select(i)}}>{name}</button>)}

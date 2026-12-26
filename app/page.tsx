@@ -1,3 +1,4 @@
+import { featured, fieldwork, evidence, project } from "./catalog";
 import { Chip } from "./chip";
 import { Gallery } from "./gallery";
 import Link from "next/link";
@@ -16,7 +17,7 @@ import {
 import { Card } from "./cards";
 import { Amplifier } from "./interactive";
 import { base } from "./url";
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = { openGraph: { url: "/", title: "Sondos Ahmed · Electronics & Communication Engineering" }, alternates: { canonical: "/" } };
 export default function Home() {
   return (
     <>
@@ -71,10 +72,18 @@ export default function Home() {
         </div>
 
         <div className="cards">
-          {projects.slice(0, 4).map((p) => (
+          {featured.map(project).map((p) => (
             <Card key={p.slug} p={p} />
           ))}
         </div>
+      </section>
+      <section className="evidence-strip" aria-labelledby="originals">
+        <h2 id="originals">Inside the lab</h2>
+        <div>{Object.entries(evidence).map(([slug,item],i)=>
+         <Link key={slug} href={"/projects/"+slug+"#evidence"}>
+           <small>0{i+1} / {item.label}</small>
+           <strong>{item.summary} ↗</strong>
+         </Link>)}</div>
       </section>
       <section className="lab">
         <div>
@@ -88,7 +97,7 @@ export default function Home() {
       </section>
       <section className="split lab-list" aria-labelledby="more-work">
         <h2 id="more-work">Lab &amp; fieldwork</h2>
-        <div>{projects.slice(4, 8).map(p => (
+        <div>{fieldwork.map(project).map(p => (
           <Link className="lab-link" key={p.slug} href={"/projects/" + p.slug}>
             <span className="note-label">{p.category}</span>
             <h3>{p.title} ↗</h3>
@@ -103,7 +112,9 @@ export default function Home() {
             <article className="timeline" key={a}>
               <small>{a} · {a==="NAID"?"14 Jul – 8 Sep 2025":"120 hours"}</small>
               <h3>{b}</h3>
-              <p>{c}</p>{a==="NAID" && <Link className="overview-link" href="/projects/protecto">Explore Protecto →</Link>}
+              <p>{c}</p>{a==="Nilesat"&&<details><summary>Trace a satellite TV signal</summary>
+      <ol className="flow"><li>Uplink station · encode and modulate the broadcast</li><li>Satellite transponder · filter, translate and amplify</li><li>Downlink · deliver the signal to a receiving dish</li><li>Receiver · demodulate and decode the program</li></ol>
+      <a href="/?certificate=nilesat#credentials">Training certificate ↗</a></details>}{a==="NAID" && <Link className="overview-link" href="/projects/protecto">Explore Protecto →</Link>}
             </article>
           ))}
         </div>

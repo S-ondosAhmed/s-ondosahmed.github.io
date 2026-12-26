@@ -5,7 +5,7 @@ export const metadata = {
   title: "About",
   description:
     "Sondos Ahmed Abdullah Ali studies electronics and communication engineering in Cairo, with a focus on analog IC design and signal processing.",
-  alternates: { canonical: "/about" },
+  openGraph: { url: "/about/", title: "Sondos Ahmed · About" }, alternates: { canonical: "/about/" },
 };
 type Photo = { src: string; width: number; height: number };
 function AboutFigure({ portrait }: { portrait?: Photo }) {
