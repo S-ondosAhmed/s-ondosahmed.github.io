@@ -36,6 +36,7 @@ const fs=require("node:fs");
       await capture(name);
     }
     await visit("/about");
+    await capture("bio");
     await page.getByText("Turn gate off",{exact:true}).click();
     assert.equal(await page.locator("[data-channel]").getAttribute("data-channel"),"false");
     await visit("/overview");
@@ -58,6 +59,8 @@ const fs=require("node:fs");
     await page.getByText("Run verification",{exact:true}).click();
     assert.match(await page.locator(".verification").innerText(),/6 of 6/);
     await page.setViewportSize({width:1360,height:930});
+    await visit("/projects"); await capture("projects-wide");
+    await visit("/"); await page.locator("#contact").evaluate(el=>el.scrollIntoView()); await capture("footer");
     await visit("/about"); await capture("about-wide");
     await visit("/overview"); await capture("brief-wide");
     await page.setViewportSize({width:920,height:1050});

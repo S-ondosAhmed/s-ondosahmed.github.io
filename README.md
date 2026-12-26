@@ -91,3 +91,11 @@ The project slug connects app/content.ts, app/notes.ts and the project illustrat
 ## Certificate gallery
 
 The records in app/content.ts map to reviewed images in public/credentials. Publish only the redacted NTI preview. The NAID internship is documented in the Protecto case study. Keep original reports, editable presentations, personal identifiers and device secrets outside the published site.
+
+## Interaction and visual QA
+
+The device in app/about/device.tsx is a teaching model. The recruiter specializations use shareable focus parameters. Browser back and forward restore the selection. Printing the overview renders only the chosen project list, the training summary and contact information.
+
+Run node qa/review.cjs against the production server before node qa/visual.cjs. Visual comparisons read approved reference images in qa/reference. Each capture must match dimensions and stay under 2.5% changed pixels after a one-pixel blur and a 32-level channel tolerance. Review changes on the matching review-RUN_ID branch. Update only the affected reference files after inspection. Keep these QA files outside public.
+
+Before deployment run node qa/privacy.cjs and node scripts/thumbs.mjs. Review every public asset manually for identifiers, personal information, authorization and provenance. The automated checks cannot read private text inside scans. Source data, secrets and original coursework archives belong outside the public repository.

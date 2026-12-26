@@ -18,7 +18,7 @@ export function Device(){
  <path d="M64 157H390V274H64Z" fill="url(#lattice)"/>
  {[92,285].map(x=><g key={x} transform={"translate("+x+" 0)"}>
   <path d="M0 157L90 105H167L77 157Z" fill="#c2a8dc"/>
-  <path d="M0 157H77V182Q77 202 57 202H20Q0 202 0 182Z" fill="#9975b9"/>
+  <path d="M0 157H77V182Q77 202 57 202H20Q0 202 0 182Z" fill="#bb9bd8"/>
   <path d="M30 143V118L80 89H120V114L70 143Z" fill="#c07c42"/>
   <path d="M30 118L80 89H120L70 118Z" fill="#ffe6ad"/>
   <path d="M30 118H70V143H30Z" fill="#e9b168"/>
@@ -35,7 +35,7 @@ export function Device(){
  <g fontSize="17" fill="#422c54" fontFamily="var(--mono)">
  <text x="38" y="49">Source</text><text x="272" y="22">Gate</text><text x="434" y="48">Drain</text>
  <text x="167" y="247">p-type silicon</text>
- <text x="117" y="187" fill="white">n+</text><text x="310" y="187" fill="white">n+</text>
+ <text x="117" y="187" fill="#261034">n+</text><text x="310" y="187" fill="#261034">n+</text>
  </g></svg>
  <div className="device-control"><button onClick={()=>set(!on)}><span aria-hidden="true"/>{on?"Turn gate off":"Turn gate on"}</button><span aria-live="polite">{on?"Channel formed":"Channel absent"}</span></div>
  <figcaption>NMOS cross-section · simplified model</figcaption>

@@ -65,6 +65,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {children}
         </main>
         <footer id="contact">
+          <svg className="signal-divider" viewBox="0 0 640 220" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            {Array.from({length:24},(_,i)=><path key={i} stroke={i%11===0?"#a16639":"#865ea6"} strokeWidth="1.1" d={"M0 118C160 "+(90+i*6)+" 210 "+(316-11*i)+" 330 112S520 "+(-130+i*17)+" 665 "+(142-i*3)}/>)}
+          </svg>
           <div className="wrap">
             <h2>Let’s connect.</h2>
             <p>

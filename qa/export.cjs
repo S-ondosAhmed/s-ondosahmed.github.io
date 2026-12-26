@@ -45,6 +45,13 @@ const base=process.env.TEST_URL;
  assert.match(await p.locator('.readings').innerText(),/5 V requested · 2 V delivered/);
  await p.getByRole('checkbox').uncheck();assert.match(await p.locator('.readings').innerText(),/5 V delivered/);
  }
+ if(route==='/about/'||route==='/overview/'||route==='/projects/'){
+   for(const [width,height] of [[640,360],[320,560],[1024,768]]){
+    await p.setViewportSize({width,height});
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),route+' reflow');
+   }
+   if(route==='/projects/')assert(await p.locator('.project-atlas').count());
+ }
  if(route==='/projects/udp-reliability/'){await p.getByText("5% loss",{exact:true}).click();assert.match(await p.locator('.experiment').innerText(),/39 retransmissions/)}
  if(route==='/overview/'){for(const focus of ["analog","communications","embedded"]){
  await p.goto(base+route+"?focus="+focus,{waitUntil:'networkidle'});assert.equal((String((await p.pdf({format:"A4"})).toString("latin1")).match(/\/Type\s*\/Page\b/g)||[]).length,1)
