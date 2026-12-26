@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Download, Mail, MapPin, Cpu, AudioLines, Layers, FileText } from "lucide-react";
 import {
   email,
+  github,
   linkedin,
   education,
   degree,
@@ -28,7 +29,7 @@ export default function Home() {
             name,
             url: base,
             email,
-            sameAs: [linkedin],
+            sameAs: [linkedin, github],
             affiliation: {
               "@type": "CollegeOrUniversity",
               name: education.school,
@@ -48,6 +49,7 @@ export default function Home() {
           </div>
           <div className="social">
             <a href={linkedin}><b>in</b> LinkedIn</a>
+            <a href={github}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg> GitHub</a>
             <a href={"mailto:"+email}><Mail/> Email</a>
             <span><MapPin/> Cairo, Egypt</span>
           </div>

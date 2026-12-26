@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Download, ArrowUpRight, ArrowUp } from "lucide-react";
 import { CopyEmail, Navigation } from "./interactive";
-import { name, email, linkedin, degree } from "./content";
+import { name, github, email, linkedin, degree } from "./content";
 import { base } from "./url";
 const display = localFont({
   src: "../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
@@ -75,6 +75,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <a href={linkedin}>
                 LinkedIn <ArrowUpRight />
               </a>
+              <a href={github}>GitHub <ArrowUpRight /></a>
               <a href="/Sondos-Ahmed-CV.pdf" download>
                 Download CV <Download />
               </a>

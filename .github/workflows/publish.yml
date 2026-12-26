@@ -22,6 +22,15 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - name: Build public CV
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra poppler-utils qrencode
+          qrencode -o public/portfolio-qr.png -s 5 'https://s-ondosahmed.github.io/'
+          pdflatex -halt-on-error -interaction=nonstopmode -output-directory=/tmp cv/main.tex
+          pdfinfo /tmp/main.pdf
+          test "$(pdfinfo /tmp/main.pdf | awk '/Pages:/ {print $2}')" = 2
+          cp /tmp/main.pdf public/Sondos-Ahmed-CV.pdf
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
@@ -73,7 +82,8 @@ jobs:
         run: |
           test -s site/index.html
           test -f site/.nojekyll
-          rsync -a --delete --exclude='/.git' --exclude='/PROJECTS FILES*' site/ release/
+          rsync -ac --delete --exclude='/.git' site/ release/
+          diff -qr --exclude=.git site release
           cd release
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

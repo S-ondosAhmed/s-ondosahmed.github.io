@@ -1,3 +1,4 @@
+export const github = "https://github.com/S-ondosAhmed";
 export const email = "sondosahmed1424@gmail.com";
 export const linkedin = "https://linkedin.com/in/sondos-ahmed-162baa2a5";
 export const name = "Sondos Ahmed Abdullah Ali";
@@ -72,7 +73,7 @@ export const projects: Project[] = [
       "I studied common-emitter stages for voltage gain, then examined how a common-collector buffer could supply current to the speaker.",
     analysis: "I simulated the multistage circuit in LTspice and Proteus.",
     result:
-      "I checked simulated voltage and current gain against my calculations. The amplifier drove a speaker with stable amplification.",
+      "I checked simulated voltage and current gain against my calculations. The common-collector stage supplies current to the speaker load.",
     figure:
       "BJT amplification stage and speaker, with bias and supply details omitted",
   },
