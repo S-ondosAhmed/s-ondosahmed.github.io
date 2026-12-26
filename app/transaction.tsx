@@ -1,7 +1,16 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 export function Transaction() {
   const [coins, set] = useState<number[]>([]);
+  const [playing,play]=useState(false);
+  useEffect(()=>{
+    if(!playing)return;
+    const timer=setTimeout(()=>{
+      set([...coins,1]);
+      if(coins.length===2)play(false);
+    },850);
+    return ()=>clearTimeout(timer);
+  },[playing,coins]);
   const total = coins.reduce((a, b) => a + b, 0);
   const vend = total >= 3;
   const state = vend ? 2 : total ? 1 : 0;
@@ -67,13 +76,13 @@ export function Transaction() {
           <button
             className="btn"
             key={n}
-            disabled={vend}
+            disabled={vend||playing}
             onClick={() => set([...coins, n])}
           >
             +{n} credit{n > 1 ? "s" : ""}
           </button>
         ))}
-        <button className="btn" onClick={() => set([])}>
+        <button className="btn" onClick={() => {play(false);set([])}}>
           Reset
         </button>
       </div>
@@ -81,6 +90,17 @@ export function Transaction() {
         State · <b>{vend ? "Dispense" : total ? "Collect" : "Idle"}</b> —{" "}
         {total} / 3 credits · Change {Math.max(total - 3, 0)}
       </p>
+      <svg viewBox="0 0 354 112" role="img" aria-label={"Clock diagram. Accepted credits "+(coins.join(", ")||"none")+". Dispense "+(vend?"high":"low")}>
+        <g fontSize="14" fill="#382b45"><text x="4" y="25">Clock</text><text x="4" y="60">Input</text><text x="4" y="96">Vend</text></g>
+        {[0,1,2].map(i=><g key={i} transform={"translate("+(92+i*84)+" 0)"} opacity={i<coins.length?1:.45}>
+          <path fill="none" stroke="#75568d" strokeWidth="2" d="M0 31V10H42V31H84"/>
+          <path d="M0 6V108" stroke="#9176a1" strokeDasharray="2 4"/>
+          <text x="31" y="61" fill="currentColor">{coins[i]??"–"}</text>
+          <path fill="none" stroke="#4b2c5a" strokeWidth="3" d={vend&&i===coins.length-1?"M0 102V81H84":"M0 102H84"}/>
+        </g>)}
+      </svg>
+      <div className="lab-buttons"><button onClick={()=>{if(vend||coins.includes(2))set([]);play(!playing)}}>{playing?"Pause":coins.length&&!vend&&!coins.includes(2)?"Continue with 1s":"Play 1 + 1 + 1"}</button>
+      <button disabled={playing} onClick={()=>set([2,2])}>Test 2 + 2</button></div>
       <ol>
         {coins.map((n, i) => (
           <li key={i}>

@@ -114,7 +114,7 @@ export default function Home() {
               <h3>{b}</h3>
               <p>{c}</p>{a==="Nilesat"&&<details><summary>Trace a satellite TV signal</summary>
       <ol className="flow"><li>Uplink station · encode and modulate the broadcast</li><li>Satellite transponder · filter, translate and amplify</li><li>Downlink · deliver the signal to a receiving dish</li><li>Receiver · demodulate and decode the program</li></ol>
-      <a href="/?certificate=nilesat#credentials">Training certificate ↗</a></details>}{a==="NAID" && <Link className="overview-link" href="/projects/protecto">Explore Protecto →</Link>}
+      <a href="?certificate=nilesat#credentials">Training certificate ↗</a></details>}{a==="NAID" && <Link className="overview-link" href="/projects/protecto">Explore Protecto →</Link>}
             </article>
           ))}
         </div>

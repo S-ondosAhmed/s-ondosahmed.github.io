@@ -30,6 +30,11 @@ const fs=require("node:fs");
     assert(await page.locator(".certificate").nth(1).evaluate(el=>el===document.activeElement));
     await visit("/projects/analog-ic");
     await capture("analog");
+    for(const [route,selector,name] of [["/","#amplifier","amplifier"],["/projects/udp-reliability",".experiment","udp"],["/projects/soda-controller",".transaction","fsm"],["/projects","h1","index"],["/about","h1","about"],["/","#originals","evidence"]]){
+      await visit(route);
+      await page.locator(selector).first().evaluate(el=>el.scrollIntoView());
+      await capture(name);
+    }
     await page.setViewportSize({width:920,height:1050});
     await visit("/overview");
     await page.emulateMedia({media:"print"});

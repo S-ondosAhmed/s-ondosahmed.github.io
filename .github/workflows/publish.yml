@@ -22,7 +22,18 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - uses: actions/cache@v4
+        id: documents
+        with:
+          path: |
+            public/Sondos-Ahmed-CV.pdf
+            public/portfolio-qr.png
+          key: documents-v2-${{ hashFiles('cv/main.tex') }}
       - name: Build public CV
+        if: steps.documents.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends texlive-latex-extra poppler-utils qrencode
@@ -31,10 +42,7 @@ jobs:
           pdfinfo /tmp/main.pdf
           test "$(pdfinfo /tmp/main.pdf | awk '/Pages:/ {print $2}')" = 2
           cp /tmp/main.pdf public/Sondos-Ahmed-CV.pdf
-      - run: npm ci
       - run: node scripts/thumbs.mjs
-      - run: npm run typecheck
-      - run: npm run lint
       - run: npm run build
       - name: Test desktop, mobile, accessibility and downloads
         run: |
@@ -91,6 +99,10 @@ jobs:
         with:
           name: website
           path: site
+      - uses: actions/download-artifact@v4
+        with:
+          name: visual-review
+          path: qa
       - name: Prepare a fast-forward release for review
         run: |
           test -s site/index.html
@@ -103,3 +115,8 @@ jobs:
           git add -A
           git commit -m "Build static portfolio from $GITHUB_SHA"
           git push origin "HEAD:refs/heads/release-$GITHUB_RUN_ID"
+          mkdir review
+          cp ../qa/review/*.jpg review/
+          git add review
+          git commit -m "Review screenshots outside the production tree"
+          git push origin "HEAD:refs/heads/review-$GITHUB_RUN_ID"

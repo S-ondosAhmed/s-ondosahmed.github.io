@@ -195,6 +195,7 @@ function Screen({ id }: { id: string }) {
       return (
         <div className="stages">
           <div>
+            <svg viewBox="0 0 100 100" role="img" aria-label="Conceptual state vector on a Bloch sphere" width="90"><circle cx="50" cy="50" r="38" fill="#eee8f5" stroke="#694883"/><ellipse cx="50" cy="50" rx="38" ry="12" fill="none" stroke="#694883" strokeDasharray="3 2"/><path d="M50 3V97M4 50H96M50 50L71 24l-7 2m7-2v8" fill="none" stroke="#382b45" strokeWidth="2"/></svg>
             Qubit<span>State vector</span>
           </div>
           <div>
@@ -211,6 +212,7 @@ function Screen({ id }: { id: string }) {
     case "aleef":
       return (
         <div className="services">
+          <ol className="flow"><li>Choose a service</li><li>Compare local providers</li><li>Review contact details</li><li>Arrange care</li></ol>
           <PawPrint /> <b>Find care for your pet</b>
           <div>
             <span>

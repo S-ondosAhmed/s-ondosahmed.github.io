@@ -29,12 +29,12 @@ function Delivery(){
  <p role="status">{600-t.received} additional deliveries for {t.extra} retransmissions. {i===2?"At this setting the receiver also sent 600 acknowledgments. Mean first-delivery delay rose from 0.377 to 35.699 ms.":""}</p></>
 }
 function Heat(){
- const seq=[33,36,34.5,35.5,34.5,33];
+ const seq=[34,35,34,35,33];
  const [i,set]=useState(2);
  return <><h3>Control near a threshold</h3><p>Illustrative sequence · DHT11 → Arduino → UART → ESP32 → fan and window. Compare a single threshold with a proposed two-threshold control.</p>
- <label className="note-range">Sample<input type="range" min="0" max="5" value={i} onChange={e=>set(+e.target.value)}/><b>{i+1} / 6</b></label>
- <p role="status">{seq[i]} °C · Single threshold (above 35 °C) <b>{seq[i]>35?"on":"off"}</b> · Proposed control <b>{i>0&&i<5?"on":"off"}</b></p>
- <p>The alternative switches on at 36 °C and stays on until 34 °C or below. This reduces switching if the temperature fluctuates near 35 °C.</p>
+ <label className="note-range">Sample<input type="range" min="0" max="4" value={i} onChange={e=>set(+e.target.value)}/><b>{i+1} / 5</b></label>
+ <p role="status">{seq[i]} °C · Single threshold (at 35 °C) <b>{seq[i]>=35?"on":"off"}</b> · Proposed control <b>{i>0&&i<4?"on":"off"}</b></p>
+ <p>The alternative switches on at 35 °C and stays on until 33 °C or below. This reduces switching if the temperature fluctuates near 35 °C.</p>
  <details><summary>Other sensor paths</summary><p>Two gas readings and the PIR motion signal travel over the same serial link. The ESP32 handles alarms and remote monitoring through Blynk.</p></details></>
 }
 function Solar(){

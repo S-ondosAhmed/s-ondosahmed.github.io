@@ -14,12 +14,13 @@ const base=process.env.TEST_URL;
  }
  assert(ids.size<=1,'Mixed builds');
  const routes=[...fs.readFileSync("out/sitemap.xml","utf8").matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
- const errors=[];
+ const errors=[];assert(routes.length>=16);
  for(const route of [...routes,'/404.html']){
  const p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
  p.on("pageerror",e=>errors.push(e.message));
  p.on("response",r=>{if(r.status()>=400)errors.push(r.url())});
  await p.goto(base+route,{waitUntil:"networkidle"});
+ console.log("Checking",route);
  assert(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor==='rgb(250, 249, 246)'&&document.documentElement.scrollWidth<=innerWidth),route);
  assert(await p.locator('footer a[href="https://github.com/S-ondosAhmed"]').count(),route);
  await p.evaluate(()=>Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()})));

@@ -2,9 +2,11 @@
 import { useState, useRef, useSyncExternalStore } from "react";
 import { Menu, X, RotateCcw, Copy, Check } from "lucide-react";
 import { useAnimateMini, useReducedMotion } from "motion/react";
+import {usePathname} from "next/navigation";
 import Link from "next/link";
 import { email, categories } from "./content";
 export function Navigation({ children }: { children: React.ReactNode }) {
+  const path=usePathname();
   const [open, set] = useState(false),
     button = useRef<HTMLButtonElement>(null);
   return (
@@ -30,6 +32,7 @@ export function Navigation({ children }: { children: React.ReactNode }) {
         {open ? <X /> : <Menu />}Menu
       </button>
       <nav
+        data-route={path.split("/")[1]||"home"}
         id="links"
         className={open ? "opened" : ""}
         onClick={() => set(false)}
