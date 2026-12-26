@@ -1,5 +1,6 @@
 import "./style.css";
 import "./publication.css";
+import "./editorial.css";
 import localFont from "next/font/local";
 import Link from "next/link";
 import Image from "next/image";
@@ -83,6 +84,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </div>
             <div className="foot flex justify-between items-center">
               <span>© {name}</span>
+              <Link href="/overview">Recruiter overview <ArrowUpRight/></Link>
               <a href="#top">
                 Back to top <ArrowUp />
               </a>

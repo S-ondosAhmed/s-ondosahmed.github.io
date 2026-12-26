@@ -20,13 +20,29 @@ function Modem(){
  <table><caption>Graph estimates, rounded</caption><thead><tr><th>Level</th><th>Eb/N₀ (dB)</th><th>Plotted BER</th></tr></thead>
  <tbody>{levels.map(([label,db,ber],n)=><tr key={label} data-focus={i===n}><th scope="row">{label}</th><td>{db}</td><td>{ber}</td></tr>)}</tbody></table></>
 }
+function Packet(){
+ const [step,advance]=useState(0);
+ const labels=["Send a packet","Retry packet","Return acknowledgment","Reset example"];
+ return <div className="delivery-path" data-packet={step}>
+ <h3>Follow one packet</h3>
+ <p>Illustrative loss and retry sequence · step {step+1} of 4</p>
+ <svg viewBox="0 0 340 144" role="img" aria-label="The sender retries a lost packet and the receiver returns an acknowledgment.">
+ <g fontSize="15" fill="#49305e" textAnchor="middle"><text x="45" y="18">Sender</text><text x="292" y="18">Receiver</text></g>
+ <path d="M45 24V140M292 24V140" stroke="#bda9cd" strokeDasharray="4 5"/>
+ {["Lost","Retry","ACK"].map((name,i)=><g key={name} opacity={step>i?1:0} transform={"translate(0 "+(52+i*38)+")"}>
+ <path className={step===i+1?"live-trace":""} d={["M45 0H167","M45 0H292","M292 0H45"][i]} pathLength="1" fill="none" stroke={i===0?"#9d3c20":"#654185"} strokeWidth="3"/>
+ <path stroke="#43344f" strokeWidth="2.5" fill="none" d={["M163 -5l10 10m0 -10l-10 10","M283 -6l9 6-9 6","M54 -6l-9 6 9 6"][i]}/>
+ <text x="90" y="-7" fontSize="13" fill="#412f50">{name}</text></g>)}</svg>
+ <div role="status">{["Ready to send.","The first send was lost. The sender waits until timeout.","The retry arrives. The receiver can now acknowledge it.","The acknowledgment arrives. The sender stops retrying."][step]}</div>
+ <button onClick={()=>advance((step+1)%4)}>{labels[step]}</button></div>
+}
 function Delivery(){
  const [i,set]=useState(2);
  const t=trials[i];
  return <><h3>What did retries cost?</h3><p>Choose a recorded loss setting. Each comparison covers 600 original messages.</p>
  <Pick options={trials.map(t=>t.loss+"% loss")} active={i} choose={set}/>
  <div key={i} className="bars">{[["UDP",t.received],["With retries",600],["Extra data sends",t.extra]].map(([label,count])=><div key={label}>{label} · {count}<span style={{width:Number(count)/6+"%"}}/></div>)}</div>
- <p role="status">{600-t.received} additional deliveries for {t.extra} retransmissions. {i===2?"At this setting the receiver also sent 600 acknowledgments. Mean first-delivery delay rose from 0.377 to 35.699 ms.":""}</p></>
+ <p role="status">{600-t.received} additional deliveries for {t.extra} retransmissions. {i===2?"At this setting the receiver also sent 600 acknowledgments. Mean first-delivery delay rose from 0.377 to 35.699 ms.":""}</p><Packet/></>
 }
 function Heat(){
  const seq=[34,35,34,35,33];

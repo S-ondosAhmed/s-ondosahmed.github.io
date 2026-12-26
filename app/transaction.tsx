@@ -1,5 +1,18 @@
 "use client";
 import { useEffect, useState } from "react";
+function evaluate(coins:number[]){
+ let total=0;
+ for(const input of coins){
+  if(input===0)total=0;
+  else if(total<3)total+=input;
+ }
+ return {total,vend:total>=3,change:Math.max(0,total-3)};
+}
+const tests:[string,number[],number,boolean,number][]=[
+ ["Insufficient credit",[1,1],2,false,0],["Exact price",[1,2],3,true,0],
+ ["Overpayment",[2,2],4,true,1],["Reset mid-sale",[2,0,1],1,false,0],
+ ["Ignore coin after vend",[1,2,2],3,true,0],["Reset after vend",[2,2,0],0,false,0]
+];
 export function Transaction() {
   const [coins, set] = useState<number[]>([]);
   const [playing,play]=useState(false);
@@ -11,8 +24,8 @@ export function Transaction() {
     },850);
     return ()=>clearTimeout(timer);
   },[playing,coins]);
-  const total = coins.reduce((a, b) => a + b, 0);
-  const vend = total >= 3;
+  const [report,verify]=useState<string[]>([]);
+  const {total,vend,change}=evaluate(coins);
   const state = vend ? 2 : total ? 1 : 0;
   return (
     <div className="transaction" id="transaction">
@@ -88,7 +101,7 @@ export function Transaction() {
       </div>
       <p aria-live="polite">
         State · <b>{vend ? "Dispense" : total ? "Collect" : "Idle"}</b> —{" "}
-        {total} / 3 credits · Change {Math.max(total - 3, 0)}
+        {total} / 3 credits · Change {change}
       </p>
       <svg viewBox="0 0 354 112" role="img" aria-label={"Clock diagram. Accepted credits "+(coins.join(", ")||"none")+". Dispense "+(vend?"high":"low")}>
         <g fontSize="14" fill="#382b45"><text x="4" y="25">Clock</text><text x="4" y="60">Input</text><text x="4" y="96">Vend</text></g>
@@ -109,6 +122,12 @@ export function Transaction() {
           </li>
         ))}
       </ol>
+      <button className="share" onClick={()=>verify(tests.map(([label,input,balance,sale,returned])=>{
+       const result=evaluate(input);
+       return (result.total===balance&&result.vend===sale&&result.change===returned?"Pass · ":"Fail · ")+label;
+      }))}>Run verification</button>
+      <div role="status" className="verification">{report.length>0&&<><b>{report.filter(x=>x.startsWith("Pass")).length} of {tests.length} checks passed · educational model</b>
+      <ul>{report.map(line=><li key={line}>{line}</li>)}</ul></>}</div>
     </div>
   );
 }

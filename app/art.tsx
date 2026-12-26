@@ -47,6 +47,11 @@ export function Ota() {
         {[40, 76, 214].map((y) => (
           <circle key={y} cx="260" cy={y} r="3" fill="currentColor" />
         ))}
+        <g className="stage-flow" aria-hidden="true" stroke="#914814" strokeWidth="4" strokeDasharray="8 7">
+          <path d="M165 115v27h-16v36h16v36h95M355 115v27h16v36h-16v36h-95"/>
+          <path d="M165 40v18h16v36h-16v21H260V76H321M355 40v18h-16v36h16v21h83"/>
+          <path d="M260 214V252h-16v36h16v28"/>
+        </g>
         <text x="260" y="23">
           VDD
         </text>

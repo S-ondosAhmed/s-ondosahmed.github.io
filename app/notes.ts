@@ -74,3 +74,13 @@ export const notes: Record<string, Note> = {
     "Compare a fast sit, a dropped pendant and a fall in a simulated trace. Which signals look alike? A validation plan would need to count both missed falls and false alarms, then test SMS delivery separately."
   ]
 };
+
+export const formulas:Record<string,[string,string]>={
+ "analog-ic":["VDS ≥ VGS − VTH","Long-channel saturation condition for an NMOS above threshold."],
+ "audio-amplifier":["Ipeak = Vpeak / R","For a purely resistive load. A speaker’s impedance varies with frequency."],
+ "radar":["ΔR ≈ c / (2B)","Ideal slant-range resolution for bandwidth B and wave speed c."],
+ "soda-controller":["change = max(0, credit − price)","Use the credit after accepting the current coin."],
+ "acoustic-modem":["BER = bit errors / bits tested","Count errors over the same aligned bit sequence."],
+ "udp-reliability":["Delivery = received / sent","Count unique original messages on both sides. Retries do not increase the denominator."],
+ "solar":["P = V × I","At each operating point, multiply terminal voltage by current."]
+};

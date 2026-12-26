@@ -1,3 +1,4 @@
+import {Diagram} from "../../diagram";
 import { Lab } from "../../labs";
 import {Share} from "../../share";
 import {evidence,trials} from "../../catalog";
@@ -5,7 +6,7 @@ import {base} from "../../url";
 import Image from "next/image";
 import { MockScreen } from "../../examples";
 import { projects } from "../../content";
-import { notes } from "../../notes";
+import { notes, formulas } from "../../notes";
 import { ExploreOta, Bias, Pulse } from "../../experiments";
 import { Art } from "../../art";
 import { notFound } from "next/navigation";
@@ -66,7 +67,7 @@ export default async function Detail(props: Props) {
         <MockScreen p={p} />
       ) : (
         <figure>
-          {p.slug === "analog-ic" ? <ExploreOta /> : <Art p={p} />}
+          {p.slug === "analog-ic" ? <ExploreOta /> : <Diagram title={p.title}><Art p={p} /></Diagram>}
           <figcaption>
             Fig. 01 · Conceptual illustration ·{" "}
             {p.slug === "analog-ic"
@@ -147,6 +148,7 @@ export default async function Detail(props: Props) {
           <span className="note-label">Project note · {p.category}</span>
           <h2 id="note-title">{note[0]}</h2>
           <p>{note[1]}</p>
+          {formulas[p.slug]&&<div className="note-formula"><strong>{formulas[p.slug][0]}</strong><span>{formulas[p.slug][1]}</span></div>}
           <p>{note[2]}</p>
           {p.slug === "analog-ic" && <Bias />}
           {p.slug === "radar" && <Pulse />}

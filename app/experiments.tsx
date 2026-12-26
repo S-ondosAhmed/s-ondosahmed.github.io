@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import {Diagram} from "./diagram";
 import { Ota } from "./art";
 
 const parts = [
@@ -13,7 +14,7 @@ export function ExploreOta() {
   const [part, select] = useState(0);
   return (
     <div className="ota-view" data-part={part}>
-      <Ota />
+      <Diagram title="CMOS operational transconductance amplifier"><Ota /></Diagram>
       <div className="parts" role="group" aria-label="Highlight a circuit stage">
         {parts.map(([label, title], i) => (
           <button key={label} type="button" aria-pressed={i === part}
