@@ -35,6 +35,7 @@ jobs:
           npm run qa
           node qa/mobile.cjs
           node qa/banner.cjs
+          node qa/review.cjs
       - run: npm run pages
       - name: Check static release
         run: |

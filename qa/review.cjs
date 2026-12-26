@@ -1,0 +1,41 @@
+const {chromium}=require("playwright-core");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"/usr/bin/chromium"});
+  try {
+    const home=process.env.TEST_URL||"http://localhost:3000";
+    const page=await browser.newPage({baseURL:home,reducedMotion:"reduce",viewport:{width:390,height:844}});
+    const folder="public/review";
+    fs.mkdirSync(folder,{recursive:true});
+    const capture=async name=>page.screenshot({path:folder+"/"+name+".jpg",quality:86});
+    const visit=async route=>{await page.goto(route,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready)};
+    await visit("/");
+    await capture("mobile");
+    console.log("Review: mobile work starts at",await page.locator("#work").evaluate(e=>e.offsetTop));
+    for(const link of await page.locator(".highlights a").all()){
+      const url=await link.getAttribute("href");
+      const result=await page.request.get(url);
+      assert.equal(result.status(),200);
+    }
+    await page.locator("#work").evaluate(el=>el.scrollIntoView());
+    await capture("projects");
+    await page.locator("#credentials").evaluate(el=>el.scrollIntoView());
+    await page.locator(".certificate img").evaluateAll(imgs=>Promise.all(imgs.map(img=>{img.loading="eager";return img.decode()})));
+    await capture("credentials");
+    await page.locator(".certificate").nth(1).click();
+    await page.locator("dialog img").evaluate(el=>el.decode());
+    await capture("viewer");
+    await page.keyboard.press("Escape");
+    assert(await page.locator(".certificate").nth(1).evaluate(el=>el===document.activeElement));
+    await visit("/projects/analog-ic");
+    await capture("analog");
+    await page.setViewportSize({width:920,height:1050});
+    await visit("/overview");
+    await page.emulateMedia({media:"print"});
+    const bytes=await page.pdf({format:"A4",preferCSSPageSize:true});
+    const count=(bytes.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length;
+    console.log("Review: recruiter A4 pages",count);
+    await capture("print");
+  } finally {await browser.close()}
+})();

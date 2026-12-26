@@ -1,7 +1,7 @@
 import { Chip } from "./chip";
 import { Gallery } from "./gallery";
 import Link from "next/link";
-import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Download, Mail, MapPin, Cpu, AudioLines, Layers, FileText } from "lucide-react";
 import {
   email,
   linkedin,
@@ -54,11 +54,11 @@ export default function Home() {
         </div>
         <Chip/>
       </div>
-      <div className="highlights">
-        <div><b>2028</b> Expected graduation</div>
-        <div><b>{education.cgpa}</b> CGPA</div>
-        <Link href="/projects"><b>{projects.length}</b> Engineering projects</Link>
-        <Link className="brief-link" href="/overview">Recruiter overview <ArrowRight/></Link>
+      <div className="highlights" role="group" aria-label="Explore engineering work">
+        <Link href="/projects/analog-ic"><Cpu aria-hidden="true"/>Analog IC design</Link>
+        <Link href="/projects?category=signal-processing"><AudioLines aria-hidden="true"/>Signal processing</Link>
+        <Link href="/projects"><Layers aria-hidden="true"/>{projects.length} projects</Link>
+        <Link className="brief-link" href="/overview"><FileText aria-hidden="true"/>Recruiter overview</Link>
       </div>
       <section id="work">
         <div className="heading">
