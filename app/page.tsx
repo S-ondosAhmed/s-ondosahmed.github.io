@@ -1,5 +1,7 @@
+import { Chip } from "./chip";
+import { Gallery } from "./gallery";
 import Link from "next/link";
-import { ArrowRight, Download, Mail, MapPin, Plus } from "lucide-react";
+import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
 import {
   email,
   linkedin,
@@ -8,7 +10,6 @@ import {
   projects,
   interests,
   experience,
-  credentials,
   name,
 } from "./content";
 import { Card } from "./cards";
@@ -36,66 +37,56 @@ export default function Home() {
           }),
         }}
       />
-      <div className="hero">
-        <div>
-          <small>Analog ICs · Digital design · Signal processing</small>
-          <h1>Sondos Ahmed</h1>
-          <div className="role">{degree} Student</div>
-          <p>
-            I explore semiconductor physics through circuit design, from a CMOS
-            amplifier in Cadence Virtuoso to a BJT speaker driver. I also build
-            and test digital controllers in Verilog.
-          </p>
-          <div className="academic">
-            {education.school}
-            <br />
-            <span>CGPA {education.cgpa} · Expected graduation 2028</span>
-          </div>
+      <div className="hero intro">
+        <div className="identity">
+          <small><span aria-hidden="true"/>Electronics &amp; Communication Engineering</small>
+          <h1>Sondos <span>Ahmed</span></h1>
+          <p>I’m an engineering student at Egypt University of Informatics. I design analog circuits, simulate semiconductor devices and explore how signals travel through real systems.</p>
           <div className="actions">
-            <a href="#work" className="btn solid">
-              Explore my work <ArrowRight />
-            </a>
-            <a className="btn" href="/Sondos-Ahmed-CV.pdf" download>
-              <Download />
-              Download CV
-            </a>
+            <a href="#work" className="btn solid">Explore my work <ArrowRight /></a>
+            <a className="btn" href="/Sondos-Ahmed-CV.pdf" download><Download /> Download CV</a>
           </div>
-          <Link className="overview-link" href="/overview">One-page overview for recruiters →</Link>
           <div className="social">
-            <a href={linkedin}>
-              <b className="text-lg">in</b> LinkedIn
-            </a>
-            <a href={"mailto:" + email}>
-              <Mail />
-              Email
-            </a>
-            <span>
-              <MapPin />
-              Cairo, Egypt
-            </span>
+            <a href={linkedin}><b>in</b> LinkedIn</a>
+            <a href={"mailto:"+email}><Mail/> Email</a>
+            <span><MapPin/> Cairo, Egypt</span>
           </div>
         </div>
-        <Amplifier />
+        <Chip/>
+      </div>
+      <div className="highlights">
+        <div><b>2028</b> Expected graduation</div>
+        <div><b>{education.cgpa}</b> CGPA</div>
+        <Link href="/projects"><b>{projects.length}</b> Engineering projects</Link>
+        <Link className="brief-link" href="/overview">Recruiter overview <ArrowRight/></Link>
       </div>
       <section id="work">
         <div className="heading">
           <h2>Selected projects</h2>
           <Link prefetch={false} href="/projects">
-            View all projects <ArrowRight />
+            All projects <ArrowRight />
           </Link>
         </div>
-        <p className="caption">
-          Open a case study for my contribution, or follow a project note to explore one design question. Illustrations are conceptual.
-        </p>
+
         <div className="cards">
           {projects.slice(0, 4).map((p) => (
             <Card key={p.slug} p={p} />
           ))}
         </div>
       </section>
-      <section className="split" aria-labelledby="more-work">
-        <h2 id="more-work">From the lab</h2>
-        <div>{projects.slice(4, 7).map(p => (
+      <section className="lab">
+        <div>
+          <small>Interactive experiment · 01</small>
+          <h2>When does a sine wave lose its shape?</h2>
+          <p>Raise the gain until the output reaches the voltage limit. The flat peaks show where the amplifier clips.</p>
+          <Link href="/projects/analog-ic#note">Explore MOSFET bias ↗</Link>
+          <Link href="/projects/radar#note">Try pulse compression ↗</Link>
+        </div>
+        <Amplifier/>
+      </section>
+      <section className="split lab-list" aria-labelledby="more-work">
+        <h2 id="more-work">Lab &amp; fieldwork</h2>
+        <div>{projects.slice(4, 8).map(p => (
           <Link className="lab-link" key={p.slug} href={"/projects/" + p.slug}>
             <span className="note-label">{p.category}</span>
             <h3>{p.title} ↗</h3>
@@ -108,9 +99,9 @@ export default function Home() {
         <div>
           {experience.map(([a, b, c]) => (
             <article className="timeline" key={a}>
-              <small>{a}</small>
+              <small>{a} · {a==="NAID"?"14 Jul – 8 Sep 2025":"120 hours"}</small>
               <h3>{b}</h3>
-              <p>{c}</p>
+              <p>{c}</p>{a==="NAID" && <Link className="overview-link" href="/projects/protecto">Explore Protecto →</Link>}
             </article>
           ))}
         </div>
@@ -127,6 +118,7 @@ export default function Home() {
           </p>
         </div>
       </section>
+      <Gallery/>
       <section className="split">
         <h2>Skills &amp; interests</h2>
         <div>
@@ -138,25 +130,7 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section className="split">
-        <h2>Credentials</h2>
-        <div>
-          {credentials.map(([a, b, url]) => (
-            <details key={a}>
-              <summary>
-                {a}
-                <Plus />
-              </summary>
-              <p>{b}</p>
-              {url && (
-                <a className="verify" href={url}>
-                  Verify credential ↗
-                </a>
-              )}
-            </details>
-          ))}
-        </div>
-      </section>
+
     </>
   );
 }

@@ -24,6 +24,6 @@ export default function Overview() {
     {experience.map(([org,,description])=><p key={org}><b>{org}</b> · {description}</p>)}
     <h2>Semiconductor training</h2>
     <p>Siemens Digital Industries Software · MOSFETs: Physical Effects and Models and Explore Next-Generation Transistor Technologies (2026).</p>
-    <Link className="overview-link" href="/projects">All projects →</Link>
+    <Link className="overview-link" href="/projects">All projects →</Link>{" · "}<Link className="overview-link" href="/#credentials">Certificates →</Link>
   </article>;
 }

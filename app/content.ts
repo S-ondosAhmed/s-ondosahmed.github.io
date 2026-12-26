@@ -172,6 +172,24 @@ export const projects: Project[] = [
       "acoustic-modem"
     ]
   },
+{
+  "slug": "protecto",
+  "title": "Protecto · Wearable Fall Detection",
+  "category": "Embedded Systems",
+  "tools": "C/C++ · Arduino IDE · Tinkercad · Inertial sensing",
+  "summary": "During my NAID biomedical internship, I led a student team proposing a wearable that could alert caregivers after a suspected fall.",
+  "objective": "Design a pendant or wrist-worn device that could request help even when the wearer cannot reach a phone or press a button.",
+  "role": "As the team lead, I coordinated the project and helped develop the business case for a subscription-free design. We presented Protecto to NAID mentors and guests at the close of the internship.",
+  "approach": "Our team simulated threshold-based detection in C/C++ using Tinkercad. The design combines acceleration with posture information to distinguish possible falls from everyday motion.",
+  "analysis": "The proposed controller would evaluate accelerometer and gyroscope readings, then use a GSM module to send a predefined SMS to up to three contacts.",
+  "result": "We delivered a software simulation and a business proposal. Hardware prototyping, user trials and clinical validation remain future steps. The simulation did not establish a real-world detection rate.",
+  "lesson": "A reliable alert depends on both detection and delivery. A correct decision on the wearable would still leave the caregiver uninformed if the message failed to arrive.",
+  "figure": "a wearable sensing movement, evaluating posture and sending a proposed caregiver alert",
+  "related": [
+    "smart-home",
+    "udp-reliability"
+  ]
+},
   {
     slug: "solar",
     lesson:
@@ -284,41 +302,15 @@ export const experience = [
   ],
   [
     "NAID",
-    "Biomedical Internship",
-    "I worked with biosignals and medical imaging, explored assistive device development and collaborated on a fall detection system.",
+    "Assistive Technologies · Biomedical Track",
+    "I worked with ECG, EMG and inertial sensors, studied medical imaging and led the Protecto team’s fall detection proposal.",
   ],
 ];
-export const credentials: [
-  title: string,
-  details: string,
-  verificationUrl?: string,
-][] = [
-  [
-    "Top Achiever Certificate",
-    "Recognition for outstanding academic performance and consistent dedication to coursework.",
-  ],
-  [
-    "Siemens · Explore Next-Generation Transistor Technologies",
-    "27 July–31 August 2026 · Siemens Digital Industries Software program project. Multi-gate FETs, quantum transport, tunneling and behavioral modeling of tunnel FETs.",
-  ],
-  [
-    "Siemens · MOSFETs: Physical Effects and Models",
-    "January–February 2026 · Siemens Digital Industries Software. MOS capacitor physics, current–voltage characteristics, short-channel effects and device reliability.",
-  ],
-  [
-    "Cisco · Networking Essentials",
-    "Hands-on practice with protocols and network configuration through NTI training.",
-  ],
-  [
-    "NTI · Networking Fundamentals",
-    "National Telecommunications Institute training in infrastructure, IP addressing, subnetting and troubleshooting.",
-  ],
-  [
-    "NAID · Biomedical Internship",
-    "Certificate of completion for the biomedical track at NAID.",
-  ],
-  [
-    "Nilesat · Satellite Communications and Digital Video Broadcasting Systems",
-    "Certificate of completion · 120-hour summer internship.",
-  ],
-];
+export const credentials = [
+  {id:"eui", issuer:"Egypt University of Informatics", title:"Top Achievers · Fall 2024", date:"26 May 2025", detail:"Recognition for outstanding academic performance at EUI’s Top Achievers Ceremony."},
+  {id:"transistors", issuer:"Siemens", title:"Explore Next-Generation Transistor Technologies", date:"27 Jul – 31 Aug 2026", detail:"Program project on multi-gate FETs, quantum transport, tunneling and behavioral models for tunnel transistors."},
+  {id:"mosfets", issuer:"Siemens", title:"MOSFETs: Physical Effects and Models", date:"Jan – Feb 2026", detail:"MOS capacitor physics, current–voltage characteristics, short-channel effects and device reliability."},
+  {id:"nilesat", issuer:"Nilesat", title:"Satellite Communications and Digital Video Broadcasting Systems", date:"Summer internship · 120 hours", detail:"Satellite links, DVB, VSAT networks, radio frequency technologies and ground stations."},
+  {id:"cisco", issuer:"Cisco Networking Academy", title:"Networking Essentials", date:"15 Sep 2024", detail:"Course completion in networking fundamentals and connectivity."},
+  {id:"nti", issuer:"National Telecommunication Institute", title:"Network Essentials", date:"13 Aug – 7 Sep 2024 · 60 hours · 98%", detail:"Training in network infrastructure, IP addressing, subnetting and troubleshooting. The student ID is hidden for privacy."},
+] as const;

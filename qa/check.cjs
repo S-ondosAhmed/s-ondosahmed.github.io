@@ -32,7 +32,7 @@ const { chromium } = require("playwright-core"),
     const links = await p
       .locator("a.project")
       .evaluateAll((a) => a.map((x) => x.getAttribute("href")));
-    assert.equal(links.length, 11);
+    assert.equal(links.length, 12);
     for (const path of ["/", "/projects", "/about", "/overview", ...links, "/missing"]) {
       await visit(path);
       for (const width of [1440, 320, 375, 390, 768, 1024, 1920]) {
@@ -85,7 +85,17 @@ const { chromium } = require("playwright-core"),
     await p.locator(".reset").click();
     assert(await p.getByRole("checkbox").isChecked());
     assert.equal(await p.locator("input").first().inputValue(), "0.5");
-    await p.locator("summary").first().click();
+    await p.locator(".chip-keys button").last().click();
+    assert.equal(await p.locator(".chip").getAttribute("data-layer"),"2");
+    assert.equal(await p.locator(".certificate").count(),6);
+    await p.locator(".certificate").first().click();
+    await p.locator("dialog[open]").waitFor();
+    for (let i=0;i<6;i++) {
+      await p.locator("dialog img").evaluate(img=>img.decode());
+      await p.keyboard.press("ArrowRight");
+    }
+    await p.keyboard.press("Escape");
+    assert(await p.locator("dialog").isHidden());
     await p.locator(".copy").click();
     assert.equal(
       await p.evaluate(() => navigator.clipboard.readText()),
@@ -156,7 +166,7 @@ const { chromium } = require("playwright-core"),
     await p.getByRole("slider").first().press("End");
     assert.match(await p.locator(".experiment").innerText(), /3.00 m/);
     await visit("/projects");
-    assert.equal(await p.locator(".note-link").count(), 11);
+    assert.equal(await p.locator(".note-link").count(), 12);
     await p.locator(".note-link").first().click();
     await p.waitForURL("**/analog-ic#note");
     assert.deepEqual(errors, []);

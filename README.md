@@ -2,7 +2,7 @@
 
 [Portfolio](https://s-ondosahmed.github.io/) · [Projects](https://s-ondosahmed.github.io/projects/)
 
-![Homepage including the interactive amplifier](public/portfolio-preview.jpg)
+![Homepage including the interactive chip](public/portfolio-preview.jpg)
 
 A statically generated Next.js App Router portfolio with strict TypeScript, Tailwind CSS v4, local fonts via next/font, Lucide, Motion and original SVG figures. No server secrets, CMS, analytics, external font calls or database are required.
 
@@ -100,3 +100,7 @@ Run node qa/mobile.cjs with the same environment settings for Chromium touch emu
 ## Project notes
 
 The project slug connects app/content.ts, app/notes.ts and the project illustration. Each note has a question, explanation, example and suggested check. Keep measured evidence separate from examples. The acoustic modem plot comes from the Team A MATLAB export. UDP totals are from investigation 4 and the CSE 231 thresholds follow the firmware and report. Update the count in qa/check.cjs when adding projects.
+
+## Certificate gallery
+
+The records in app/content.ts map to reviewed images in public/credentials. Publish only the redacted NTI preview. The NAID internship is documented in the Protecto case study. Keep original reports, editable presentations, personal identifiers and device secrets outside the published site.

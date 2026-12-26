@@ -15,12 +15,12 @@ export function Card({ p }: { p: Project }) {
         <h3>{p.title} <ArrowUpRight /></h3>
         <p>{p.summary}</p>
         <div className="tools">{p.tools}</div>
-        <strong>View project →</strong>
+
       </Link>
       {note && (
         <Link className="note-link" prefetch={false} href={url + "#note"}>
           <BookOpen aria-hidden="true" size={18} />
-          <span><span className="note-label">Project note</span>{note[0]}</span>
+          <span><span className="note-label">Project note ↗</span>{note[0]}</span>
         </Link>
       )}
     </article>

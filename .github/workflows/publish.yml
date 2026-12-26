@@ -22,26 +22,6 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Prepare certificate previews
-        run: |
-          git fetch --depth=1 origin e4f3bca9fbc67d23c9eb699885ed8a7d517898a6
-          git show 'FETCH_HEAD:projects/Sondos Ahmed Abdullah Ali .pdf' > "$RUNNER_TEMP/training.pdf"
-          python -m pip install --quiet pymupdf==1.25.5
-          python - <<'PY'
-          import fitz, os, re
-          for key, path in [('nti',os.environ['RUNNER_TEMP']+'/training.pdf'), ('cisco','public/credentials/cisco.pdf')]:
-              doc = fitz.open(path)
-              page = doc[0]
-              if key == 'nti':
-                  boxes = [fitz.Rect(*w[:4]) for w in page.get_text("words") if re.search(r'\d{6}',w[4])]
-                  assert len(boxes)==1, 'Manual review required for ID location'
-                  box = boxes[0]
-                  page.add_redact_annot(box+(-1,-1,1,1),fill=(1,1,1))
-                  page.apply_redactions()
-                  assert not re.search(r'\d{6}',page.get_text())
-              pix = page.get_pixmap(matrix=fitz.Matrix(1400/page.rect.width,1400/page.rect.width))
-              pix.save('public/credentials/'+key+'.jpg',jpg_quality=92)
-          PY
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
@@ -60,6 +40,8 @@ jobs:
         run: |
           test -s out/index.html
           test -s out/overview/index.html
+          test -s out/projects/protecto/index.html
+          test "$(find out/credentials -name '*.jpg' | wc -l)" -eq 6
           test -s out/figures/ber.png
           test -f out/.nojekyll
           cmp public/Sondos-Ahmed-CV.pdf out/Sondos-Ahmed-CV.pdf

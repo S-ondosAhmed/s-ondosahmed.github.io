@@ -52,6 +52,7 @@ export default async function Detail(props: Props) {
         <a href="#checks">Results</a>
         {note && <a href="#note">Project note ↓</a>}
       </nav>
+      {p.slug === "protecto" && <div className="tools">NAID · Biomedical internship · 14 July – 8 September 2025</div>}
       {p.slug === "soda-controller" ? (
         <MockScreen p={p} />
       ) : (
@@ -97,7 +98,7 @@ export default async function Detail(props: Props) {
       ))}
       <section className="row" id="checks">
         <h2>
-          {p.slug === "radar" || p.slug === "aleef"
+          {p.slug === "radar" || p.slug === "aleef" || p.slug === "protecto"
             ? "Outcome"
             : "Results & checks"}
         </h2>

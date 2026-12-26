@@ -56,6 +56,7 @@ export default function About() {
         matched filtering separates echoes. At Nilesat, I spent 120 hours
         studying satellite links, broadcasting and ground stations.
       </p>
+      <p>At NAID, I led the <Link href="/projects/protecto">Protecto</Link> team. We studied how a wearable could distinguish a fall from daily movement and alert a caregiver. That project made me think about who has to act on a sensor reading.</p>
       <section className="row">
         <h2>Education</h2>
         <p>

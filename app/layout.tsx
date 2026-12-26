@@ -1,4 +1,5 @@
 import "./style.css";
+import "./publication.css";
 import localFont from "next/font/local";
 import Link from "next/link";
 import Image from "next/image";
@@ -46,6 +47,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <Link prefetch={false} href="/#experience">
                 Experience
               </Link>
+              <Link prefetch={false} href="/#credentials">Certificates</Link>
               <Link prefetch={false} href="/about">
                 About
               </Link>

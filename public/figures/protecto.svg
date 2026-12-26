@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" fill="none" stroke="#513665" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M53 22Q87 123 127 22"/><rect x="66" y="75" width="50" height="62" rx="19" fill="#fff"/><circle cx="91" cy="105" r="11" fill="#d9bde7"/>
+<path d="M130 103H175L190 90L202 113L218 42L235 137L248 103H288M302 103H366M357 96L366 103L357 110" stroke="#805095"/>
+<rect x="396" y="31" width="79" height="111" rx="12" fill="#fff"/><path d="M426 41H445M429 132H442"/>
+<path d="M416 65H492V103H442L426 116V103H416Z" fill="#e5d7f1"/><path d="M427 77H479M427 90H456"/>
+<g font-family="monospace" text-anchor="middle" font-size="17" fill="#432d52" stroke="none"><text x="90" y="175">Wearable</text><text x="242" y="175">Motion check</text><text x="435" y="175">SMS alert</text></g></svg>

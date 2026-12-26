@@ -5,7 +5,7 @@ const { chromium } = require("playwright-core");
   });
   try {
     const page = await browser.newPage({
-      viewport: { width: 1360, height: 850 },
+      viewport: { width: 1360, height: 1050 },
       reducedMotion: "reduce",
     });
     await page.goto(process.env.TEST_URL || "http://localhost:3000", {

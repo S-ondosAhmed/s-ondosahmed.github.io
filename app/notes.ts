@@ -66,5 +66,11 @@ export const notes: Record<string, Note> = {
     "A sender waiting for an acknowledgment timeout can lose time that would otherwise carry new readings. The cost depends on the application’s deadline.",
     "At 15% configured loss, the retry experiment recovered 85 more original messages than the baseline across three trials. The extra transmissions also increased first-delivery delay.",
     "Compare the two modes at each loss setting. For a live display, consider the age of a reading when it arrives. For a file transfer, consider how many records are still missing."
+  ],
+  "protecto": [
+    "Can one acceleration spike identify a fall?",
+    "Sitting down abruptly and falling can both create a sharp peak. A threshold can flag a candidate event, but it cannot tell the whole story.",
+    "The Protecto proposal uses posture as a second clue. A sudden change in acceleration followed by a change in orientation deserves closer attention. A wrist and a pendant can move differently during the same activity.",
+    "Compare a fast sit, a dropped pendant and a fall in a simulated trace. Which signals look alike? A validation plan would need to count both missed falls and false alarms, then test SMS delivery separately."
   ]
 };
