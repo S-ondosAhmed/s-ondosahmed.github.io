@@ -17,6 +17,7 @@ export function Tracks({work}:{work:{slug:string,title:string,summary:string,too
  return <>
  <div className="lab-buttons noprint">{paths.map(([name])=><a key={name} aria-current={name===track[0]?"page":undefined} href={name==="Overview"?"/overview/":"/overview/?focus="+name.toLowerCase()}>{name}</a>)}
  <Share label="Copy this view" target={focus?"?focus="+focus:"/overview/"}/></div>
+ <div className="noprint">{track===paths[1]?<Link href={"/?certificate=mosfets#credentials"}>Siemens · MOSFET physics ↗</Link>:track===paths[2]?<Link href={"/?certificate=nilesat#credentials"}>Nilesat · Satellite communications ↗</Link>:track===paths[3]?<Link href="/projects/protecto/#contribution">NAID · Protecto leadership ↗</Link>:null}</div>
  <h2>{track===paths[0]?"Selected engineering work":track[0]+" engineering"}</h2>
  {track.slice(1).map(slug=>{
  const p=work.find(x=>x.slug===slug)!;

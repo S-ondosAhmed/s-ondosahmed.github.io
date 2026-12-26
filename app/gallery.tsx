@@ -11,7 +11,7 @@ export function Gallery() {
   const item = credentials[index];
   const [mounted, mount]=useState(false);
   const [zoom, enlarge]=useState(false);
-  const touch=useRef(0);
+  const touch=useRef(0), vertical=useRef(0);
   function select(i:number){
     setIndex(i); enlarge(false); mount(true);
     history.replaceState(history.state,"","/?certificate="+credentials[i].id+"#credentials");
@@ -45,8 +45,8 @@ export function Gallery() {
         )}
       </div>
       <dialog ref={dialog} onClose={()=>{mount(false);history.replaceState(history.state,"","/#credentials")}}
-        onTouchStart={e=>touch.current=e.touches[0].clientX}
-        onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-touch.current;if(!zoom&&Math.abs(dx)>70)step(dx<0?1:-1)}} aria-labelledby="cert-title"
+        onTouchStart={e=>{touch.current=e.touches[0].clientX;vertical.current=e.touches[0].clientY}}
+        onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-touch.current;if(!zoom&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-vertical.current))step(dx<0?1:-1)}} aria-labelledby="cert-title"
         onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}
         onKeyDown={e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)}}>
         <div className="viewer">

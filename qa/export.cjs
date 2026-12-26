@@ -12,7 +12,7 @@ const base=process.env.TEST_URL;
   for(const [,asset] of s.matchAll(/(_next\/static\/[\w.\-\/]+\.(?:css|js|woff2?|png|svg|jpg))/g))assert(files.includes(asset),f+' missing '+asset);
   if(f.endsWith('.html')){const id=s.match(/"b":"([\w-]+)"/);if(id)ids.add(id[1])}
  }
- assert(ids.size<=1,'Mixed builds');
+ assert(ids.size===1,'Mixed builds');
  const routes=[...fs.readFileSync("out/sitemap.xml","utf8").matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
  const errors=[];assert(routes.length>=16);
  for(const route of [...routes,'/404.html']){
@@ -21,12 +21,22 @@ const base=process.env.TEST_URL;
  p.on("response",r=>{if(r.status()>=400)errors.push(r.url())});
  await p.goto(base+route,{waitUntil:"networkidle"});
  console.log("Checking",route);
+ const links=await p.locator("a[href]").evaluateAll(as=>as.map(a=>a.href));
+ for(const href of links){
+   const url=new URL(href);
+   if(url.origin!==base)continue;
+   const name=url.pathname.slice(1).replace(/\/$/,"");
+   const file=!name?"index.html":files.includes(name+"/index.html")?name+"/index.html":name;
+   assert(files.includes(file),route+" broken "+href);
+   if(url.hash) assert(fs.readFileSync("out/"+file,"utf8").includes('id="'+url.hash.slice(1)+'"'),route+" missing anchor "+href);
+ }
  assert(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor==='rgb(250, 249, 246)'&&document.documentElement.scrollWidth<=innerWidth),route);
  assert(await p.locator('footer a[href="https://github.com/S-ondosAhmed"]').count(),route);
  await p.evaluate(()=>Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()})));
  if(route==='/'){
  await p.setViewportSize({width:667,height:320});
  if(await p.locator('.toggle').isVisible()){await p.locator('.toggle').click();await p.locator('nav a').last().scrollIntoViewIfNeeded();assert((await p.locator('nav a').last().boundingBox()).y<300);await p.keyboard.press('Escape')}
+ assert((await p.locator('.amp input[type=range]').last().evaluate(el=>getComputedStyle(el).backgroundSize)).includes("4px"));
  await p.getByText('Try clipping',{exact:true}).click();
  assert.match(await p.locator('.readings').innerText(),/5 V requested · 2 V delivered/);
  await p.getByRole('checkbox').uncheck();assert.match(await p.locator('.readings').innerText(),/5 V delivered/);

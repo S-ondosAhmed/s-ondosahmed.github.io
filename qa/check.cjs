@@ -35,7 +35,7 @@ const { chromium } = require("playwright-core"),
     assert.equal(links.length, 12);
     for (const path of ["/", "/projects", "/about", "/overview", ...links, "/missing"]) {
       await visit(path);
-      for (const width of [1440, 320, 375, 390, 768, 1024, 1920]) {
+      for (const width of [1440, 320, 375, 390, 430, 768, 1024, 1280, 1920]) {
         await p.setViewportSize({ width, height: 900 });
         const dw = await p.evaluate(() => document.documentElement.scrollWidth);
         assert(dw <= width, "Overflow at " + path + " " + width);

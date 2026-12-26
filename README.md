@@ -12,6 +12,7 @@ Use Node.js 24 LTS with npm. Run the following commands in the directory contain
 
 ```sh
 npm ci
+node scripts/thumbs.mjs
 npm run dev
 ```
 
@@ -30,33 +31,19 @@ Push changes to source to run type checks, lint, production tests and the static
 
 To refresh the repository banner, run `node qa/banner.cjs` with the production server running at localhost:3000 before exporting. The public folder includes both the banner and the release README, so each export preserves them.
 
-### Manual branch publishing
+### Releasing and rolling back
 
-This repository has two branches. Edit the Next.js app on **source**. The default **main** branch is a static website served from its root by GitHub Pages. Under Settings → Pages, select Deploy from a branch, main, /(root). The public origin is https://s-ondosahmed.github.io/.
-
-To publish changes, commit the updated source on the source branch, then run these commands from its clean checkout in a POSIX shell. The separate worktree prevents the source from being copied to the published site.
+CI compiles cv/main.tex with pdfLaTeX and checks for two pages. It generates the QR code with qrencode, builds certificate thumbnails with Sharp and checks the static output with qa/export.cjs. Edit the LaTeX source when updating the CV. Never upload a private alternative. The release branch contains the validated export. The matching review branch carries screenshots separately.
 
 ```sh
-npm ci
-npm run lint
-npm run typecheck
-npm run pages
-git fetch origin main
-git worktree add --detach ../portfolio-publish origin/main
-rsync -av --delete --exclude='.git' --exclude='/PROJECTS FILES*' out/ ../portfolio-publish/
-git -C ../portfolio-publish add -A
-git -C ../portfolio-publish diff --cached --stat
+git fetch origin
+git diff --stat origin/main origin/release-RUN_ID
+git push origin refs/remotes/origin/release-RUN_ID:refs/heads/main
 ```
 
-Inspect the staged changes before publishing. Keep .nojekyll at the root so the static assets in _next are served.
+Replace RUN_ID with the successful workflow run number in its URL. Use a normal fast-forward push. Rebuild if main changed. For rollback, revert the published commit on a clean main checkout and push normally. Check the live verification action and compare the version with the intended source commit.
 
-```sh
-git -C ../portfolio-publish commit -m "Publish updated portfolio"
-git -C ../portfolio-publish push origin HEAD:main
-git worktree remove ../portfolio-publish
-```
-
-Use `python3 -m http.server 8080 --directory out` to preview the static build locally. The server build and QA scripts below use the regular Next.js configuration. The Pages build exports directory routes and PNG social previews.
+For local export run `npm ci`, `node scripts/thumbs.mjs` and `npm run pages`. Serve out with Python on port 3000. Run `TEST_URL=http://localhost:3000 CHROME_PATH=/usr/bin/google-chrome node qa/export.cjs`. The committed PDF and QR are available for local development.
 
 ## Optional Vercel deployment
 

@@ -231,7 +231,7 @@ export function Amplifier() {
             <text x="268" y="117">
               {gain}×
             </text>
-            <text x="94" y="37">
+            <text x="94" y="27">
               In · {amp} V
             </text>
             <text x="466" y="27">
@@ -287,7 +287,7 @@ export function Amplifier() {
           </b>
         </label>
       ))}
-      <label>Frequency<input type="range" min="1" max="3" step="1" value={frequency} aria-valuetext={frequency+" kHz"} onChange={e=>tune(+e.target.value)}/><b>{frequency} kHz</b></label>
+      <label>Frequency<input type="range" min="1" max="3" step="1" style={{backgroundSize:((frequency-1)*50)+"% 4px,100% 4px"}} value={frequency} aria-valuetext={frequency+" kHz"} onChange={e=>tune(+e.target.value)}/><b>{frequency} kHz</b></label>
       <div className="limitline">
         <span>
           V<sub>ideal</sub> = A<sub>v</sub> × V<sub>in</sub>

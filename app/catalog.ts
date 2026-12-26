@@ -1,4 +1,4 @@
-import {projects} from "./content";
+import {projects,credentials} from "./content";
 import {notes} from "./notes";
 
 export const featured = ["analog-ic","audio-amplifier","soda-controller","radar"];
@@ -24,3 +24,4 @@ for(const p of projects){
  p.related.forEach(project);
 }
 Object.keys(evidence).forEach(project);
+if(new Set(credentials.map(c=>c.id)).size!==credentials.length)throw Error("Duplicate credential id");

@@ -200,3 +200,13 @@ body:has(.study) header:after{content:"";position:absolute;bottom:0;left:0;right
 .transaction button,.amp button{touch-action:manipulation}
 @media(max-width:480px){.experiment table{font-size:12px;overflow-wrap:anywhere}.experiment{padding:12px}.evidence-strip{padding-block:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:440px){
+.chip .callouts text{font-size:20px}
+.chip .callouts text:nth-of-type(3){translate:10px -4px}
+.intro .social a{min-height:44px}
+}
+.study-nav{position:relative}
+#evidence,#note,#contribution,#checks{scroll-margin-top:12px}
+.amp .scope svg{overflow:visible}
+@media print{.briefing .print-address a{color:#382b45}.briefing .print-address{break-inside:avoid}}

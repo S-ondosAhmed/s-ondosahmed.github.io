@@ -64,6 +64,7 @@ jobs:
           node qa/export.cjs
       - name: Check static release
         run: |
+          echo "$GITHUB_SHA" > out/revision.txt
           test -s out/index.html
           test -s out/overview/index.html
           test -s out/projects/protecto/index.html
@@ -107,8 +108,8 @@ jobs:
         run: |
           test -s site/index.html
           test -f site/.nojekyll
-          rsync -ac --delete --exclude='/.git' site/ release/
-          diff -qr --exclude=.git site release
+          rsync -ac --delete --exclude='/.git' --exclude='/.github' site/ release/
+          diff -qr --exclude=.git --exclude=.github site release
           cd release
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -120,3 +121,25 @@ jobs:
           git add review
           git commit -m "Review screenshots outside the production tree"
           git push origin "HEAD:refs/heads/review-$GITHUB_RUN_ID"
+
+  browsers:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: website
+          path: site
+      - run: npm ci
+      - run: npx playwright-core install --with-deps firefox webkit
+      - run: |
+          python3 -m http.server 3000 --directory site &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          node qa/engines.cjs
