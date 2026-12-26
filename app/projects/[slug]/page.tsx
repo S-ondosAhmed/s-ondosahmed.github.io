@@ -1,6 +1,9 @@
+import Image from "next/image";
 import { MockScreen } from "../../examples";
 import { projects } from "../../content";
-import { Art, Ota } from "../../art";
+import { notes } from "../../notes";
+import { ExploreOta, Bias, Pulse } from "../../experiments";
+import { Art } from "../../art";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 type Props = { params: Promise<{ slug: string }> };
@@ -31,6 +34,7 @@ export async function generateMetadata(props: Props) {
 export default async function Detail(props: Props) {
   const p = await get(props),
     i = projects.indexOf(p);
+  const note = notes[p.slug];
   const prev = projects[(i + projects.length - 1) % projects.length],
     next = projects[(i + 1) % projects.length];
   const related = p.related
@@ -43,15 +47,20 @@ export default async function Detail(props: Props) {
       <h1>{p.title}</h1>
       <p className="lead">{p.summary}</p>
       <div className="tools">{p.tools}</div>
+      <nav className="study-nav" aria-label="Case study">
+        <a href="#contribution">My contribution</a>
+        <a href="#checks">Results</a>
+        {note && <a href="#note">Project note ↓</a>}
+      </nav>
       {p.slug === "soda-controller" ? (
         <MockScreen p={p} />
       ) : (
         <figure>
-          {p.slug === "analog-ic" ? <Ota /> : <Art p={p} />}
+          {p.slug === "analog-ic" ? <ExploreOta /> : <Art p={p} />}
           <figcaption>
-            Conceptual illustration ·{" "}
+            Fig. 01 · Conceptual illustration ·{" "}
             {p.slug === "analog-ic"
-              ? "Example five-transistor OTA with a differential input pair and current mirror. The original simulation schematic is not shown."
+              ? "Five-transistor OTA. Select a stage to trace its function."
               : p.figure}
           </figcaption>
         </figure>
@@ -81,12 +90,12 @@ export default async function Detail(props: Props) {
           p.approach + " " + p.analysis,
         ],
       ].map(([label, copy]) => (
-        <section className="row" key={label}>
+        <section id={label === "My contribution" ? "contribution" : undefined} className="row" key={label}>
           <h2>{label}</h2>
           <p>{copy}</p>
         </section>
       ))}
-      <section className="row">
+      <section className="row" id="checks">
         <h2>
           {p.slug === "radar" || p.slug === "aleef"
             ? "Outcome"
@@ -95,10 +104,41 @@ export default async function Detail(props: Props) {
         <p>{p.result}</p>
       </section>
       {p.slug !== "soda-controller" && <MockScreen p={p} />}
-      <section className="row">
-        <h2>Engineering lesson</h2>
-        <p>{p.lesson}</p>
-      </section>
+      {p.slug === "acoustic-modem" && (
+        <figure className="measured">
+          <a href="/figures/ber.png" aria-label="Open original Manchester BER plot">
+            <Image src="/figures/ber.png" alt="Measured Manchester BER decreases across four recordings from L4 to L1 as estimated Eb/N₀ increases, close to the theoretical curve." width={1344} height={811} />
+          </a>
+          <figcaption>Fig. 02 · Original MATLAB output, ECE 421 Team A. Select to enlarge. The script displays zero errors at 2.5 × 10⁻⁴ on the logarithmic axis.</figcaption>
+        </figure>
+      )}
+      {p.slug === "udp-reliability" && (
+        <figure className="delivery">
+          <table>
+            <caption>Original messages delivered out of 600</caption>
+            <thead><tr><th scope="col">Loss</th><th scope="col">UDP</th><th scope="col">With retries</th><th scope="col">Extra sends</th></tr></thead>
+            <tbody>{[[0,600,0],[5,575,39],[15,515,104]].map(([loss,received,extra])=>(
+              <tr key={loss}><th scope="row">{loss}%</th><td>{received}</td><td>600</td><td>{extra}</td></tr>
+            ))}</tbody>
+          </table>
+          <figcaption>Table 01 · CSE 332, investigation 4. Three loopback trials per condition. Extra sends count data retransmissions only.</figcaption>
+        </figure>
+      )}
+      {note && (
+        <section className="project-note" id="note" aria-labelledby="note-title">
+          <span className="note-label">Project note · {p.category}</span>
+          <h2 id="note-title">{note[0]}</h2>
+          <p>{note[1]}</p>
+          <p>{note[2]}</p>
+          {p.slug === "analog-ic" && <Bias />}
+          {p.slug === "radar" && <Pulse />}
+          {p.slug === "audio-amplifier" && <Link href="/#amplifier">Try the voltage gain and clipping model →</Link>}
+          {p.slug === "soda-controller" && <a href="#transaction">Step through a transaction ↑</a>}
+          <h3>Try this check</h3>
+          <p>{note[3]}</p>
+          <aside><b>What I learned</b><p>{p.lesson}</p></aside>
+        </section>
+      )}
       <section className="row">
         <h2>Related projects</h2>
         <div>

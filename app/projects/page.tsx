@@ -5,15 +5,14 @@ export const metadata = {
   title: "Projects",
   alternates: { canonical: "/projects" },
   description:
-    "Browse eight engineering projects in electronics, digital design, signal processing and computing.",
+    "Browse engineering projects in electronics, digital design, signal processing and computing.",
 };
 export default function Projects() {
   return (
     <section className="inside">
       <h1>Projects</h1>
       <p className="caption">
-        Eight projects with conceptual illustrations. Select a category to
-        narrow the list.
+        Filter by field or jump directly to a project note. Project figures distinguish original results from conceptual models.
       </p>
       <Filters
         items={projects.map((p) => ({

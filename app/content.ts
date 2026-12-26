@@ -14,6 +14,8 @@ export const categories = [
   "Digital Design",
   "Signal Processing",
   "Computing",
+  "Embedded Systems",
+  "Communications",
   "Other",
 ] as const;
 export type Project = {
@@ -78,7 +80,7 @@ export const projects: Project[] = [
     slug: "soda-controller",
     lesson:
       "Two coin sequences can reach the same credit in different numbers of clock cycles. Checking intermediate states helps catch errors that a final balance can hide.",
-    related: ["exam-scheduling", "analog-ic"],
+    related: ["smart-home", "exam-scheduling"],
     title: "Soda Machine Controller",
     category: "Digital Design",
     tools: "Verilog · FSM · ModelSim · Quartus",
@@ -99,22 +101,76 @@ export const projects: Project[] = [
     slug: "radar",
     lesson:
       "Range and azimuth resolution come from different processing steps. Pulse compression separates echoes in delay, while coherent processing along the flight path resolves targets in azimuth.",
-    related: ["solar", "audio-amplifier"],
+    related: ["acoustic-modem", "audio-amplifier"],
     title: "Synthetic Aperture Radar Signal Processing",
     category: "Signal Processing",
-    tools: "Fourier transform · Convolution · Matched filtering",
+    tools: "MATLAB · Fourier transform · Convolution · Matched filtering",
     summary:
-      "I analyzed how matched filtering and Fourier transforms support SAR imaging, using Sentinel-1 as a case study.",
+      "I simulated radar pulse compression in MATLAB and presented Sentinel-1 as an example of synthetic aperture imaging.",
     objective:
       "Explain how synthetic aperture radar uses observations along a moving platform’s path to resolve features on the ground.",
-    role: "I analyzed the signal-processing methods and presented their role in satellite imaging.",
+    role: "I generated the chirp and its Fourier spectrum, modeled three noisy echoes and used convolution to illustrate range compression.",
     approach:
-      "I connected two views of the received signal. Convolution describes filtering in time, while the Fourier transform reveals frequency content.",
+      "The simulation uses a 10 μs chirp with 50 MHz bandwidth and echo delays of 1, 2.5 and 4 μs. These are model inputs.",
     analysis:
       "I examined how convolving an echo with a time-reversed, complex-conjugated copy of the transmitted waveform produces a narrow peak at the matching delay.",
     result:
       "My presentation used Sentinel-1 to explain how the timing of compressed echoes maps to target range in an Earth observation image.",
     figure: "Radar satellite and illuminated ground swath",
+  },
+  {
+    "slug": "acoustic-modem",
+    "title": "Acoustic Modem in MATLAB",
+    "category": "Signal Processing",
+    "tools": "MATLAB · Manchester coding · QPSK · DQPSK",
+    "summary": "I implemented line coding and passband modulation for a team acoustic modem and compared bit errors across four playback levels.",
+    "objective": "Transmit digital symbols over an audio channel and relate the measured bit error rate (BER) to the estimated energy per bit relative to noise density (Eb/N₀).",
+    "role": "I wrote the Manchester encoder and passband modulator, estimated Eb/N₀, and plotted measured BER against theory. I also implemented live DQPSK playback, recording and BER measurement on one laptop.",
+    "approach": "For Manchester coding, a one starts high and switches low at mid-bit. A zero reverses that order.",
+    "analysis": "In the passband path, I upsampled the symbols, applied a root-raised-cosine pulse and translated the complex waveform to a real carrier signal.",
+    "result": "The four Manchester recordings show a lower measured BER at higher estimated Eb/N₀. The plotted theoretical curve assumes additive white Gaussian noise. The live DQPSK experiment is a separate test.",
+    "lesson": "When no errors appear in a finite recording, the observation is limited by the number of bits tested. A logarithmic plot needs an explicit convention for zero.",
+    "figure": "Manchester transitions for the four bits 1, 0, 1, 1",
+    "related": [
+      "radar",
+      "audio-amplifier"
+    ]
+  },
+  {
+    "slug": "smart-home",
+    "title": "Smart Home Management & Security",
+    "category": "Embedded Systems",
+    "tools": "Arduino Uno · ESP32 · UART · Blynk",
+    "summary": "I integrated environmental and motion sensors and developed automation logic for a team-built smart home prototype.",
+    "objective": "Combine local sensing, access control and remote monitoring in a working scale model.",
+    "role": "I worked on sensor integration and automation logic. I joined the team for integration testing and presentation preparation.",
+    "approach": "The Arduino reads two gas sensors, a PIR motion detector and a DHT11. It sends five comma-separated values over serial at roughly two-second intervals.",
+    "analysis": "The ESP32 uses these readings to control ventilation and alarms. It also connects to Blynk for monitoring. The team’s access-control subsystem supports fingerprint and keypad entry.",
+    "result": "During the team’s heat test, the fan switched on and the window opened at a reported 36°C. Both returned to their initial states near 34°C. The firmware uses a single 35°C threshold in automatic mode.",
+    "lesson": "A sensor value needs units and context. Rescaling the gas sensor readings to 0–4095 preserves the input resolution and does not calibrate them in parts per million.",
+    "figure": "Arduino sensor readings sent over UART to an ESP32 controlling a fan and window",
+    "related": [
+      "soda-controller",
+      "udp-reliability"
+    ]
+  },
+  {
+    "slug": "udp-reliability",
+    "title": "UDP Reliability Under Packet Loss",
+    "category": "Communications",
+    "tools": "Python · UDP · Wireshark · CSV analysis",
+    "summary": "I measured how acknowledgments and retries changed message delivery, traffic and delay under controlled packet loss.",
+    "objective": "Determine when recovering a lost message is worth the delay for a real-time application.",
+    "role": "I ran sender, relay and receiver experiments, compared sequence numbers in CSV logs and checked traffic against Wireshark captures.",
+    "approach": "I varied packet size and sending rate, then compared baseline UDP with an acknowledgment scheme allowing up to three retries.",
+    "analysis": "Each loss setting used three trials of 200 original messages per mode. Running on loopback kept timestamps on a shared clock and excluded physical network links.",
+    "result": "At 15% configured loss, baseline UDP delivered 515 of 600 messages. Retries delivered all 600, at the cost of 104 additional data attempts and 600 acknowledgments. Mean first-delivery time rose from 0.377 to 35.699 ms.",
+    "lesson": "At 50 updates per second, a 200 ms timeout spans ten updates. For a live sensor display, the newest value may be more useful than a late copy of an older one.",
+    "figure": "UDP data passing through a relay with an acknowledgment returning to the sender",
+    "related": [
+      "smart-home",
+      "acoustic-modem"
+    ]
   },
   {
     slug: "solar",
@@ -223,7 +279,7 @@ export const interests = [
 export const experience = [
   [
     "Nilesat",
-    "Satellite Communication & Digital Video Broadcasting Internship",
+    "Satellite Communications and Digital Video Broadcasting Systems",
     "During 120 hours of summer training, I studied satellite communications, digital video broadcasting, VSAT networks, RF technologies and ground station infrastructure.",
   ],
   [
@@ -242,8 +298,12 @@ export const credentials: [
     "Recognition for outstanding academic performance and consistent dedication to coursework.",
   ],
   [
+    "Siemens · Explore Next-Generation Transistor Technologies",
+    "27 July–31 August 2026 · Siemens Digital Industries Software program project. Multi-gate FETs, quantum transport, tunneling and behavioral modeling of tunnel FETs.",
+  ],
+  [
     "Siemens · MOSFETs: Physical Effects and Models",
-    "Device modeling, CMOS technology, nanoscale effects and MOSFET performance analysis.",
+    "January–February 2026 · Siemens Digital Industries Software. MOS capacitor physics, current–voltage characteristics, short-channel effects and device reliability.",
   ],
   [
     "Cisco · Networking Essentials",
@@ -258,7 +318,7 @@ export const credentials: [
     "Certificate of completion for the biomedical track at NAID.",
   ],
   [
-    "Nilesat · Satellite Communication & DVB Internship",
-    "Certificate of completion for the 120-hour summer internship.",
+    "Nilesat · Satellite Communications and Digital Video Broadcasting Systems",
+    "Certificate of completion · 120-hour summer internship.",
   ],
 ];

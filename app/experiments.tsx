@@ -1,0 +1,75 @@
+"use client";
+
+import { useState } from "react";
+import { Ota } from "./art";
+
+const parts = [
+  ["M1 & M2", "Input pair", "A differential voltage steers the bias current between the two branches."],
+  ["M3 & M4", "Current mirror", "The left PMOS sets the mirror voltage. The right PMOS copies its current into the output branch."],
+  ["M5", "Tail source", "The bias voltage sets the total current shared by M1 and M2. M5 needs voltage headroom to regulate that current."],
+];
+
+export function ExploreOta() {
+  const [part, select] = useState(0);
+  return (
+    <div className="ota-view" data-part={part}>
+      <Ota />
+      <div className="parts" role="group" aria-label="Highlight a circuit stage">
+        {parts.map(([label, title], i) => (
+          <button key={label} type="button" aria-pressed={i === part}
+            onClick={() => select(i)} onFocus={() => select(i)}>
+            {label} · {title}
+          </button>
+        ))}
+      </div>
+      <p aria-live="polite">{parts[part][2]}</p>
+    </div>
+  );
+}
+
+function Range({label, value, change, max, step, unit}: {
+  label:string; value:number; change:(v:number)=>void; max:number; step:number; unit:string
+}) {
+  return <label className="note-range">{label}
+    <input type="range" min={unit === "MHz" ? 5 : 0} max={max} step={step} value={value}
+      aria-valuetext={value + " " + unit} onChange={e=>change(Number(e.target.value))}/>
+    <b>{value} {unit}</b>
+  </label>;
+}
+
+export function Bias() {
+  const [gate, setGate] = useState(1.2);
+  const [drain, setDrain] = useState(1);
+  const overdrive = Math.round((gate - 0.5)*100)/100;
+  const region = overdrive <= 0 ? "Cutoff" : drain < overdrive ? "Triode" : "Saturation";
+  return <div className="experiment">
+    <h3>Explore NMOS operating regions</h3>
+    <p>Ideal long-channel model with a fixed 0.5 V threshold. Values are illustrative.</p>
+    <Range label="VGS" value={gate} change={setGate} max={2} step={0.05} unit="V"/>
+    <Range label="VDS" value={drain} change={setDrain} max={2} step={0.05} unit="V"/>
+    <p aria-live="polite"><b>{region}</b> · {overdrive <= 0 ? "Gate voltage is at or below threshold." :
+      "Saturation begins at VDS = " + overdrive.toFixed(2) + " V."}</p>
+    <button type="button" onClick={()=>{setGate(1.2);setDrain(1)}}>Reset bias</button>
+  </div>;
+}
+
+export function Pulse() {
+  const [band, setBand] = useState(50);
+  const [delay, setDelay] = useState(0);
+  const points = Array.from({length:401}, (_,i)=>{
+    const x = Math.PI * band * ((i-200)*2-delay)/1000;
+    return [i+10,110-94*Math.abs(x===0 ? 1 : Math.sin(x)/x)].join(",");
+  }).join(" ");
+  return <div className="experiment">
+    <h3>Explore pulse compression</h3>
+    <p>Idealized matched-filter magnitude for a rectangular spectrum. The time axis spans −400 to +400 ns relative to a reference echo.</p>
+    <svg viewBox="0 0 420 125" role="img" aria-label={"Normalized pulse centered at "+delay+" nanoseconds, first nulls at plus and minus "+(1000/band).toFixed(1)+" nanoseconds from the peak"}>
+      <path stroke="#9687a1" fill="none" d="M10 10V110H410M210 10V110" />
+      <polyline fill="none" stroke="#71468d" strokeWidth="2.5" points={points} />
+    </svg>
+    <Range label="Bandwidth" value={band} max={50} step={5} unit="MHz" change={setBand}/>
+    <Range label="Delay" value={delay} max={180} step={10} unit="ns" change={setDelay}/>
+    <p aria-live="polite">Approximate slant-range resolution in free space · <b>{(150/band).toFixed(2)} m</b></p>
+    <button type="button" onClick={()=>{setBand(50);setDelay(0)}}>Reset pulse</button>
+  </div>;
+}

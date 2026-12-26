@@ -32,8 +32,8 @@ const { chromium } = require("playwright-core"),
     const links = await p
       .locator("a.project")
       .evaluateAll((a) => a.map((x) => x.getAttribute("href")));
-    assert.equal(links.length, 8);
-    for (const path of ["/", "/projects", "/about", ...links, "/missing"]) {
+    assert.equal(links.length, 11);
+    for (const path of ["/", "/projects", "/about", "/overview", ...links, "/missing"]) {
       await visit(path);
       for (const width of [1440, 320, 375, 390, 768, 1024, 1920]) {
         await p.setViewportSize({ width, height: 900 });
@@ -147,6 +147,18 @@ const { chromium } = require("playwright-core"),
         .readFileSync("public/Sondos-Ahmed-CV.pdf")
         .equals(require("fs").readFileSync("qa/screens/verified.pdf")),
     );
+    await visit("/projects/analog-ic#note");
+    await p.getByRole("slider").first().press("Home");
+    assert.match(await p.locator(".experiment").innerText(), /Cutoff/);
+    await p.locator(".parts button").last().click();
+    assert.equal(await p.locator(".ota-view").getAttribute("data-part"), "2");
+    await visit("/projects/radar#note");
+    await p.getByRole("slider").first().press("End");
+    assert.match(await p.locator(".experiment").innerText(), /3.00 m/);
+    await visit("/projects");
+    assert.equal(await p.locator(".note-link").count(), 11);
+    await p.locator(".note-link").first().click();
+    await p.waitForURL("**/analog-ic#note");
     assert.deepEqual(errors, []);
     console.log("interaction checks passed");
   } finally {

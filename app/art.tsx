@@ -25,6 +25,11 @@ export function Ota() {
         fill="none"
         strokeLinejoin="round"
       >
+        <g fill="#dbc4ef" stroke="#70418a" strokeDasharray="5 4" aria-hidden="true">
+          <rect className="pair" x="105" y="126" width="310" height="70" rx="14" />
+          <rect className="mirror" x="105" y="48" width="310" height="57" rx="14" />
+          <rect className="tail" x="210" y="236" width="102" height="65" rx="14" />
+        </g>
         <path d="M260 30V40M165 40H355M260 214V252M260 288V316m-16 0h32m-26 6h20m-15 6h10" />
         {[1, -1].map((d) => (
           <g transform={"translate(260 0) scale(" + d + " 1)"} key={d}>

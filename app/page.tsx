@@ -60,6 +60,7 @@ export default function Home() {
               Download CV
             </a>
           </div>
+          <Link className="overview-link" href="/overview">One-page overview for recruiters →</Link>
           <div className="social">
             <a href={linkedin}>
               <b className="text-lg">in</b> LinkedIn
@@ -84,14 +85,23 @@ export default function Home() {
           </Link>
         </div>
         <p className="caption">
-          Each case study pairs a conceptual illustration with my design
-          decisions and checks.
+          Open a case study for my contribution, or follow a project note to explore one design question. Illustrations are conceptual.
         </p>
         <div className="cards">
           {projects.slice(0, 4).map((p) => (
             <Card key={p.slug} p={p} />
           ))}
         </div>
+      </section>
+      <section className="split" aria-labelledby="more-work">
+        <h2 id="more-work">From the lab</h2>
+        <div>{projects.slice(4, 7).map(p => (
+          <Link className="lab-link" key={p.slug} href={"/projects/" + p.slug}>
+            <span className="note-label">{p.category}</span>
+            <h3>{p.title} ↗</h3>
+            <p>{p.summary}</p>
+          </Link>
+        ))}</div>
       </section>
       <section className="split" id="experience">
         <h2>Internships</h2>

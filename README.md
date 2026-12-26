@@ -26,7 +26,7 @@ npm start
 
 ## GitHub Pages
 
-For automatic publishing, choose GitHub Actions in Settings → Pages and allow the source branch to deploy to the github-pages environment. The workflow in .github/workflows/publish.yml builds, checks and publishes each push to source directly. It leaves main as the last manually exported snapshot. Use one publishing method at a time.
+Push changes to source to run type checks, lint, production tests and the static export. The workflow stages a release branch named release-RUN_ID based on main. Review its diff, then fast-forward main to the release from an authenticated checkout. GitHub Pages serves main from its root. Never commit private coursework or credentials to a public branch.
 
 To refresh the repository banner, run `node qa/banner.cjs` with the production server running at localhost:3000 before exporting. The public folder includes both the banner and the release README, so each export preserves them.
 
@@ -43,7 +43,7 @@ npm run typecheck
 npm run pages
 git fetch origin main
 git worktree add --detach ../portfolio-publish origin/main
-rsync -av --delete --exclude='.git' out/ ../portfolio-publish/
+rsync -av --delete --exclude='.git' --exclude='/PROJECTS FILES*' out/ ../portfolio-publish/
 git -C ../portfolio-publish add -A
 git -C ../portfolio-publish diff --cached --stat
 ```
@@ -68,7 +68,7 @@ Use `python3 -m http.server 8080 --directory out` to preview the static build lo
 
 ## Editing
 
-- app/content.ts holds all eight projects, categories, credentials, experience, education, interests and contact data. Use stable unique slugs. The first four projects are featured. The detail routes and sitemap follow this list. Update the project count in app/projects/page.tsx if adding work.
+- app/content.ts holds all projects, categories, credentials, experience, education, interests and contact data. Use stable unique slugs. The first four projects are featured. The detail routes and sitemap follow this list. Update the project count in app/projects/page.tsx if adding work.
 - Each project has a technical lesson and two related slugs. Keep these references valid when renaming pages. Filter links use the category in lowercase with hyphens, e.g. /projects?category=digital-design.
 - public/figures contains one editable SVG per project, named by slug. app/art.tsx renders them and contains a separate illustrative OTA schematic. These are conceptual drawings. app/examples.tsx and app/transaction.tsx contain labeled mockups and a sample vending state model. None are original lab evidence.
 - To replace a mockup, place the authorized screenshot in public/evidence, strip personal data and metadata, and add an entry to the artifacts object in app/examples.tsx. Use the project slug as the key and supply src, width, height, alt and caption. The image automatically replaces the teaching example. Use captions that identify the test setup, units and source. Only report measurements that can be verified.
@@ -96,3 +96,7 @@ Run node qa/mobile.cjs with the same environment settings for Chromium touch emu
 - Quantum — include an original course illustration of the state representation.
 - Exam scheduler — use a sanitized run with fictional student identifiers.
 - Aleef — use team-approved screens or the business canvas with sensitive financial data removed.
+
+## Project notes
+
+The project slug connects app/content.ts, app/notes.ts and the project illustration. Each note has a question, explanation, example and suggested check. Keep measured evidence separate from examples. The acoustic modem plot comes from the Team A MATLAB export. UDP totals are from investigation 4 and the CSE 231 thresholds follow the firmware and report. Update the count in qa/check.cjs when adding projects.

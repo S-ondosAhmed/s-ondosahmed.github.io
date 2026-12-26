@@ -1,4 +1,4 @@
-name: Publish portfolio
+name: Build and stage portfolio
 on:
   push:
     branches: [source]
@@ -10,6 +10,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      CHROME_PATH: /usr/bin/google-chrome
+      TEST_URL: http://localhost:3000
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,20 +25,55 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
+      - run: npm run build
+      - name: Test desktop, mobile, accessibility and downloads
+        run: |
+          node node_modules/next/dist/bin/next start &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          curl --retry 15 --retry-connrefused -fsS http://localhost:3000/ -o /dev/null
+          npm run qa
+          node qa/mobile.cjs
+          node qa/banner.cjs
       - run: npm run pages
-      - run: test -s out/index.html && test -s out/Sondos-Ahmed-CV.pdf && test -s out/projects/soda-controller/index.html
-      - uses: actions/upload-pages-artifact@v3
+      - name: Check static release
+        run: |
+          test -s out/index.html
+          test -s out/overview/index.html
+          test -s out/figures/ber.png
+          test -f out/.nojekyll
+          cmp public/Sondos-Ahmed-CV.pdf out/Sondos-Ahmed-CV.pdf
+          for slug in acoustic-modem smart-home udp-reliability radar; do
+            grep -q 'id="note"' "out/projects/$slug/index.html"
+          done
+      - uses: actions/upload-artifact@v4
         with:
-          path: out
-  deploy:
+          name: website
+          path: out/
+          include-hidden-files: true
+          retention-days: 3
+  stage:
     needs: build
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      contents: write
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: release
+      - uses: actions/download-artifact@v4
+        with:
+          name: website
+          path: site
+      - name: Prepare a fast-forward release for review
+        run: |
+          test -s site/index.html
+          test -f site/.nojekyll
+          rsync -a --delete --exclude='/.git' --exclude='/PROJECTS FILES*' site/ release/
+          cd release
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Build static portfolio from $GITHUB_SHA"
+          git push origin "HEAD:refs/heads/release-$GITHUB_RUN_ID"

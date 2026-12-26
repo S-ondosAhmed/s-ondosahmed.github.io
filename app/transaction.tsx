@@ -6,7 +6,7 @@ export function Transaction() {
   const vend = total >= 3;
   const state = vend ? 2 : total ? 1 : 0;
   return (
-    <div className="transaction">
+    <div className="transaction" id="transaction">
       <svg viewBox="0 0 420 148" aria-hidden="true" className="states">
         <defs>
           <marker
