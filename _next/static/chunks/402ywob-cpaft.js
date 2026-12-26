@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,70014,a=>{"use strict";var b=a.i(43476);a.s(["Print",0,function(){return(0,b.jsx)("button",{className:"btn solid",onClick:()=>window.print(),children:"Print or save PDF"})}])}]);
