@@ -38,5 +38,19 @@ jobs:
           PY
       - name: Measure mobile homepage
         run: |
-          npx --yes lighthouse@12.8.2 https://s-ondosahmed.github.io/ --quiet --chrome-flags="--headless" --output=json --output-path=/tmp/report.json
-          node -e 'const r=require("/tmp/report.json"); for(const [k,c] of Object.entries(r.categories))console.log("Score",k,c.score); for(const a of Object.values(r.audits))if(a.score!==null&&a.score<.9)console.log(a.id,a.displayValue||"")'
+          npm install --prefix /tmp/mobile-report --no-save lighthouse@12.8.2
+          for pass in 1 2 3; do
+            /tmp/mobile-report/node_modules/.bin/lighthouse https://s-ondosahmed.github.io/ --quiet --chrome-flags="--headless" --output=json --output-path=/tmp/report-$pass.json
+          done
+          node <<'JS'
+          const reports=[1,2,3].map(i=>require('/tmp/report-'+i+'.json'));
+          function summary(label,values){console.log("Score",label,values,"median",values.slice().sort((a,b)=>a-b)[1])}
+          for(const k of Object.keys(reports[0].categories))summary(k,reports.map(r=>r.categories[k].score));
+          for(const k of ["largest-contentful-paint","total-blocking-time","cumulative-layout-shift","speed-index"])summary(k,reports.map(r=>Math.round(r.audits[k].numericValue*100)/100));
+          for(const r of reports) console.log("Score CPU benchmark", r.environment.benchmarkIndex, r.audits['bootup-time'].details.items.slice(0,3).map(i=>[i.url,i.total]));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-lighthouse
+          path: /tmp/report-*.json
+          retention-days: 7
