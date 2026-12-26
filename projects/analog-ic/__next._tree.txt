@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/2fo6vkx5fh1xb.css","style"]
+:HL["/_next/static/chunks/41m1h666anews.css","style"]
 :HL["/_next/static/media/inter_latin_wght_normal-s.p.0ps9264ojju_p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/manrope_latin_wght_normal-s.p.0qrm-m0mth6sk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"analog-ic","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":96,"c":"$Q2"}]]
-0:{"b":"k1j8o3svI_sULqJ3rSVdL","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"z_fZM7HHUMs8h-el4Lvop","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
