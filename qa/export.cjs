@@ -5,6 +5,10 @@ const base=process.env.TEST_URL;
  try{
  const files=fs.readdirSync('out',{recursive:true});
  const ids=new Set();
+ for(const file of fs.readdirSync("public",{recursive:true})){
+   if(fs.statSync("public/"+file).isDirectory())continue;
+   assert(/^(?:README\.md|Sondos-Ahmed-CV\.pdf|portfolio-(?:preview\.jpg|qr\.png)|(?:mosfet|sa)\.svg|credentials\/(?:mosfets|transistors|nilesat|cisco|nti|eui)\.(?:jpg|webp)|credentials\/cisco\.pdf|figures\/(?:[a-z-]+\.svg|home-schematic\.jpg|ber\.png))$/.test(file),"Unreviewed public asset "+file)
+ }
  for(const f of files){
   assert(!/\.(zip|docx?|pptx?|pcapng?|ino|env|pem)$/i.test(f),f);
   if(!/\.(html|txt|css)$/.test(f))continue;

@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef, useSyncExternalStore } from "react";
 import { Menu, X, RotateCcw, Copy, Check } from "lucide-react";
-import { useAnimateMini, useReducedMotion } from "motion/react";
+
 import {usePathname} from "next/navigation";
 import Link from "next/link";
 import { email, categories } from "./content";
@@ -144,8 +144,7 @@ export function Amplifier() {
   const [amp, A] = useState(0.5),
     [gain, G] = useState(3),
     [active, set] = useState(-1);
-  const reduced = useReducedMotion();
-  const [resetIcon, animate] = useAnimateMini<HTMLSpanElement>();
+  const resetIcon = useRef<HTMLSpanElement>(null);
   const [limit, enable] = useState(true);
   const out = Number((amp * gain).toFixed(2)),
     peak = limit ? Math.min(out, 2) : out;
@@ -166,12 +165,12 @@ export function Amplifier() {
           className="reset"
           aria-label="Reset amplifier"
           onClick={() => {
-            if (!reduced && resetIcon.current)
-              animate(
-                resetIcon.current,
-                { transform: ["rotate(-90deg)", "rotate(0deg)"] },
-                { duration: 0.22 },
-              );
+            if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+              const icon=resetIcon.current;
+              if(icon)void import("motion/mini").then(({animate})=>{
+                if(icon.isConnected)animate(icon,{transform:["rotate(-90deg)","rotate(0deg)"]},{duration:0.22});
+              }).catch(()=>{/* Reset also works offline without animation. */});
+            }
             A(0.5);
             G(3); tune(1); compare(false);
             enable(true);
@@ -242,7 +241,7 @@ export function Amplifier() {
         {["Input", "Gain", "Output"].map((n, i) => (
           <button
             key={n}
-            aria-label={n + " explanation"}
+            aria-label={n + " ⓘ explanation"}
             aria-pressed={active === i}
             onFocus={() => set(i)}
             onClick={() => set(i)}

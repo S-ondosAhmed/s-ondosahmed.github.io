@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { memo, useState } from "react";
 
 const layers = [
   ["Silicon die", "The die holds the transistors and the metal tracks that connect them."],
@@ -17,6 +17,18 @@ export function Chip() {
   const [active, select] = useState(0);
   return (
     <figure className="chip" data-exploded={split} data-layer={active}>
+      <Drawing/>
+      <button className="explode" aria-pressed={split} onClick={()=>expand(!split)}>{split?"Reassemble":"Separate layers"}</button>
+      <div className="chip-keys" role="group" aria-label="Explore the chip illustration">
+        {layers.map(([name],i)=><button key={name} aria-pressed={active===i}
+          onClick={()=>select(i)} onFocus={()=>select(i)} onPointerEnter={e=>{if(e.pointerType==="mouse")select(i)}}>{name}</button>)}
+      </div>
+      <figcaption key={active} aria-live="polite">{layers[active][1]}</figcaption>
+    </figure>
+  );
+}
+
+const Drawing=memo(function Drawing(){return (
       <svg viewBox="0 0 600 366" role="img" aria-label="Cutaway of a wire-bonded integrated circuit. A patterned silicon die connects to metal leads on all four sides.">
         <defs>
           <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
@@ -99,12 +111,4 @@ export function Chip() {
           <circle cx="239" cy="144" r="4" stroke="white"/><circle cx="405" cy="198" r="4" stroke="white"/><circle cx="389" cy="291" r="4" stroke="white"/>
         </g>
       </svg>
-      <button className="explode" aria-pressed={split} onClick={()=>expand(!split)}>{split?"Reassemble":"Separate layers"}</button>
-      <div className="chip-keys" role="group" aria-label="Explore the chip illustration">
-        {layers.map(([name],i)=><button key={name} aria-pressed={active===i}
-          onClick={()=>select(i)} onFocus={()=>select(i)} onPointerEnter={e=>{if(e.pointerType==="mouse")select(i)}}>{name}</button>)}
-      </div>
-      <figcaption key={active} aria-live="polite">{layers[active][1]}</figcaption>
-    </figure>
-  );
-}
+)});
