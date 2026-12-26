@@ -104,6 +104,14 @@ export default async function Detail(props: Props) {
         <p>{p.result}</p>
       </section>
       {p.slug !== "soda-controller" && <MockScreen p={p} />}
+      {p.slug === "smart-home" && (
+        <figure className="measured">
+          <a href="/figures/home-schematic.jpg" aria-label="Open the original team schematic">
+            <Image src="/figures/home-schematic.jpg" alt="ESP32 and Arduino wiring with gas, temperature and motion sensors, fingerprint reader, keypad, servo motors and fan driver." width={1017} height={806} />
+          </a>
+          <figcaption>Fig. 02 · CSE 231 team schematic from the project report. The lower section shows the Arduino sensor inputs. Select to enlarge.</figcaption>
+        </figure>
+      )}
       {p.slug === "acoustic-modem" && (
         <figure className="measured">
           <a href="/figures/ber.png" aria-label="Open original Manchester BER plot">

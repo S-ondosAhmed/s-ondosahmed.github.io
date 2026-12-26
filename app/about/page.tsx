@@ -52,7 +52,7 @@ export default function About() {
       </p>
       <p>
         I’m also interested in how we recover information from a signal. My{" "}
-        <Link href="/projects/radar">radar presentation</Link> explored how
+        <Link href="/projects/radar">MATLAB radar simulation</Link> explored how
         matched filtering separates echoes. At Nilesat, I spent 120 hours
         studying satellite links, broadcasting and ground stations.
       </p>
