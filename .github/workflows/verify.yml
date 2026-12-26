@@ -1,0 +1,42 @@
+name: Verify published portfolio
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare published pages and downloads to the release
+        run: |
+          python3 - <<'PY'
+          import pathlib, urllib.request, time, concurrent.futures
+          root = 'https://s-ondosahmed.github.io/'
+          sha = pathlib.Path('revision.txt').read_text().strip()
+          def check(path):
+              url = root + str(path).removesuffix('index.html') + '?check=' + sha
+              with urllib.request.urlopen(url,timeout=25) as response:
+                  assert response.read() == path.read_bytes(), path
+          for attempt in range(36):
+              try:
+                  check(pathlib.Path('revision.txt'))
+                  break
+              except Exception:
+                  time.sleep(6)
+          else:
+              raise RuntimeError('Pages release not visible')
+          files = list(pathlib.Path('.').rglob('index.html')) + list(pathlib.Path('_next').rglob('*.css')) + [pathlib.Path('Sondos-Ahmed-CV.pdf'),pathlib.Path('sitemap.xml')]
+          files = [p for p in files if p.parts[0] not in ['404','_not-found']]
+          with concurrent.futures.ThreadPoolExecutor(4) as pool:
+              list(pool.map(check, files))
+          print('Live release verified',sha,len(files))
+          PY
+      - name: Measure mobile homepage
+        run: |
+          npx --yes lighthouse@12.8.2 https://s-ondosahmed.github.io/ --quiet --chrome-flags="--headless" --output=json --output-path=/tmp/report.json
+          node -e 'const r=require("/tmp/report.json"); for(const [k,c] of Object.entries(r.categories))console.log("Score",k,c.score); for(const a of Object.values(r.audits))if(a.score!==null&&a.score<.9)console.log(a.id,a.displayValue||"")'
