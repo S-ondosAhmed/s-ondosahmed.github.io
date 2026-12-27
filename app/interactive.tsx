@@ -163,6 +163,18 @@ export function Amplifier() {
   const scale = 68 / span;
   const output = wave(382, out, scale, limit ? 2 : Infinity, frequency);
   const clipped = out > peak;
+  const [sample,probe]=useState<number|null>(null);
+  const at=sample??0;
+  const sine=Math.sin(Math.PI*at*frequency/56);
+  const volts=[amp*sine,Math.max(-peak,Math.min(peak,out*sine))];
+  function inspect(e:React.PointerEvent<HTMLDivElement>){
+    const svg=e.currentTarget.querySelector("svg");
+    const m=svg?.getScreenCTM();
+    if(!m)return;
+    const x=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()).x;
+    const pos=x<280?x-10:x-382;
+    probe(pos>=0&&pos<=168?Math.round(pos*2):null);
+  }
   return (
     <section className="amp" id="amplifier" aria-label="Explore an amplifier">
       <div className="flex justify-between items-center">
@@ -180,7 +192,7 @@ export function Amplifier() {
                 if(icon.isConnected)animate(icon,{transform:["rotate(-90deg)","rotate(0deg)"]},{duration:0.22});
               }).catch(()=>{/* Reset also works offline without animation. */});
             }
-            A(0.5);
+            probe(null);A(0.5);
             G(3); tune(1); compare(false);
             enable(true);
             set(-1);
@@ -191,7 +203,15 @@ export function Amplifier() {
           </span>
         </button>
       </div>
-      <div className="scope">
+      <div className="scope" onPointerDown={inspect} onPointerMove={inspect}
+        onPointerLeave={e=>{if(e.pointerType==="mouse")probe(null)}} onPointerCancel={()=>probe(null)}
+        onKeyDown={e=>{
+          if(e.key==="Escape")probe(null);
+          if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+            e.preventDefault();
+            probe(Math.max(0,Math.min(336,(sample??28)+(e.key==="ArrowRight"?2:-2))));
+          }
+        }}>
         <svg
           viewBox="0 0 560 220"
           role="img"
@@ -246,15 +266,22 @@ export function Amplifier() {
               Out · {peak} V
             </text>
           </g>
+          {sample!==null&&[10,382].map((start,i)=>
+            <g key={start} className="probe">
+              <path d={"M"+(start+at/2)+" 36v148"} stroke="#674580" strokeDasharray="4 4" strokeWidth="1.5"/>
+              <circle cx={start+at/2} cy={110-scale*volts[i]} r="6" fill="#934515" stroke="white" strokeWidth="2"/>
+            </g>)}
         </svg>
         {["Input", "Gain", "Output"].map((n, i) => (
           <button
             key={n}
             aria-label={n + " ⓘ explanation"}
+            aria-description="Use left and right arrows to sample both waves. Escape clears the cursor."
+            aria-keyshortcuts="ArrowLeft ArrowRight Escape"
             aria-pressed={active === i}
             onFocus={() => set(i)}
             onClick={() => set(i)}
-            onBlur={() => set(-1)}
+            onBlur={() => {set(-1);probe(null)}}
             onMouseEnter={() => set(i)}
             onMouseLeave={(e) => {
               if (document.activeElement !== e.currentTarget) set(-1);
@@ -309,7 +336,7 @@ export function Amplifier() {
           Clip at ±2 V
         </label>
       </div>
-      <div className="readings">3 ms · ±{span} V scale · {out} V requested · {peak} V delivered</div>
+      <div className="readings">{sample===null?<>3 ms · ±{span} V scale · {out} V requested · {peak} V delivered</>:<>{(at/112).toFixed(2)} ms · In {volts[0].toFixed(2)} V · Out {volts[1].toFixed(2)} V</>}</div>
       <div className="lab-buttons"><button aria-pressed={overlay} onClick={()=>compare(!overlay)}>Overlay input {overlay?"✓":""}</button><button onClick={()=>{A(1);G(5);enable(true)}}>Try clipping</button></div>
       <p aria-live="polite" className={clipped ? "clipped" : ""}>
         {notes[active] ??

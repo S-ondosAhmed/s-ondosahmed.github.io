@@ -138,6 +138,36 @@ const fs=require("node:fs");
     }
     await page.emulateMedia({reducedMotion:"reduce"});
     console.log("Reduced and standard navigation motion passed");
+    await visit("/projects");
+    const figure=page.locator(".signal-figure");
+    const before=await page.locator("#sf-wave").getAttribute("d");
+    await figure.press("ArrowRight");
+    assert.equal(await figure.getAttribute("aria-valuenow"),"10");
+    assert.notEqual(await page.locator("#sf-wave").getAttribute("d"),before);
+    await figure.press("Escape");
+    assert.equal(await page.locator("#sf-wave").getAttribute("d"),before);
+    await page.emulateMedia({reducedMotion:"no-preference"});
+    await page.evaluate(()=>{
+      window.motions=[];
+      const animate=Element.prototype.animate;
+      Element.prototype.animate=function(...args){
+        if(this.matches(".route-sweep,.art-transfer"))window.motions.push(this.getAttribute("class"));
+        return animate.apply(this,args);
+      };
+    });
+    await page.locator("a.project").first().click();
+    await page.waitForSelector(".case-plate");
+    await page.waitForFunction(()=>window.motions?.includes("route-sweep"),null,{timeout:5000});
+    console.log("Transition layers",await page.evaluate(()=>window.motions));
+    await page.waitForSelector(".art-transfer",{state:"detached"});
+    await visit("/");
+    const control=page.locator(".scope button").first();
+    await control.press("ArrowRight");
+    assert.equal(await page.locator(".probe").count(),2);
+    await control.press("Escape");
+    assert.equal(await page.locator(".probe").count(),0);
+    await page.emulateMedia({reducedMotion:"reduce"});
+    console.log("Signal phase, page transition and paired probes passed");
     await page.setViewportSize({width:920,height:1050});
     await visit("/overview");
     await page.emulateMedia({media:"print"});

@@ -1,19 +1,43 @@
+"use client";
+import {useState} from "react";
 // A conceptual low-pass filter. The high-frequency component decays at each plane.
-function trace(stage: number, start: number, end: number) {
+function trace(shift:number) {
   const points = [];
-  for (let x = start; x <= end; x += 0.5) {
-    const phase = (x - 260) * Math.PI / 38;
-    const y = 118 - 36 * Math.sin(phase) - [13, 7, 3, 0][stage] * Math.sin(phase * 9);
-    points.push((x === boundaries[0] ? "M" : "L") + x + " " + y.toFixed(2));
+  for (let x = 13; x <= 507; x += 1) {
+    const phase = (x - 260) * Math.PI / 38 + shift;
+    // Ease each attenuation step across the filter face to keep the line continuous.
+    const depth = (at:number)=>Math.min(1,Math.max(0,(x-at+5)/10));
+    const y = 118 - 36 * Math.sin(phase) - (13 - 6*depth(222) - 4*depth(260) - 3*depth(298)) * Math.sin(phase * 9);
+    points.push((x === 13 ? "M" : "L") + x + " " + y.toFixed(2));
   }
   return points.join("");
 }
 
-const boundaries = [13, 222, 260, 298, 507];
+
 export function SignalFigure() {
-  const signal = boundaries.slice(1).map((x,i)=>trace(i,boundaries[i],x)).join("");
+  const [phase,move]=useState(0);
+  const shift=phase*Math.PI/180;
+  const signal=trace(shift);
   return (
-    <svg className="signal-figure" aria-hidden="true" viewBox="0 0 520 236" fill="none">
+    <svg className="signal-figure" role="slider" tabIndex={0}
+      aria-label="Signal phase. Drag across the filters or use the arrow keys"
+      aria-valuemin={-180} aria-valuemax={180} aria-valuenow={phase} aria-valuetext={phase+" degrees"}
+      onKeyDown={e=>{
+        const keys:Record<string,number>={ArrowRight:phase+10,ArrowUp:phase+10,ArrowDown:phase-10,ArrowLeft:phase-10,Home:-180,End:180,Escape:0};
+        if(Object.hasOwn(keys,e.key)){e.preventDefault();move(Math.max(-180,Math.min(180,keys[e.key])))}
+      }}
+      onPointerDown={e=>{
+        e.currentTarget.setPointerCapture(e.pointerId);
+        const box=e.currentTarget.getBoundingClientRect();
+        move(Math.round(360*((e.clientX-box.left)/box.width-.5)));
+      }}
+      onPointerMove={e=>{
+        if(e.pointerType!=="mouse"&&!e.buttons)return;
+        const box=e.currentTarget.getBoundingClientRect();
+        move(Math.max(-180,Math.min(180,Math.round(360*((e.clientX-box.left)/box.width-.5)))));
+      }}
+      onDoubleClick={()=>move(0)}
+      viewBox="0 0 520 236" fill="none">
       <defs>
         <path id="sf-wave" pathLength="1" d={signal} />
         <pattern id="sf-dots" width="14" height="14" patternUnits="userSpaceOnUse">
@@ -54,7 +78,8 @@ export function SignalFigure() {
         <use href="#sf-wave" stroke="#faf9f6" strokeWidth="6" opacity=".82"/>
         <use className="sf-trace" href="#sf-wave" stroke="url(#sf-line)" strokeWidth="2.8" />
       </g>
-      {[222,260,298].map(x=><circle key={x} cx={x} cy="118" r="4.5" fill="#542f70" stroke="white" strokeWidth="2" />)}
+      {[222,260,298].map(x=><circle key={x} cx={x} cy={118-(x===260?1:-1)*(36*Math.sin(shift)+(x===222?10:x===260?5:1.5)*Math.sin(9*shift))} r="4.5" fill="#542f70" stroke="white" strokeWidth="2" />)}
+      {phase!==0&&<text className="phase-label" x="456" y="56" fontSize="14" fill="#633781" textAnchor="middle">φ {phase}°</text>}
       <g className="sf-caption" fontSize="11" letterSpacing="1.4">
         <path d="M22 59h21l10 10" stroke="#a45c27" />
         <text x="22" y="51" fill="#89491e">INPUT</text>

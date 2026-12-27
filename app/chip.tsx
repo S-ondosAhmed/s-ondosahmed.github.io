@@ -15,8 +15,14 @@ const pads = [-48,-28,-8,12,32,52];
 export function Chip() {
   const [split, expand] = useState(false);
   const [active, select] = useState(0);
+  function inspect(target:EventTarget){
+    if(!(target instanceof Element))return;
+    if(target.closest(".die"))select(0);
+    else if(target.closest(".wires"))select(1);
+    else if(target.closest(".routes"))select(2);
+  }
   return (
-    <figure className="chip" data-exploded={split} data-layer={active}>
+    <figure onPointerOver={e=>{if(e.pointerType==="mouse")inspect(e.target)}} onClick={e=>inspect(e.target)} className="chip" data-exploded={split} data-layer={active}>
       <Drawing/>
       <button className="explode" aria-pressed={split} onClick={()=>expand(!split)}>{split?"Reassemble":"Separate layers"}</button>
       <div className="chip-keys" role="group" aria-label="Explore the chip illustration">

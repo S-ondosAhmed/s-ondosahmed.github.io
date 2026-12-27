@@ -1,16 +1,21 @@
 "use client";
+import {animateArrival,rememberArtwork,type Artwork} from "./arrival";
+import {watchWaves} from "./wave-response";
 import {usePathname} from "next/navigation";
 import {useEffect,useLayoutEffect,useRef} from "react";
 export function RouteMotion(){
  const path=usePathname(),last=useRef(path),direction=useRef(0);
+ const artwork=useRef<Artwork|null>(null);
+ useEffect(watchWaves,[path]);
  useEffect(()=>{
    function navigate(e:MouseEvent){
     if(e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!(e.target instanceof Element))return;
     const link=e.target.closest("a");
     if(!link||link.hasAttribute("download")||link.target||link.origin!==location.origin)return;
+    artwork.current=rememberArtwork(link);
     direction.current=link.closest(".paging")?(link.matches(":first-child")?-1:1):0;
    }
-   function back(){direction.current=-1}
+   function back(){direction.current=-1;artwork.current=null}
    document.addEventListener("click",navigate,true);
    window.addEventListener("popstate",back);
    return ()=>{document.removeEventListener("click",navigate,true);window.removeEventListener("popstate",back)};
@@ -37,9 +42,12 @@ export function RouteMotion(){
   last.current=path;
   const sign=direction.current;
   direction.current=0;
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const a=document.querySelector("main")?.animate([{opacity:.45,transform:sign?"translateX("+sign*12+"px)":"translateY(10px)"},{opacity:1,transform:"none"}],{duration:270,easing:"cubic-bezier(.2,.75,.3,1)"});
-  return ()=>a?.cancel();
+  const source=artwork.current;
+  artwork.current=null;
+  return animateArrival(sign,source);
  },[path]);
- return null;
+ return <svg className="route-sweep" aria-hidden="true" viewBox="0 0 210 36" fill="none">
+   <path stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" d="M2 18H69Q76 18 80 14T90 18T100 18C105 -2 108 -2 113 18S121 38 126 18S133 10 139 18Q144 23 150 18H202"/>
+   <circle cx="205" cy="18" r="3" fill="currentColor"/>
+ </svg>;
 }

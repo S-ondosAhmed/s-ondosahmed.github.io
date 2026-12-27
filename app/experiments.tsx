@@ -29,6 +29,27 @@ export function ExploreOta() {
   );
 }
 
+// Drag directly on the model. The paired range control handles keyboard input.
+function dragAxis(origin:number, pixelsPerUnit:number, max:number, step:number, update:(n:number)=>void){
+  function place(e:React.PointerEvent<SVGSVGElement>){
+    const m=e.currentTarget.getScreenCTM();
+    if(!m)return;
+    const x=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()).x;
+    const value=Math.round((x-origin)/pixelsPerUnit/step)*step;
+    update(Math.min(max,Math.max(0,+value.toFixed(2))));
+  }
+  return {className:"drag-axis",
+    onPointerDown(e:React.PointerEvent<SVGSVGElement>){
+      if(e.button!==0)return;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      place(e);
+    },
+    onPointerMove(e:React.PointerEvent<SVGSVGElement>){
+      if(e.currentTarget.hasPointerCapture(e.pointerId))place(e);
+    }
+  };
+}
+
 function Range({label, value, change, max, step, unit}: {
   label:string; value:number; change:(v:number)=>void; max:number; step:number; unit:string
 }) {
@@ -45,8 +66,8 @@ export function Bias() {
   const {region,overdrive}=bias(gate,drain);
   return <div className="experiment">
     <h3>Explore NMOS operating regions</h3>
-    <p>Ideal long-channel model with a fixed 0.5 V threshold. Values are illustrative.</p>
-    <svg viewBox="0 0 320 145" role="img" aria-label={"Drain current versus drain voltage. Operating point in "+region}>
+    <p>Ideal long-channel model with a fixed 0.5 V threshold. Drag the operating point to adjust VDS.</p>
+    <svg {...dragAxis(24,140,2,.05,setDrain)} viewBox="0 0 320 145" role="img" aria-label={"Drain current versus drain voltage. Operating point in "+region}>
       <path d="M24 8V121H306" stroke="currentColor" fill="none"/>
       {(() => {const v=Math.max(0,overdrive);const y=(d:number)=>120-46*(2*v*Math.min(d,v)-Math.min(d,v)**2);
        return <><polyline points={Array.from({length:101},(_,i)=>[24+2.8*i,y(i/50)].join(",")).join(" ")} stroke="#6e4386" strokeWidth="3" fill="none"/>
@@ -72,8 +93,8 @@ export function Pulse() {
   }).join(" ");
   return <div className="experiment">
     <h3>Explore pulse compression</h3>
-    <p>Idealized matched-filter magnitude for a rectangular spectrum. The time axis spans −400 to +400 ns relative to a reference echo.</p>
-    <svg viewBox="0 0 420 125" role="img" aria-label={(dual?"Two equal in-phase echoes at zero and ":"Normalized pulse centered at ")+delay+" nanoseconds, first nulls at plus and minus "+(1000/band).toFixed(1)+" nanoseconds from the peak"}>
+    <p>Idealized matched-filter magnitude for a rectangular spectrum. The time axis spans −400 to +400 ns relative to a reference echo. Drag the peak to change the delay.</p>
+    <svg {...dragAxis(210,.5,180,10,setDelay)} viewBox="0 0 420 125" role="img" aria-label={(dual?"Two equal in-phase echoes at zero and ":"Normalized pulse centered at ")+delay+" nanoseconds, first nulls at plus and minus "+(1000/band).toFixed(1)+" nanoseconds from the peak"}>
       <path stroke="#9687a1" fill="none" d="M10 10V110H410M210 10V110" />
       <polyline fill="none" stroke="#71468d" strokeWidth="2.5" points={points} />
     </svg>

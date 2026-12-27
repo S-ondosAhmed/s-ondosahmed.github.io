@@ -76,3 +76,20 @@ header .wrap{position:relative;--terminal:73px}
   @keyframes seat{from{transform:translateY(-34px);opacity:.45}}
   @keyframes bond{from{opacity:0;transform:translateY(-10px)}}
 }
+.signal-figure,.drag-axis,.scope{touch-action:pan-y pinch-zoom}
+.signal-figure,.drag-axis{cursor:ew-resize}
+.signal-figure:focus-visible{outline:2px solid #724691;outline-offset:3px;border-radius:12px}
+.blueprint>g,.chip :is(.die,.wires,.routes){cursor:pointer}
+.scope button:first-of-type,.scope button:last-child{cursor:crosshair}
+@media screen and (prefers-reduced-motion:no-preference){
+  .engraving path,.signal-divider path{transition:translate .26s ease-out}
+  .launch-rail[data-follow]{animation:none;visibility:visible;opacity:1}
+  .launch-rail[data-follow] .wave-run svg{animation:none;left:var(--cursor);transform:translateX(-50%)}
+  .launch-rail[data-follow] .lead-wire{opacity:0}
+  .signal-figure:is(:hover,:focus) .sf-trace{animation:none}
+}
+
+.route-sweep{position:fixed;z-index:12;top:0;left:0;pointer-events:none;width:min(210px,36vw);height:36px;opacity:0}
+.art-transfer{position:fixed;z-index:5;pointer-events:none;border-radius:14px;max-width:none;object-fit:contain;padding:18px 2%;opacity:0}
+@media print{.route-sweep,.art-transfer{display:none}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}}
