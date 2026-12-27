@@ -59,7 +59,9 @@ export function trackNavigation(nav:HTMLElement,path:string){
      if(location.hash!==link.hash)history.pushState(null,"",link.hash);
      dest.tabIndex=-1;
      dest.focus({preventScroll:true});
-     dest.scrollIntoView({behavior:media.matches?"instant":"smooth",block:"start"});
+     const edge=document.querySelector("header")?.getBoundingClientRect().bottom??0;
+     const offset=window.scrollY+dest.getBoundingClientRect().top-edge-8;
+     window.scrollTo({top:Math.max(0,offset),behavior:media.matches?"instant":"smooth"});
      settle();
    },{signal});
  }

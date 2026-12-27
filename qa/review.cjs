@@ -172,6 +172,7 @@ const fs=require("node:fs");
       const link=page.locator('#links a[href$="#'+id+'"]');
       await link.click();
       await page.waitForFunction(i=>document.querySelector('#links a[href$="#'+i+'"]').getAttribute("aria-current")==="location",id,{timeout:4500});
+      console.log("Section position",id,await page.locator("#"+id+" h2").first().evaluate(h=>[h.getBoundingClientRect().top,document.querySelector("header").getBoundingClientRect().bottom]));
       assert(await page.locator("#"+id+" h2").first().evaluate(h=>h.getBoundingClientRect().top>=document.querySelector("header").getBoundingClientRect().bottom-2),id);
     }
     await visit("/projects");
