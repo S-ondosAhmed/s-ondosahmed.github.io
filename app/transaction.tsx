@@ -1,13 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-function evaluate(coins:number[]){
- let total=0;
- for(const input of coins){
-  if(input===0)total=0;
-  else if(total<3)total+=input;
- }
- return {total,vend:total>=3,change:Math.max(0,total-3)};
-}
+import {evaluate} from "./models";
 const tests:[string,number[],number,boolean,number][]=[
  ["Insufficient credit",[1,1],2,false,0],["Exact price",[1,2],3,true,0],
  ["Overpayment",[2,2],4,true,1],["Reset mid-sale",[2,0,1],1,false,0],

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import {Diagram} from "./diagram";
+import {bias,resolution} from "./models";
 import { Ota } from "./art";
 
 const parts = [
@@ -41,8 +42,7 @@ function Range({label, value, change, max, step, unit}: {
 export function Bias() {
   const [gate, setGate] = useState(1.2);
   const [drain, setDrain] = useState(1);
-  const overdrive = Math.round((gate - 0.5)*100)/100;
-  const region = overdrive <= 0 ? "Cutoff" : drain < overdrive ? "Triode" : "Saturation";
+  const {region,overdrive}=bias(gate,drain);
   return <div className="experiment">
     <h3>Explore NMOS operating regions</h3>
     <p>Ideal long-channel model with a fixed 0.5 V threshold. Values are illustrative.</p>
@@ -81,7 +81,7 @@ export function Pulse() {
     {dual&&<p>Equal in-phase echoes at 0 and {delay} ns · separation {(delay*.15).toFixed(2)} m. The first null of each response is {(1000/band).toFixed(1)} ns from its center.</p>}
     <Range label="Bandwidth" value={band} max={50} step={5} unit="MHz" change={setBand}/>
     <Range label="Delay" value={delay} max={180} step={10} unit="ns" change={setDelay}/>
-    <p aria-live="polite">Approximate slant-range resolution in free space · <b>{(150/band).toFixed(2)} m</b></p>
+    <p aria-live="polite">Approximate slant-range resolution in free space · <b>{resolution(band).toFixed(2)} m</b></p>
     <button type="button" onClick={()=>{setBand(50);setDelay(0);toggle(false)}}>Reset pulse</button>
   </div>;
 }

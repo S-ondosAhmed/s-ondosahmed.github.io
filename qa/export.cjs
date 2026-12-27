@@ -52,6 +52,19 @@ const base=process.env.TEST_URL;
    }
    if(route==='/projects/')assert(await p.locator('.project-atlas').count());
  }
+ if(route.startsWith('/projects/')&&route!=='/projects/'){
+   const area=p.locator(".scenario-report");
+   assert.equal(await area.count(),1);
+   if(await area.locator("button").count()){
+    await area.locator("button").click();
+    const n=await area.locator(".test-case").count();
+    assert.equal(await area.locator('[role=status]').textContent(),n+" of "+n+" passed");
+   }else{
+    assert.equal(await area.locator("summary").count(),3);
+    await area.locator("summary").first().click();
+    assert.equal(await area.locator("details[open]").count(),1);
+   }
+ }
  if(route==='/projects/udp-reliability/'){await p.getByText("5% loss",{exact:true}).click();assert.match(await p.locator('.experiment').innerText(),/39 retransmissions/)}
  if(route==='/overview/'){for(const focus of ["analog","communications","embedded"]){
  await p.goto(base+route+"?focus="+focus,{waitUntil:'networkidle'});assert.equal((String((await p.pdf({format:"A4"})).toString("latin1")).match(/\/Type\s*\/Page\b/g)||[]).length,1)

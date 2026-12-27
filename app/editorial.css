@@ -178,3 +178,17 @@
 .track-picker button{min-height:44px}
 }
 @media print{.dossier{padding:0}.dossier .kicker{margin:0}.dossier .brief-tools{display:block;font-size:8.5pt;margin:1pt 0 2pt}.briefing .brief-contacts{display:flex}.brief-contacts a{min-height:0}}
+
+.scenario-report{display:grid;grid-template-columns:1fr 1.45fr;gap:32px;padding-block:32px;border-top:1px solid var(--line)}
+.scenario-report small{margin:0;text-transform:uppercase;letter-spacing:.07em;display:block}
+.scenario-report h2{font-size:26px;margin:12px 0}
+.scenario-report p{margin:10px 0;font-size:15px}
+.scenario-report .btn{min-height:44px}
+.scenario-report [role=status]:not(:empty){margin-top:12px;color:#27583f;font-weight:650}
+.test-case,.scenario-report details{padding:15px 0;border-bottom:1px solid var(--line)}
+.test-case{display:grid;gap:4px;font-size:15px}
+.test-case span{color:#655e6b}
+.test-case strong{color:var(--purple);font:14px/1.6 var(--mono)}
+.scenario-report summary{font-weight:650;line-height:2}
+@media(max-width:670px){.scenario-report{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(prefers-reduced-motion:no-preference){.test-case strong,.scenario-report details[open] p{animation:enter .25s ease-out}.paging a{transition:transform .22s}.paging a:first-child:hover{transform:translateX(-4px)}.paging a:last-child:hover{transform:translateX(4px)}}

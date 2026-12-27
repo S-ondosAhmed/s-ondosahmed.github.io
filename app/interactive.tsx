@@ -3,6 +3,7 @@ import { useState, useRef, useSyncExternalStore } from "react";
 import { Menu, X, RotateCcw, Copy, Check } from "lucide-react";
 
 import {usePathname} from "next/navigation";
+import {amplifier} from "./models";
 import Link from "next/link";
 import { email, categories } from "./content";
 export function Navigation({ children }: { children: React.ReactNode }) {
@@ -146,8 +147,7 @@ export function Amplifier() {
     [active, set] = useState(-1);
   const resetIcon = useRef<HTMLSpanElement>(null);
   const [limit, enable] = useState(true);
-  const out = Number((amp * gain).toFixed(2)),
-    peak = limit ? Math.min(out, 2) : out;
+  const {out,peak}=amplifier(amp,gain,limit);
   const [frequency, tune] = useState(1);
   const [overlay, compare] = useState(false);
   const span = limit ? 2 : 5;

@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import {controller,power,conflict,manchester} from "./models";
 import {trials} from "./catalog";
 
 const levels=[
@@ -14,7 +15,7 @@ function Pick({options,active,choose}:{options:string[];active:number;choose:(n:
 }
 function Modem(){
  const [i,set]=useState(3);
- return <><h3>Read the Manchester plot</h3><p>Approximate coordinates read from the original figure. Each vertical decade represents a factor of ten.</p>
+ return <><h3>Read the Manchester plot</h3><p>Example bits 1011 → half-bit levels {manchester("1011")}</p><p>Approximate coordinates read from the original figure. Each vertical decade represents a factor of ten.</p>
  <Pick options={levels.map(l=>l[0])} active={i} choose={set}/>
  <p role="status">{levels[i][0]} · {levels[i][3]}</p>
  <table><caption>Graph estimates, rounded</caption><thead><tr><th>Level</th><th>Eb/N₀ (dB)</th><th>Plotted BER</th></tr></thead>
@@ -49,7 +50,7 @@ function Heat(){
  const [i,set]=useState(2);
  return <><h3>Control near a threshold</h3><p>Illustrative sequence · DHT11 → Arduino → UART → ESP32 → fan and window. Compare a single threshold with a proposed two-threshold control.</p>
  <label className="note-range">Sample<input type="range" min="0" max="4" value={i} onChange={e=>set(+e.target.value)}/><b>{i+1} / 5</b></label>
- <p role="status">{seq[i]} °C · Single threshold (at 35 °C) <b>{seq[i]>=35?"on":"off"}</b> · Proposed control <b>{i>0&&i<4?"on":"off"}</b></p>
+ <p role="status">{seq[i]} °C · Single threshold (at 35 °C) <b>{seq[i]>=35?"on":"off"}</b> · Proposed control <b>{controller(seq.slice(0,i+1))?"on":"off"}</b></p>
  <p>The alternative switches on at 35 °C and stays on until 33 °C or below. This reduces switching if the temperature fluctuates near 35 °C.</p>
  <details><summary>Other sensor paths</summary><p>Two gas readings and the PIR motion signal travel over the same serial link. The ESP32 handles alarms and remote monitoring through Blynk.</p></details></>
 }
@@ -63,7 +64,7 @@ function Solar(){
  <text x="120" y="157" fontSize="12">Relative voltage →</text></svg>
  <p>Solid · current　Dashed · power</p>
  <label className="note-range">Irradiance<input type="range" min="10" max="100" value={sun} onChange={e=>set(+e.target.value)}/><b>{sun}%</b></label>
- <p role="status">Peak power ≈ {(sun/100*10/11*11**(-.1)).toFixed(2)} relative units · P = V × I</p></>
+ <p role="status">Peak power ≈ {(power(sun,11**(-.1))).toFixed(2)} relative units · P = V × I</p></>
 }
 function Cases({fall}:{fall:boolean}){
  const [i,set]=useState(0);
@@ -72,7 +73,7 @@ function Cases({fall}:{fall:boolean}){
  <p>{fall?"Illustrative scenarios · no clinical data.":"Worked example · independent of the C program."}</p>
  <Pick options={rows.map(r=>r[0])} active={i} choose={set}/>
  {fall&&<svg viewBox="0 0 360 92" role="img" aria-label="Illustrative motion peak followed by a posture trace"><path d="M0 32H105L115 8L127 44L140 32H360" stroke="#754299" fill="none" strokeWidth="3"/><path d={["M0 76H115L150 68L180 76H360","M0 76H115L145 52L170 65H360","M0 76H115L170 52H360"][i]} stroke="#824011" strokeDasharray="6 4" strokeWidth="3" fill="none"/></svg>}
- <p role="status">{rows[i][1]}</p></>
+ <p role="status">{!fall&&<b>{conflict(i===0?"A":"B",i===2?11:9,true)} · </b>}{rows[i][1]}</p></>
 }
 export function Lab({slug}:{slug:string}){
  const panel=slug==="acoustic-modem"?<Modem/>:slug==="udp-reliability"?<Delivery/>:slug==="smart-home"?<Heat/>:slug==="solar"?<Solar/>:["protecto","exam-scheduling"].includes(slug)?<Cases fall={slug==="protecto"}/>:null;

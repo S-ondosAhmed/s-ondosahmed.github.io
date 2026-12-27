@@ -1,3 +1,4 @@
+import {RouteMotion} from "./route-motion";
 import "./style.css";
 import "./publication.css";
 import "./editorial.css";
@@ -34,6 +35,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body
         className={[display.variable, body.className, mono.variable].join(" ")}
       >
+        <RouteMotion/>
         <a href="#main" className="skip">
           Skip to content
         </a>

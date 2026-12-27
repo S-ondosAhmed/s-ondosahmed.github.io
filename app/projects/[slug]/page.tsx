@@ -1,3 +1,4 @@
+import {Scenarios} from "../../scenarios";
 import {Diagram} from "../../diagram";
 import { Lab } from "../../labs";
 import {Share} from "../../share";
@@ -60,6 +61,7 @@ export default async function Detail(props: Props) {
         <a href="#contribution">My contribution</a>
         <a href="#checks">Results</a>
         {evidence[p.slug]&&<a href="#evidence">{evidence[p.slug].label}</a>}
+        <a href="#verify">Verification</a>
         {note && <a href="#note">Project note ↓</a>}
       </nav>
       {p.slug === "protecto" && <div className="tools">NAID · Biomedical internship · 14 July – 8 September 2025</div>}
@@ -143,6 +145,7 @@ export default async function Detail(props: Props) {
           <figcaption>Table 01 · CSE 332, investigation 4. Three loopback trials per condition. Extra sends count data retransmissions only.</figcaption>
         </figure>
       )}
+      <Scenarios key={p.slug} slug={p.slug}/>
       {note && (
         <section className="project-note" id="note" aria-labelledby="note-title">
           <span className="note-label">Project note · {p.category}</span>
