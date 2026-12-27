@@ -1,14 +1,16 @@
+import { FigureFlow } from "./figure-flow";
 import type { Project } from "./content";
 import Image from "next/image";
 export function Art({ p }: { p: Project }) {
   return (
-    <div className="art">
+    <div className="art signal-art" data-figure={p.slug}>
       <Image
         src={"/figures/" + p.slug + ".svg"}
         alt={"Conceptual illustration of " + p.figure}
         width={560}
         height={200}
       />
+      <FigureFlow slug={p.slug} />
     </div>
   );
 }

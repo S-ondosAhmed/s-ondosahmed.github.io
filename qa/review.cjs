@@ -73,6 +73,17 @@ const fs=require("node:fs");
     await visit("/overview"); await capture("brief-wide");
     await page.setViewportSize({width:1280,height:800});
     await visit("/projects");
+    assert.equal(await page.locator(".project .figure-flow").count(),12);
+    assert(await page.locator(".project .figure-flow").evaluateAll(nodes=>nodes.every(n=>n.childElementCount>0)));
+    const firstTrace=page.locator(".figure-flow path").first();
+    await firstTrace.scrollIntoViewIfNeeded();
+    await page.waitForSelector(".signal-art.in-view");
+    assert.equal(await firstTrace.evaluate(el=>getComputedStyle(el).animationName),"none");
+    await page.emulateMedia({reducedMotion:"no-preference"});
+    await page.locator(".project").first().focus();
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector(".figure-flow path")).animationName==="send-again");
+    await page.emulateMedia({reducedMotion:"reduce"});
+    console.log("All project overlays present and motion preference passed");
     const urls=await page.locator("a.project").evaluateAll(links=>links.map(link=>link.href));
     for(const url of urls){
       await visit(url);

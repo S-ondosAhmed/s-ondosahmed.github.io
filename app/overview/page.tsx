@@ -13,7 +13,7 @@ export const metadata = {
 
 function Wave(){
  return <svg className="engraving" viewBox="0 0 540 286" aria-hidden="true" fill="none">
-  {Array.from({length:37},(_,i)=><path key={i} stroke={i%12===0?"#97531e":"#765098"} opacity={i%12===0?.82:.55} strokeWidth={i%12===0?1.65:1} d={"M0 "+(143+i/3)+" C110 148 130 "+(54+i*5)+" 207 "+(100+i*3)+" S325 "+(320-i*8)+" 405 "+(130-i*2.5)+" S516 "+(10+i*7)+" 590 "+(124+i*3)}/>)}
+  {Array.from({length:37},(_,i)=><path key={i} style={{animationDelay:i*26+"ms"}} stroke={i%12===0?"#97531e":"#765098"} opacity={i%12===0?.82:.55} strokeWidth={i%12===0?1.65:1} d={"M0 "+(143+i/3)+" C110 148 130 "+(54+i*5)+" 207 "+(100+i*3)+" S325 "+(320-i*8)+" 405 "+(130-i*2.5)+" S516 "+(10+i*7)+" 590 "+(124+i*3)}/>)}
  </svg>
 }
 export default function Overview(){

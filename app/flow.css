@@ -1,0 +1,41 @@
+.art .figure-flow{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  fill:none;stroke:#ab511a;stroke-width:4.5;
+}
+.project .art .figure-flow{width:95%;height:calc(100% - 40px);margin:auto}
+.figure-flow path{opacity:0}
+.signal-art[data-figure=solar] .figure-flow{stroke:#b46b0d}
+.signal-art[data-figure=protecto] .figure-flow{stroke:#a03557}
+.signal-art[data-figure=udp-reliability] .figure-flow,
+.signal-art[data-figure=smart-home] .figure-flow{stroke:#17666d}
+@media screen and (prefers-reduced-motion:no-preference){
+  .project:hover .figure-flow{transform:scale(1.035)}
+  .signal-art.in-view .figure-flow path{
+    animation:transmit .84s ease-in-out;
+    stroke-dasharray:.23 1;
+  }
+  .signal-art[data-figure=acoustic-modem] .figure-flow path{animation-duration:1.9s}
+  .signal-art.in-view .figure-flow [data-mode=flash]{
+    stroke-dasharray:none;animation-name:respond;
+  }
+  .project:is(:hover,:focus-visible) .signal-art.in-view path{animation-name:send-again}
+  .project:is(:hover,:focus-visible) .signal-art.in-view [data-mode=flash]{animation-name:respond-again}
+  @keyframes transmit{0%{stroke-dashoffset:.23}15%,85%{opacity:1}100%{stroke-dashoffset:-1}}
+  @keyframes send-again{0%{stroke-dashoffset:.23}15%,85%{opacity:1}100%{stroke-dashoffset:-1}}
+  @keyframes respond{45%{opacity:1}}
+  @keyframes respond-again{45%{opacity:1}}
+  .chip .current{animation:signal-flow 1.65s ease-in-out}
+  .engraving path,.signal-divider.in-view path{
+    animation:field-rise 1.4s ease-in-out 2;
+    transform-box:fill-box;transform-origin:center
+  }
+  @keyframes field-rise{50%{transform:scaleY(.75)}}
+  .blueprint>g:nth-child(2) .trace-line{animation-delay:.18s}
+  .blueprint>g:nth-child(3) .trace-line{animation-delay:.36s}
+  .blueprint>g .shade{transition:fill .3s}
+  .case-plate[data-step="0"] .blueprint>g:first-child .shade,
+  .case-plate[data-step="1"] .blueprint>g:nth-child(2) .shade,
+  .case-plate[data-step="2"] .blueprint>g:nth-child(3) .shade{fill:color-mix(in srgb,var(--tone) 22%,var(--tint))}
+  .certificate .scan img{transition:transform .32s ease}
+  .certificate:is(:hover,:focus-visible) .scan img{transform:scale(1.035)}
+}

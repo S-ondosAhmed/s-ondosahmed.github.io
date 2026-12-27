@@ -15,6 +15,23 @@ export function RouteMotion(){
    window.addEventListener("popstate",back);
    return ()=>{document.removeEventListener("click",navigate,true);window.removeEventListener("popstate",back)};
  },[]);
+ useEffect(()=>{
+   if(!("IntersectionObserver" in window))return;
+   const seen=new IntersectionObserver(entries=>{
+     for(const entry of entries)if(entry.isIntersecting){
+       entry.target.classList.add("in-view");
+       seen.unobserve(entry.target);
+     }
+   },{threshold:.3});
+   function watch(){
+     document.querySelectorAll(".signal-art:not(.in-view),.signal-divider:not(.in-view)").forEach(el=>seen.observe(el));
+   }
+   watch();
+   const changes=new MutationObserver(watch);
+   const cards=document.querySelector(".project-atlas .cards");
+   if(cards)changes.observe(cards,{childList:true});
+   return ()=>{seen.disconnect();changes.disconnect()};
+ },[path]);
  useLayoutEffect(()=>{
   if(last.current===path)return;
   last.current=path;

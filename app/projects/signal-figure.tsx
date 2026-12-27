@@ -4,7 +4,7 @@ function trace(stage: number, start: number, end: number) {
   for (let x = start; x <= end; x += 0.5) {
     const phase = (x - 260) * Math.PI / 38;
     const y = 118 - 36 * Math.sin(phase) - [13, 7, 3, 0][stage] * Math.sin(phase * 9);
-    points.push((x === start ? "M" : "L") + x + " " + y.toFixed(2));
+    points.push((x === boundaries[0] ? "M" : "L") + x + " " + y.toFixed(2));
   }
   return points.join("");
 }
@@ -15,6 +15,7 @@ export function SignalFigure() {
   return (
     <svg className="signal-figure" aria-hidden="true" viewBox="0 0 520 236" fill="none">
       <defs>
+        <path id="sf-wave" pathLength="1" d={signal} />
         <pattern id="sf-dots" width="14" height="14" patternUnits="userSpaceOnUse">
           <circle cx="7" cy="7" r="1" fill="#866799" opacity=".32" />
         </pattern>
@@ -50,8 +51,8 @@ export function SignalFigure() {
         <use key={x} href="#sf-plane" transform={"matrix(.7 .5 0 1 "+x+" 118)"} opacity={.74+i*.1} />
       )}
       <g strokeLinecap="round" strokeLinejoin="round">
-        <path d={signal} stroke="#faf9f6" strokeWidth="6" opacity=".82"/>
-        <path className="sf-trace" pathLength="1" d={signal} stroke="url(#sf-line)" strokeWidth="2.8" />
+        <use href="#sf-wave" stroke="#faf9f6" strokeWidth="6" opacity=".82"/>
+        <use className="sf-trace" href="#sf-wave" stroke="url(#sf-line)" strokeWidth="2.8" />
       </g>
       {[222,260,298].map(x=><circle key={x} cx={x} cy="118" r="4.5" fill="#542f70" stroke="white" strokeWidth="2" />)}
       <g className="sf-caption" fontSize="11" letterSpacing="1.4">
