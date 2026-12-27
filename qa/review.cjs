@@ -77,6 +77,28 @@ const fs=require("node:fs");
         assert.equal(await plate.getAttribute("data-step"),String(i));
       }
     }
+    await page.evaluate(()=>{
+      const animate=Element.prototype.animate;
+      window.transitions=[];
+      Element.prototype.animate=function(...args){
+        if(this.tagName==="MAIN")window.transitions.push(args[0][0].transform);
+        return animate.apply(this,args);
+      };
+    });
+    for(const i of [0,1,0]){
+      const link=page.locator(".paging a").nth(i);
+      const href=await link.evaluate(a=>a.href);
+      await link.click();
+      await page.waitForURL(href);
+      if(await page.evaluate(()=>matchMedia("(prefers-reduced-motion: reduce)").matches)){
+        assert.equal(await page.evaluate(()=>window.transitions.length),0);
+        await page.emulateMedia({reducedMotion:"no-preference"});
+      }else{
+        await page.waitForFunction(t=>window.transitions?.includes(t),i?"translateX(12px)":"translateX(-12px)");
+      }
+    }
+    await page.emulateMedia({reducedMotion:"reduce"});
+    console.log("Reduced and standard navigation motion passed");
     await page.setViewportSize({width:920,height:1050});
     await visit("/overview");
     await page.emulateMedia({media:"print"});
