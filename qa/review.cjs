@@ -20,7 +20,7 @@ const fs=require("node:fs");
         const wave=document.querySelector(".wave-run svg");
         const motion=wave.getAnimations().find(a=>a.animationName==="propagate");
         motion.pause();
-        return [680,1050].map(ms=>{
+        return [820,1520].map(ms=>{
           motion.currentTime=ms;
           return wave.getBoundingClientRect().left;
         });
@@ -133,7 +133,7 @@ const fs=require("node:fs");
         assert.equal(await page.evaluate(()=>window.transitions.length),0);
         await page.emulateMedia({reducedMotion:"no-preference"});
       }else{
-        await page.waitForFunction(t=>window.transitions?.includes(t),i?"translateX(12px)":"translateX(-12px)");
+        await page.waitForFunction(t=>window.transitions?.includes(t),i?"translateX(6px)":"translateX(-6px)");
       }
     }
     await page.emulateMedia({reducedMotion:"reduce"});
@@ -159,7 +159,35 @@ const fs=require("node:fs");
     await page.waitForSelector(".case-plate");
     await page.waitForFunction(()=>window.motions?.includes("route-sweep"),null,{timeout:5000});
     console.log("Transition layers",await page.evaluate(()=>window.motions));
+    async function verifyPace(){
+      const report=await page.evaluate(()=>{
+        const strip=document.querySelector(".route-sweep");
+        const wave=strip.getAnimations()[0];
+        const duration=wave.effect.getTiming().duration;
+        const samples=[];
+        wave.pause();
+        for(let i=0;i<=10;i++){
+          wave.currentTime=duration*i/10;
+          samples.push([strip.getBoundingClientRect().left,Number(getComputedStyle(strip).opacity)]);
+        }
+        wave.finish();
+        return {width:innerWidth,duration,samples};
+      });
+      const {width,duration,samples}=report;
+      const speed=Math.max(...samples.slice(1).map(([x],i)=>Math.abs(x-samples[i][0])*10000/duration));
+      console.log("Wave pace",width,duration,speed);
+      assert(duration>=1500&&duration<=2300);
+      assert(speed>0&&speed<650);
+      assert(samples.every(([,alpha])=>alpha<=.6));
+      assert(samples[0][0]<samples[10][0]);
+    }
+    await verifyPace();
     await page.waitForSelector(".art-transfer",{state:"detached"});
+    await page.setViewportSize({width:390,height:844});
+    await page.locator(".paging a").last().click();
+    await page.waitForFunction(()=>document.querySelector(".route-sweep").getAnimations().some(a=>a.playState==="running"),null,{timeout:5000});
+    await verifyPace();
+    await page.setViewportSize({width:1280,height:800});
     await visit("/");
     const control=page.locator(".scope button").first();
     await control.press("ArrowRight");

@@ -57,12 +57,12 @@ header .wrap{position:relative;--terminal:73px}
   :where(body:has(.hero.intro):not(:has(:target))) .launch-rail{
     position:absolute;display:block;inset:0 0 0 var(--terminal);pointer-events:none;
     color:#8256a5;fill:none;stroke:currentColor;stroke-width:2;
-    animation:disconnect .24s ease 1.65s forwards
+    animation:disconnect .38s ease 2.18s forwards
   }
   .lead-wire{position:absolute;top:calc(50% + 2px);height:calc(50% - 1px);width:52px}
   .lead-wire path{stroke-dasharray:1;animation:sign-mark .28s .45s ease-out backwards}
   .wave-run{position:absolute;left:51px;right:0;bottom:-25px;height:50px;overflow:hidden}
-  .wave-run svg{position:absolute;width:clamp(134px,23vw,256px);height:100%;animation:propagate 1.25s .54s cubic-bezier(.27,.52,.65,1) both}
+  .wave-run svg{position:absolute;width:clamp(134px,23vw,256px);height:100%;opacity:.76;animation:propagate 2s .54s cubic-bezier(.32,.18,.68,.82) both}
   .intro .identity>*{animation:wake .5s ease-out backwards}
   .intro .identity h1{animation-delay:.09s}
   .intro .identity p{animation-delay:.16s}
