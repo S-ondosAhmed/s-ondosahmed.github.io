@@ -157,3 +157,18 @@ header .wrap{position:relative;--terminal:73px}
  #links a:hover svg,#links a:focus-visible svg{animation:nav-touch .38s ease-out}
  @keyframes nav-touch{50%{transform:translateY(-2px)}}
 }
+
+/* A matched set of die pad, bond wire, lead and copper trace. */
+.chip [data-pin]{cursor:pointer}
+.chip .pin-guide{opacity:0;pointer-events:none}
+.chip[data-exploded=true] .pin-guide{opacity:.75}
+.chip .routes [data-lit=true] path:first-child,.chip .wires [data-lit=true] .bond{stroke:#a04411;stroke-width:4}
+.chip .routes [data-lit=true] circle,.chip .leads [data-lit=true] rect,.chip .pads[data-lit=true] rect{
+  fill:#ffc16f;stroke:#813807;stroke-width:2.4
+}
+.chip:has([data-lit=true]) .routes .current{animation:none;opacity:0}
+.chip:has([data-lit=true]) .wires{opacity:1}
+.chip .callouts{pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .chip .bond,.chip .leads rect,.chip .pads rect,.chip .pin-guide{transition:stroke .22s,fill .22s,opacity .35s}
+}

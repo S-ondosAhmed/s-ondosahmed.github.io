@@ -2,7 +2,7 @@
 import { memo, useState } from "react";
 
 const layers = [
-  ["Silicon die", "The die holds the transistors and the metal tracks that connect them."],
+  ["Silicon die", "The die holds the transistors. Select a gold wire to trace a connection."],
   ["Bond wires", "Fine wires connect the pads on the die to the package leads."],
   ["Board traces", "Copper traces carry signals between the package and other components."],
 ];
@@ -15,27 +15,42 @@ const pads = [-48,-28,-8,12,32,52];
 export function Chip() {
   const [split, expand] = useState(false);
   const [active, select] = useState(0);
+  const [connection,trace]=useState<number|null>(null);
   function inspect(target:EventTarget){
+    if(target instanceof Element){
+      const pin=target.closest("[data-pin]")?.getAttribute("data-pin");
+      if(pin){
+        trace(Number(pin));
+        if(target.closest(".pads"))select(0);
+      }
+    }
     if(!(target instanceof Element))return;
     if(target.closest(".die"))select(0);
     else if(target.closest(".wires"))select(1);
-    else if(target.closest(".routes"))select(2);
+    else if(target.closest(".routes,.leads"))select(2);
   }
   return (
-    <figure onPointerOver={e=>{if(e.pointerType==="mouse")inspect(e.target)}} onClick={e=>inspect(e.target)} className="chip" data-exploded={split} data-layer={active}>
-      <Drawing/>
-      <button className="explode" aria-pressed={split} onClick={()=>expand(!split)}>{split?"Reassemble":"Separate layers"}</button>
+    <figure onKeyDown={e=>{
+      if(e.key==="Escape")trace(null);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        e.preventDefault();
+        const delta=e.key==="ArrowRight"?1:-1;
+        trace(pin=>((pin??3)+delta+24)%24);
+      }
+    }} onPointerLeave={e=>{if(e.pointerType==="mouse"&&!split&&!e.currentTarget.contains(document.activeElement))trace(null)}} onPointerOver={e=>{if(e.pointerType==="mouse")inspect(e.target)}} onClick={e=>inspect(e.target)} className="chip" data-exploded={split} data-layer={active}>
+      <Drawing connection={connection}/>
+      <button className="explode" aria-pressed={split} onClick={()=>{if(split)trace(null);else trace(connection??3);expand(!split)}}>{split?"Reassemble":"Separate layers"}</button>
       <div className="chip-keys" role="group" aria-label="Explore the chip illustration">
         {layers.map(([name],i)=><button key={name} aria-pressed={active===i}
-          onClick={()=>select(i)} onFocus={()=>select(i)} onPointerEnter={e=>{if(e.pointerType==="mouse")select(i)}}>{name}</button>)}
+          aria-keyshortcuts="ArrowLeft ArrowRight Escape" aria-description="Left and right arrows trace adjacent connections. Escape clears the trace." onClick={()=>{select(i);trace(connection??3)}} onFocus={()=>select(i)} onPointerEnter={e=>{if(e.pointerType==="mouse")select(i)}}>{name}</button>)}
       </div>
-      <figcaption key={active} aria-live="polite">{layers[active][1]}</figcaption>
+      <figcaption key={active} aria-live="polite">{connection===null?layers[active][1]:<>Connection {connection+1} of 24 · {["The square pad connects the die to a bond wire.","The raised wire bridges the die pad and the package lead.","The lead meets the copper track on the board."][active]}</>}</figcaption>
     </figure>
   );
 }
 
-const Drawing=memo(function Drawing(){return (
-      <svg viewBox="0 0 600 366" role="img" aria-label="Cutaway of a wire-bonded integrated circuit. A patterned silicon die connects to metal leads on all four sides.">
+const Drawing=memo(function Drawing({connection}:{connection:number|null}){return (
+      <svg viewBox="0 0 600 366" role="img" aria-label="Cutaway of a wire-bonded integrated circuit. A patterned silicon die connects to metal leads on all four sides. Select a wire or lead to trace its connection.">
         <defs>
           <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
             <circle cx="2" cy="2" r="1" fill="#9a80ae" opacity=".38"/>
@@ -59,17 +74,18 @@ const Drawing=memo(function Drawing(){return (
                 const d = 145 + 6*(i%3), y = d + 27 + (i%2)*8;
                 const end = x + (x<0?-25:25);
                 const route = "M"+x+" 120V"+d+"L"+end+" "+(d+25)+"V"+y;
-                return <g key={x}>
+                return <g key={x} data-pin={angle/90*6+i} data-lit={connection===angle/90*6+i}>
                   <path d={route} stroke="#ae93c0" strokeWidth="1.5"/>
                   <path d={route} className="current" pathLength="1" strokeWidth="3" stroke="#724091" style={{animationDelay:"calc(var(--power-delay, 0ms) + "+i*70+"ms)"}}/>
+                  <path d={route} stroke="transparent" strokeWidth="12"/>
                   <circle cx={end} cy={y} r="3.6" fill="#faf9f6" stroke="#87659f" strokeWidth="1.6"/>
                 </g>;
               })}
             </g>)}
           </g>
           <rect x="-108" y="-108" width="222" height="222" rx="12" fill="#583c71" opacity=".14"/>
-          {sides.map(angle=><g key={angle} transform={"rotate("+angle+")"}>
-            {tracks.map(x=><g key={x}>
+          {sides.map(angle=><g key={angle} className="leads" transform={"rotate("+angle+")"}>
+            {tracks.map((x,i)=><g key={x} data-pin={angle/90*6+i} data-lit={connection===angle/90*6+i}>
               <rect x={x-7} y="92" width="14" height="48" rx="2" fill="url(#pin)" stroke="#766484"/>
               <path d={"M"+(x-7)+" 129h14"} stroke="#9889a7" strokeWidth="3"/>
             </g>)}
@@ -91,12 +107,16 @@ const Drawing=memo(function Drawing(){return (
               <path d="M-50 -19H-8L-3 -14" stroke="#f6d7a2" strokeWidth="2" fill="none"/>
               <rect x="-52" y="-9" width="20" height="14" fill="#c4a5dd"/>
             </g>)}
-            <rect x="-11" y="-11" width="22" height="22" fill="#e6c393" stroke="#fff0dc" strokeWidth="2"/>
+            {/* The same SA trace as the header, etched into the die artwork. */}
+            <g transform="rotate(-45) scale(.49 .61) translate(-39 -20)" fill="none" stroke="#ffe1ac" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M25 9C20 4 6 5 6 13C6 21 24 17 24 26C24 34 10 36 4 30M29 34L42 6L55 34M35 23H66"/>
+              <circle cx="70" cy="23" r="4" strokeWidth="3.5"/>
+            </g>
           </g>
           {sides.map((angle,k)=><g key={angle} transform={"rotate("+angle+")"}>
             {pads.map((x,i)=>{
               const a=x+[-4,-4,4,4][k], b=65+[-4,4,4,-4][k];
-              return <g key={x}>
+              return <g key={x} className="pads" data-pin={k*6+i} data-lit={connection===k*6+i}>
                 <rect x={a-4} y={b-4} width="8" height="8" fill="#ffe2ac"/>
                 <rect x={tracks[i]-6} y="84" width="12" height="11" fill="#d5badf" stroke="#805791"/>
               </g>;
@@ -107,7 +127,11 @@ const Drawing=memo(function Drawing(){return (
           {sides.flatMap((angle,k)=>pads.map((x,i)=>{
             const map=(u:number,v:number)=>[u-v,-u-v,-u+v,u+v][k];
             const X=300+map(x,65), Y=176.68+.54*map(65,-x), xx=300+map(tracks[i],89), yy=181+.54*map(89,-tracks[i]);
-            return <path key={angle+"-"+x} d={"M"+X+" "+Y+"Q"+(X+xx)/2+" "+(Math.min(Y,yy)-23)+" "+xx+" "+yy}/>;
+            const d="M"+X+" "+Y+"Q"+(X+xx)/2+" "+(Math.min(Y,yy)-23)+" "+xx+" "+yy;
+            return <g key={angle+"-"+x} data-pin={k*6+i} data-lit={connection===k*6+i}>
+              {connection===k*6+i&&<path className="pin-guide" d={"M"+X+" "+(Y-28)+"v28M"+xx+" "+yy+"v28"} strokeDasharray="3 4"/>}
+              <path className="bond" d={d}/><path d={d} strokeWidth="9" stroke="transparent"/>
+            </g>;
           }))}
         </g>
         <g className="callouts" fill="#533b64" fontSize="15" fontFamily="var(--mono),monospace">

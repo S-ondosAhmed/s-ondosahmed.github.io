@@ -238,7 +238,25 @@ const fs=require("node:fs");
       assert.match(await page.locator(".scope svg").getAttribute("aria-label"),new RegExp("gain "+(i+3)));
       assert.equal(await page.locator(".amp .clipped").count(),i===2?1:0);
     }
+    assert.match(await page.locator(".observation").textContent(),/0.5 V of headroom/);
     console.log("Amplifier presets passed");
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await page.locator(".explode").click();
+    const key=page.locator(".chip-keys button").first();
+    await key.focus();
+    const pins=new Set();
+    for(let i=0;i<24;i++){
+      await key.press("ArrowRight");
+      const groups=await page.locator('.chip [data-lit=true]').evaluateAll(els=>els.map(el=>el.dataset.pin));
+      assert.equal(groups.length,4);
+      assert.equal(new Set(groups).size,1);
+      pins.add(groups[0]);
+    }
+    assert.equal(pins.size,24);
+    await capture("chip-trace");
+    await key.press("Escape");
+    assert.equal(await page.locator('.chip [data-lit=true]').count(),0);
+    console.log("All 24 die-to-board paths passed");
     await page.setViewportSize({width:920,height:1050});
     await visit("/overview");
     await page.emulateMedia({media:"print"});

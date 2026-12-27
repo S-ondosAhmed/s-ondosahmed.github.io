@@ -2,19 +2,19 @@ type Note = [question: string, concept: string, example: string, check: string];
 
 export const notes: Record<string, Note> = {
   "analog-ic": [
-    "Why check the DC bias before measuring gain?",
-    "An AC simulation linearizes each transistor around its DC operating point. Moving both inputs together leaves the differential input unchanged, yet it can change the voltage available across the input pair and the tail current source.",
+    "Which transistors set the input voltage range?",
+    "In the illustrated OTA, lowering both inputs together leaves less voltage across the tail source M5. Raising them can leave too little drain-to-source voltage across M1 and M2. Either limit can push a device out of saturation even if the differential input stays constant.",
     "For a first estimate with a long-channel NMOS in strong inversion, compare VDS with VGS − VTH. Below that boundary, the transistor enters the triode region. Its output resistance can fall, reducing the gain available from the stage.",
     "Sweep the input common-mode voltage at a fixed differential input. Compare each device’s operating region with the gain at the same bias. Use the device model’s saturation voltage for the simulation check."
   ],
   "audio-amplifier": [
-    "Why can a high-gain stage struggle to drive a speaker?",
+    "Why add a buffer after the gain stage?",
     "An unloaded voltage measurement leaves out the current demand. A 1 V peak sine wave across an ideal 8 Ω resistor requires 125 mA peak. The same voltage across 10 kΩ requires only 0.1 mA.",
     "A common-emitter stage provides voltage gain. A common-collector stage follows the preceding voltage with a gain near unity and can deliver more current to a low-impedance load. The buffer also needs enough voltage headroom to avoid clipping.",
     "Compare the unloaded and loaded waveforms at the same input level. A smaller peak suggests loading. Flattened peaks call for a closer look at bias, current limits and the supply rails."
   ],
   "soda-controller": [
-    "When should the controller return change?",
+    "What if the last coin exceeds the price?",
     "The coin accepted on the current clock edge may take the balance past the price. A decision based only on the previous balance would miss that event until the next cycle.",
     "With a price of three credits, 1 + 2 and 2 + 2 both authorize a drink. Only the second sequence produces change. The balance before the last coin matters even though both paths end in Dispense.",
     "Try both sequences in the model, resetting between runs. Then reset after the first coin and check that the next transaction starts at zero."

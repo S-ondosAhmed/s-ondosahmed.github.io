@@ -299,7 +299,7 @@ export const experience = [
   [
     "Nilesat",
     "Satellite Communications and Digital Video Broadcasting Systems",
-    "During 120 hours of summer training, I studied satellite communications, digital video broadcasting, VSAT networks, RF technologies and ground station infrastructure.",
+    "I followed a TV signal from the uplink station through a satellite transponder to the receiver. I also studied VSAT networks and the RF equipment used at ground stations.",
   ],
   [
     "NAID",

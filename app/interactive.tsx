@@ -360,7 +360,7 @@ export function Amplifier({guided=false}:{guided?:boolean}) {
     <div className="lesson">
       <small>Interactive experiment</small>
       <h2 id="guided-heading">When does a sine wave lose its shape?</h2>
-      <p>Choose a gain below. The input stays at 0.5 V peak while the amplifier limits the output to ±2 V.</p>
+      <p>Each example starts with a 0.5 V peak input and a ±2 V limit. Watch the crests as you change the gain.</p>
       <div className="presets" role="group" aria-label="Amplifier examples">
         {["Clean signal","At the limit","Clipped peaks"].map((label,i)=>{
            const g=i+3;
@@ -371,7 +371,12 @@ export function Amplifier({guided=false}:{guided?:boolean}) {
              <span>{label}</span><b>{g}×</b></button>
         })}
       </div>
-      <p className="observation" aria-live="polite">{!limit?"The voltage limit is off. The model now scales the entire waveform.":clipped?"The requested peak exceeds 2 V. The output flattens at both limits.":out===2?"The output just reaches ±2 V. Any further increase will flatten the peaks.":"The output follows the input shape. Both peaks stay inside the voltage limits."}</p>
+      <p className="observation" aria-live="polite">
+        {!limit?<>With clipping off, {amp} V × {gain} gives a {out} V peak. The display now uses a ±5 V scale.</>:
+         clipped?<>The model asks for {out} V peak. The ±2 V limit cuts {+(out-2).toFixed(2)} V from each peak, leaving a flat top and bottom.</>:
+         out===2?<>At {gain}×, the peaks just touch ±2 V. Increase the input or gain and the waveform starts to flatten.</>:
+         <>At {gain}×, the output peaks at {peak} V. That leaves {+(2-peak).toFixed(2)} V of headroom before clipping.</>}
+      </p>
       <div className="other-labs"><Link prefetch={false} href="/projects/analog-ic#note">MOSFET bias ↗</Link><Link prefetch={false} href="/projects/radar#note">Pulse compression ↗</Link></div>
     </div>
     {instrument}
