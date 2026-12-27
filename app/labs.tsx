@@ -57,12 +57,19 @@ function Heat(){
 function Solar(){
  const [sun,set]=useState(80);
  const current=(x:number)=>sun/100*(1-x**10);
+ function light(e:React.PointerEvent<SVGSVGElement>){
+   const matrix=e.currentTarget.getScreenCTM();
+   if(!matrix)return;
+   const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
+   set(Math.min(100,Math.max(10,Math.round((140-point.y)/1.25))));
+ }
  return <><h3>How does light change power?</h3>
  <p>Normalized teaching curves with fixed open-circuit voltage. The shape is illustrative and independent of the panel dataset.</p>
- <svg viewBox="0 0 360 162" role="img" aria-label="Relative current and power versus normalized voltage"><path d="M20 10V140H340" stroke="currentColor" fill="none"/>
+ <svg className="sun-axis" onPointerDown={e=>{if(e.button===0){e.currentTarget.setPointerCapture(e.pointerId);light(e)}}}
+ onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))light(e)}} viewBox="0 0 360 162" role="img" aria-label="Relative current and power versus normalized voltage"><path d="M20 10V140H340" stroke="currentColor" fill="none"/>
  {[false,true].map(power=><polyline key={String(power)} fill="none" stroke={power?"#8c4817":"#71468d"} strokeDasharray={power?"6 3":undefined} strokeWidth="3" points={Array.from({length:161},(_,i)=>[20+2*i,140-125*current(i/160)*(power?i/160:1)].join(",")).join(" ")}/>)}
  <text x="120" y="157" fontSize="12">Relative voltage →</text></svg>
- <p>Solid · current　Dashed · power</p>
+ <p>Solid · current　Dashed · power. Tap higher on the chart to increase irradiance.</p>
  <label className="note-range">Irradiance<input type="range" min="10" max="100" value={sun} onChange={e=>set(+e.target.value)}/><b>{sun}%</b></label>
  <p role="status">Peak power ≈ {(power(sun,11**(-.1))).toFixed(2)} relative units · P = V × I</p></>
 }

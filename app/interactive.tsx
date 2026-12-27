@@ -1,5 +1,6 @@
 "use client";
-import { useState, useRef, useSyncExternalStore } from "react";
+import {trackNavigation} from "./navigation";
+import { useEffect, useState, useRef, useSyncExternalStore } from "react";
 import { LayoutGrid, CircuitBoard, Binary, AudioWaveform, CodeXml, Cpu, Radio, Shapes, Menu, X, RotateCcw, Copy, Check } from "lucide-react";
 
 import {usePathname} from "next/navigation";
@@ -8,6 +9,8 @@ import Link from "next/link";
 import { email, categories } from "./content";
 export function Navigation({ children }: { children: React.ReactNode }) {
   const path=usePathname();
+  const nav=useRef<HTMLElement>(null);
+  useEffect(()=>{if(nav.current)return trackNavigation(nav.current,path)},[path]);
   const [open, set] = useState(false),
     button = useRef<HTMLButtonElement>(null);
   return (
@@ -32,7 +35,7 @@ export function Navigation({ children }: { children: React.ReactNode }) {
       >
         {open ? <X /> : <Menu />}Menu
       </button>
-      <nav
+      <nav ref={nav} aria-label="Main navigation"
         data-route={path.split("/")[1]||"home"}
         id="links"
         className={open ? "opened" : ""}
@@ -163,11 +166,13 @@ export function Amplifier() {
   const scale = 68 / span;
   const output = wave(382, out, scale, limit ? 2 : Infinity, frequency);
   const clipped = out > peak;
+  const [keyboard,announce]=useState(false);
   const [sample,probe]=useState<number|null>(null);
   const at=sample??0;
   const sine=Math.sin(Math.PI*at*frequency/56);
   const volts=[amp*sine,Math.max(-peak,Math.min(peak,out*sine))];
   function inspect(e:React.PointerEvent<HTMLDivElement>){
+    announce(false);
     const svg=e.currentTarget.querySelector("svg");
     const m=svg?.getScreenCTM();
     if(!m)return;
@@ -209,6 +214,7 @@ export function Amplifier() {
           if(e.key==="Escape")probe(null);
           if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
             e.preventDefault();
+            announce(true);
             probe(Math.max(0,Math.min(336,(sample??28)+(e.key==="ArrowRight"?2:-2))));
           }
         }}>
@@ -336,7 +342,7 @@ export function Amplifier() {
           Clip at ±2 V
         </label>
       </div>
-      <div className="readings">{sample===null?<>3 ms · ±{span} V scale · {out} V requested · {peak} V delivered</>:<>{(at/112).toFixed(2)} ms · In {volts[0].toFixed(2)} V · Out {volts[1].toFixed(2)} V</>}</div>
+      <div className="readings" aria-live={keyboard?"polite":"off"}>{sample===null?<>3 ms · ±{span} V scale · {out} V requested · {peak} V delivered</>:<>{(at/112).toFixed(2)} ms · In {volts[0].toFixed(2)} V · Out {volts[1].toFixed(2)} V</>}</div>
       <div className="lab-buttons"><button aria-pressed={overlay} onClick={()=>compare(!overlay)}>Overlay input {overlay?"✓":""}</button><button onClick={()=>{A(1);G(5);enable(true)}}>Try clipping</button></div>
       <p aria-live="polite" className={clipped ? "clipped" : ""}>
         {notes[active] ??

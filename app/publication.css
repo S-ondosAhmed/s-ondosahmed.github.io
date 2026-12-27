@@ -194,7 +194,7 @@ body:has(.study) header:after{content:"";position:absolute;bottom:0;left:0;right
 .print-address img{width:55px}
 }
 
-#links[data-route="projects"] a[href^="/projects"],#links[data-route="about"] a[href^="/about"],body:has(#experience:target) #links a[href$="#experience"],body:has(#credentials:target) #links a[href$="#credentials"],body:has(#contact:target) #links a[href="#contact"]{text-decoration:underline;text-underline-offset:7px;text-decoration-color:#8966a4}
+
 .amp label{grid-template-columns:12ch minmax(0,1fr) 6ch}
 .amp label input[type=range]{min-width:0}
 .transaction button,.amp button{touch-action:manipulation}

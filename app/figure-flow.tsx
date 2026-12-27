@@ -18,9 +18,10 @@ const marks: Record<string,Mark[]> = {
  aleef:[["M225 100H150",0],["M108 79v42m-21-21h42",570,"flash"],["M335 100H410",900],["M430 87h44v35h-44Z",1460,"flash"]]
 };
 export function FigureFlow({slug}:{slug:string}){
- return <svg aria-hidden="true" className="figure-flow" viewBox="0 0 560 200" fill="none" strokeLinecap="round" strokeLinejoin="round">
+ const length=slug==="acoustic-modem"?1900:840+Math.max(0,...(marks[slug]??[]).map(mark=>mark[1]));
+ return <svg data-length={length} aria-hidden="true" className="figure-flow" viewBox="0 0 560 200" fill="none" strokeLinecap="round" strokeLinejoin="round">
   {marks[slug]?.map(([d,delay,mode],i)=>
-    <path key={i} d={d} pathLength="1" style={{animationDelay:delay+"ms"}} data-mode={mode} />
+    <path key={i} d={d} pathLength="1" style={{animationDelay:"calc("+delay+"ms - var(--scrub,0ms))"}} data-mode={mode} />
   )}
  </svg>
 }

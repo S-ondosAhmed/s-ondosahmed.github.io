@@ -7,7 +7,12 @@ export function watchWaves(){
  const header=rail?.closest("header");
  const runner=rail?.querySelector<SVGSVGElement>(".wave-run svg");
  if(rail&&header&&runner){
-   const clear=()=>{rail.removeAttribute("data-follow")};
+   const clear=()=>{
+     if(rail.hasAttribute("data-follow")){
+       rail.removeAttribute("data-follow");
+       rail.setAttribute("data-rest","");
+     }
+   };
    const follow=(e:PointerEvent)=>{
      if(reduced.matches||!document.querySelector(".hero.intro"))return;
      const box=header.getBoundingClientRect();
@@ -50,5 +55,26 @@ export function watchWaves(){
    for(const event of ["pointercancel","pointerleave","pointerup"])region.addEventListener(event,clear,{signal});
    signal.addEventListener("abort",clear);
  });
+ // Scrub each card's own sequence, including the delays between signals.
+ let active:HTMLElement|null=null;
+ function resume(){
+   if(active){active.style.removeProperty("--scrub");delete active.dataset.scrub}
+   active=null;
+ }
+ function scrub(e:PointerEvent){
+   const art=e.target instanceof Element?e.target.closest<HTMLElement>(".project .signal-art"):null;
+   if(art!==active)resume();
+   if(!art||reduced.matches)return;
+   active=art;
+   art.dataset.scrub="";
+   const box=art.getBoundingClientRect();
+   const t=Math.max(0,Math.min(1,(e.clientX-box.left)/box.width));
+   const length=Number(art.querySelector(".figure-flow")?.getAttribute("data-length"));
+   art.style.setProperty("--scrub",Math.round(t*length)+"ms");
+ }
+ document.addEventListener("pointermove",scrub,{signal,passive:true});
+ document.addEventListener("pointerdown",scrub,{signal,passive:true});
+ for(const event of ["pointercancel","pointerleave","pointerup"])document.addEventListener(event,resume,{signal});
+ signal.addEventListener("abort",resume);
  return ()=>controller.abort();
 }

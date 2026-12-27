@@ -6,7 +6,7 @@ import "./flow.css";
 import localFont from "next/font/local";
 import Link from "next/link";
 import { Signature } from "./signature";
-import { Download, ArrowUpRight, ArrowUp } from "lucide-react";
+import { Layers, BriefcaseBusiness, Award, UserRound, Mail, Download, ArrowUpRight, ArrowUp } from "lucide-react";
 import { CopyEmail, Navigation } from "./interactive";
 import { name, github, email, linkedin, degree } from "./content";
 import { base } from "./url";
@@ -33,30 +33,30 @@ export const metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body
+      <body id="top"
         className={[display.variable, body.className, mono.variable].join(" ")}
       >
         <RouteMotion/>
         <a href="#main" className="skip">
           Skip to content
         </a>
-        <header id="top">
+        <header>
           <div className="wrap flex items-center justify-between">
             <Link prefetch={false} href="/" aria-label="Sondos Ahmed home">
               <Signature />
             </Link>
             <Navigation>
               <Link prefetch={false} href="/projects">
-                Projects
+                <Layers aria-hidden="true"/> Projects
               </Link>
               <Link prefetch={false} href="/#experience">
-                Experience
+                <BriefcaseBusiness aria-hidden="true"/> Experience
               </Link>
-              <Link prefetch={false} href="/#credentials">Certificates</Link>
+              <Link prefetch={false} href="/#credentials"><Award aria-hidden="true"/> Certificates</Link>
               <Link prefetch={false} href="/about">
-                About
+                <UserRound aria-hidden="true"/> About
               </Link>
-              <a href="#contact">Contact</a>
+              <a href="#contact"><Mail aria-hidden="true"/> Contact</a>
               <a className="btn" href="/Sondos-Ahmed-CV.pdf" download>
                 <Download />
                 Download CV
