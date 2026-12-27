@@ -1,11 +1,11 @@
 // The terminal of the monogram feeds a single travelling wave along the header rule.
 export function Signature(){
   return <>
-    <svg className="signature" width="76" height="40" viewBox="0 0 78 40" fill="none" stroke="#382b45" strokeWidth="5.5" strokeLinejoin="round" aria-hidden="true">
-      <path pathLength="1" d="M32 9Q13 0 7 11C2 23 34 13 26 28Q21 38 2 29"/>
-      <path pathLength="1" d="M24 31L40 5L55 35"/>
-      <path pathLength="1" d="M32 23H67"/>
-      <circle fill="#faf9f6" cx="70" cy="23" r="4" strokeWidth="3.5"/>
+    <svg className="signature" width="76" height="40" viewBox="0 0 78 40" fill="none" stroke="#382b45" strokeWidth="4.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path pathLength="1" d="M25 9C20 4 6 5 6 13C6 21 24 17 24 26C24 34 10 36 4 30"/>
+      <path pathLength="1" d="M29 34L42 6L55 34"/>
+      <path pathLength="1" stroke="#795299" d="M35 23H66"/>
+      <circle stroke="#795299" fill="#eee8f5" cx="70" cy="23" r="4" strokeWidth="3.5"/>
     </svg>
     <span className="launch-rail" aria-hidden="true">
       <svg className="lead-wire" viewBox="0 0 52 38" preserveAspectRatio="none">

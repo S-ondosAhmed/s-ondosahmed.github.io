@@ -222,6 +222,23 @@ const fs=require("node:fs");
     await page.mouse.click(...point);
     assert.match(await graph.getAttribute("aria-label"),/100 nanoseconds/);
     console.log("Sticky section links, project scrub and radar input passed");
+    await visit("/");
+    for(const width of [390,1360]){
+      await page.setViewportSize({width,height:900});
+      for(const selector of ["notebook","placements","guided"]){
+        await page.locator("."+selector).evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-82,behavior:"instant"}));
+        await page.evaluate(()=>document.fonts.ready);
+        await capture(selector+"-"+width);
+      }
+    }
+    assert.equal(await page.locator(".records .record-link").count(),3);
+    for(const i of [1,2,0]){
+      await page.locator(".presets button").nth(i).click();
+      assert.equal(await page.locator(".presets button").nth(i).getAttribute("aria-pressed"),"true");
+      assert.match(await page.locator(".scope svg").getAttribute("aria-label"),new RegExp("gain "+(i+3)));
+      assert.equal(await page.locator(".amp .clipped").count(),i===2?1:0);
+    }
+    console.log("Amplifier presets passed");
     await page.setViewportSize({width:920,height:1050});
     await visit("/overview");
     await page.emulateMedia({media:"print"});

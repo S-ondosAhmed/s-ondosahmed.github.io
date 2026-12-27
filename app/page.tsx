@@ -1,8 +1,10 @@
-import { featured, fieldwork, evidence, project } from "./catalog";
+import { featured, evidence, project } from "./catalog";
+import { Art } from "./art";
+import "./practice.css";
 import { Chip } from "./chip";
 import { Gallery } from "./gallery";
 import Link from "next/link";
-import { ArrowRight, Download, Mail, MapPin, Cpu, AudioLines, Layers, FileText } from "lucide-react";
+import { ArrowRight, Download, Mail, MapPin, Cpu, AudioLines, Layers, FileText, SatelliteDish, Activity, ArrowUpRight, BadgeCheck, ChevronDown } from "lucide-react";
 import {
   email,
   github,
@@ -77,48 +79,45 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section className="evidence-strip" aria-labelledby="originals">
-        <h2 id="originals">Inside the lab</h2>
-        <div>{Object.entries(evidence).map(([slug,item],i)=>
-         <Link prefetch={false} key={slug} href={"/projects/"+slug+"#evidence"}>
-           <small>0{i+1} / {item.label}</small>
-           <strong>{item.summary} ↗</strong>
-         </Link>)}</div>
+      <section className="notebook" id="more-work" aria-labelledby="originals">
+        <div className="section-heading"><h2 id="originals">Inside the lab</h2><span>Measurements &amp; schematics</span></div>
+        <div className="records">{Object.entries(evidence).map(([slug,item])=>{
+          const p=project(slug);
+          return <article key={slug}>
+            <Link prefetch={false} className="project" href={"/projects/"+slug}>
+              <Art p={p}/>
+              <small>{p.category}</small>
+              <h3>{p.title} <ArrowUpRight aria-hidden="true"/></h3>
+            </Link>
+            <p>{item.summary}</p>
+            <Link className="record-link" href={"/projects/"+slug+"#evidence"}>View {slug==="acoustic-modem"?item.label:item.label.toLowerCase()} <ArrowRight aria-hidden="true"/></Link>
+          </article>
+        })}</div>
       </section>
-      <section className="split" id="experience">
-        <h2>Internships</h2>
-        <div>
-          {experience.map(([a, b, c]) => (
-            <article className="timeline" key={a}>
-              <small>{a} · {a==="NAID"?"14 Jul – 8 Sep 2025":"120 hours"}</small>
-              <h3>{b}</h3>
-              <p>{c}</p>{a==="Nilesat"&&<details><summary>Trace a satellite TV signal</summary>
-      <ol className="flow"><li>Uplink station · encode and modulate the broadcast</li><li>Satellite transponder · filter, translate and amplify</li><li>Downlink · deliver the signal to a receiving dish</li><li>Receiver · demodulate and decode the program</li></ol>
-      <a href="?certificate=nilesat#credentials">Training certificate ↗</a></details>}{a==="NAID" && <Link prefetch={false} className="overview-link" href="/projects/protecto">Explore Protecto →</Link>}
-            </article>
-          ))}
-        </div>
+      <section className="placements" id="experience">
+        <div className="section-heading"><h2>Internships</h2><span>Industry experience</span></div>
+        {experience.map(([org,title,description])=>{
+          const satellite=org==="Nilesat";
+          const Icon=satellite?SatelliteDish:Activity;
+          return <article className="placement" key={org}>
+            <div className="institution">
+              <Icon aria-hidden="true" strokeWidth={1.5}/>
+              <div><h3>{org}</h3><small>{satellite?"120 training hours":"14 Jul – 8 Sep 2025"}</small></div>
+            </div>
+            <div className="assignment">
+              <h4>{title}</h4><p>{description}</p>
+              {satellite&&<details>
+                <summary>Follow the broadcast signal <ChevronDown aria-hidden="true"/></summary>
+                <ol>{[["Uplink","Encode and modulate the broadcast."],["Transponder","Filter, shift frequency and amplify."],["Downlink","Send the signal to the receiving dish."],["Receiver","Demodulate and decode the program."]].map(([step,copy])=>
+                  <li key={step}><b>{step}</b>{copy}</li>)}</ol>
+              </details>}
+            </div>
+            {satellite?<a className="record-link" href="?certificate=nilesat#credentials"><BadgeCheck aria-hidden="true"/> View certificate</a>:
+             <Link prefetch={false} className="record-link" href="/projects/protecto">Explore Protecto <ArrowRight aria-hidden="true"/></Link>}
+          </article>
+        })}
       </section>
-      <section className="lab">
-        <div>
-          <small>Interactive experiment · 01</small>
-          <h2>When does a sine wave lose its shape?</h2>
-          <p>Raise the gain until the output reaches the voltage limit. The flat peaks show where the amplifier clips.</p>
-          <Link prefetch={false} href="/projects/analog-ic#note">Explore MOSFET bias ↗</Link>
-          <Link prefetch={false} href="/projects/radar#note">Try pulse compression ↗</Link>
-        </div>
-        <Amplifier/>
-      </section>
-      <section className="split lab-list" aria-labelledby="more-work">
-        <h2 id="more-work">Lab &amp; fieldwork</h2>
-        <div>{fieldwork.map(project).map(p => (
-          <Link prefetch={false} className="lab-link" key={p.slug} href={"/projects/" + p.slug}>
-            <span className="note-label">{p.category}</span>
-            <h3>{p.title} ↗</h3>
-            <p>{p.summary}</p>
-          </Link>
-        ))}</div>
-      </section>
+      <Amplifier guided/>
       <section className="split">
         <h2>Education</h2>
         <div>

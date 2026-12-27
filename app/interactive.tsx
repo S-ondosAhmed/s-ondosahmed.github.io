@@ -153,7 +153,7 @@ function wave(x: number, peak: number, scale: number, limit = Infinity, frequenc
   }
   return { points: points.join(" "), clipped: clipped.join(" ") };
 }
-export function Amplifier() {
+export function Amplifier({guided=false}:{guided?:boolean}) {
   const [amp, A] = useState(0.5),
     [gain, G] = useState(3),
     [active, set] = useState(-1);
@@ -180,7 +180,7 @@ export function Amplifier() {
     const pos=x<280?x-10:x-382;
     probe(pos>=0&&pos<=168?Math.round(pos*2):null);
   }
-  return (
+  const instrument=(
     <section className="amp" id="amplifier" aria-label="Explore an amplifier">
       <div className="flex justify-between items-center">
         <div>
@@ -355,4 +355,25 @@ export function Amplifier() {
       </Link>
     </section>
   );
+  if(!guided)return instrument;
+  return <section className="lab guided" aria-labelledby="guided-heading">
+    <div className="lesson">
+      <small>Interactive experiment</small>
+      <h2 id="guided-heading">When does a sine wave lose its shape?</h2>
+      <p>Choose a gain below. The input stays at 0.5 V peak while the amplifier limits the output to ±2 V.</p>
+      <div className="presets" role="group" aria-label="Amplifier examples">
+        {["Clean signal","At the limit","Clipped peaks"].map((label,i)=>{
+           const g=i+3;
+           const points=Array.from({length:73},(_,j)=>j+","+(16-Math.max(-12,Math.min(12,g*3*Math.sin(j*Math.PI/18)))).toFixed(2));
+           return <button key={label} type="button" aria-pressed={limit&&amp===.5&&gain===g&&frequency===1}
+             onClick={()=>{A(.5);G(g);enable(true);tune(1);compare(false);probe(null);set(-1)}}>
+             <svg viewBox="0 0 72 32" aria-hidden="true"><path d="M0 16H72" stroke="currentColor" opacity=".22"/><polyline points={points.join(" ")} fill="none" stroke="currentColor" strokeWidth="2"/></svg>
+             <span>{label}</span><b>{g}×</b></button>
+        })}
+      </div>
+      <p className="observation" aria-live="polite">{!limit?"The voltage limit is off. The model now scales the entire waveform.":clipped?"The requested peak exceeds 2 V. The output flattens at both limits.":out===2?"The output just reaches ±2 V. Any further increase will flatten the peaks.":"The output follows the input shape. Both peaks stay inside the voltage limits."}</p>
+      <div className="other-labs"><Link prefetch={false} href="/projects/analog-ic#note">MOSFET bias ↗</Link><Link prefetch={false} href="/projects/radar#note">Pulse compression ↗</Link></div>
+    </div>
+    {instrument}
+  </section>;
 }

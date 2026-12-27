@@ -4,9 +4,9 @@ import {notes} from "./notes";
 export const featured = ["analog-ic","audio-amplifier","soda-controller","radar"];
 export const fieldwork = ["acoustic-modem","udp-reliability","smart-home","protecto"];
 export const evidence:Record<string,{label:string,summary:string}> = {
- "acoustic-modem":{label:"MATLAB plot",summary:"Manchester bit errors across four recordings"},
- "udp-reliability":{label:"Loopback trials",summary:"515 → 600 deliveries with retries at 15% configured loss"},
- "smart-home":{label:"Team schematic",summary:"How two controllers share sensors and actuators"}
+ "acoustic-modem":{label:"MATLAB plot",summary:"I compared the measured bit error rate of a Manchester-coded signal with theory at four playback levels."},
+ "udp-reliability":{label:"Loopback trials",summary:"At 15% configured packet loss, retries raised delivery from 515 to 600 messages at the cost of 104 extra sends."},
+ "smart-home":{label:"Team schematic",summary:"I integrated gas, motion and climate sensors into a prototype that passes readings from an Arduino to an ESP32."}
 };
 export const trials = [
  {loss:0,received:600,extra:0},

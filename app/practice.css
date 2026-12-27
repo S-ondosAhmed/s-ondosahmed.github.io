@@ -1,0 +1,75 @@
+.notebook,.placements{border-top:1px solid var(--line);padding:56px 0}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin-bottom:30px}
+.section-heading span,.lesson>small{font:500 12px/1.6 var(--mono);color:#705184;text-transform:uppercase;letter-spacing:.08em}
+.section-heading span{display:flex;align-items:center;gap:12px}
+.section-heading span:before{content:"";background:#ac91c2;width:26px;height:2px}
+.records{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.records article{display:flex;flex-direction:column;align-items:flex-start}
+.records .project{display:block;width:100%}
+.records article:nth-child(2) .art{background:#ebf0f9}
+.records article:nth-child(3) .art{background:#e9f0e6}
+.records h3{font-size:clamp(21px,1.7vw,24px);line-height:1.25;min-height:2.5em}
+.records p{margin:10px 0 8px;font-size:15px}
+.record-link,.placement summary,.other-labs a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:650;color:#684284}
+.records .record-link{margin-top:auto}
+.record-link svg,.placement summary svg{width:17px;height:17px}
+.record-link:hover,.placement summary:hover,.other-labs a:hover{text-decoration:underline;text-underline-offset:4px}
+.placement{display:grid;grid-template-columns:26% 1fr auto;gap:4%;align-items:start;padding:28px 0;border-top:1px solid var(--line)}
+.placement:last-child{padding-bottom:0}
+.institution{display:flex;gap:16px;align-items:center}
+.institution>svg{width:54px;height:54px;padding:12px;flex:none;background:#eee7f6;color:#694381;border-radius:15px}
+.placement:last-child .institution>svg{background:#f7e9ee;color:#843e5a}
+.institution small{display:block;font-size:12px;margin-top:5px}
+.assignment h4{font:750 21px/1.35 var(--display);letter-spacing:-.03em;max-width:39ch}
+.assignment p{margin:10px 0 0;max-width:63ch}
+.placement>.record-link{justify-self:end;border:1px solid #ded3e6;border-radius:10px;padding:0 15px;min-width:168px;justify-content:center}
+.placement summary{margin-top:6px;cursor:pointer;list-style:none}
+.placement summary::-webkit-details-marker{display:none}
+.placement details[open] svg{transform:rotate(180deg)}
+.placement ol{margin:8px 0 0 5px;padding-left:18px;border-left:1px solid #cabbda}
+.placement li{font-size:14px;position:relative;margin-bottom:12px;color:var(--muted)}
+.placement li:before{content:"";position:absolute;left:-23px;top:7px;width:9px;height:9px;background:#87639f;border-radius:50%}
+.placement b{display:block;color:var(--ink)}
+.lab.guided{padding:4%;gap:5%;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);margin-bottom:52px}
+.guided .lesson h2{font-size:clamp(27px,2.55vw,37px);margin:12px 0}
+.presets{display:grid;gap:8px;margin:20px 0}
+.presets button{border:1px solid #d9cfe4;padding:9px 15px;border-radius:10px;text-align:left;display:flex;gap:16px;font-size:15px;font-weight:600}
+.presets svg{width:68px;color:#81529b}
+.presets b{margin-left:auto;font:600 15px var(--mono)}
+.presets button:hover{background:#f9f6fc}
+.presets button[aria-pressed=true]{background:#483455;color:white;border-color:#483455}
+.presets [aria-pressed=true] svg{color:#e4c9fa}
+.observation{font-size:15px;min-height:5.1em}
+.other-labs{display:flex;flex-wrap:wrap;gap:0 24px;border-top:1px solid #d9cfe4}
+@media(prefers-reduced-motion:no-preference){
+ .presets button,.placement>.record-link{transition:color .28s,background-color .28s}
+ .placement>.record-link:hover{background:#eee8f5}
+ .placement details[open] ol{animation:enter .35s ease-out}
+ .presets button[aria-pressed=true] svg{animation:example .48s ease-out}
+ @keyframes example{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}
+@media(max-width:990px){
+ .placement{grid-template-columns:32% 1fr;gap:10px 24px}
+ .placement>.record-link{grid-column:2;justify-self:start}
+ .lab.guided{grid-template-columns:1fr;gap:24px}
+ .guided .lesson{width:100%;max-width:580px;margin:auto}
+ .observation{min-height:0}
+}
+@media(max-width:760px){
+ .section-heading{display:block;margin-bottom:22px}
+ .section-heading span{margin-top:6px;font-size:11px}
+ .notebook,.placements{padding:36px 0}
+ .records{grid-template-columns:1fr;gap:24px}
+ .records h3{min-height:0}
+ .records .project small{margin-top:14px}
+ .records p{margin:6px 0 0}
+ .placement{grid-template-columns:1fr;gap:16px;padding:22px 0}
+ .placement>.record-link{grid-column:1}
+ .assignment h4{font-size:19px}
+ .institution>svg{width:48px;height:48px}
+ .lab.guided{padding:22px 0 0;margin-bottom:36px}
+ .presets button{gap:10px;padding:7px 10px;font-size:14px}
+ .presets svg{width:48px}
+ .other-labs{gap:0 12px}
+ .other-labs a{font-size:13px}
+}
