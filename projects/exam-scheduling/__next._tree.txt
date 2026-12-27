@@ -1,8 +1,8 @@
-:HL["/_next/static/chunks/3n838ljbi0sp8.css","style"]
+:HL["/_next/static/chunks/20-o2zs79o1_4.css","style"]
 :HL["/_next/static/media/inter_latin_wght_normal-s.p.0ps9264ojju_p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/manrope_latin_wght_normal-s.p.0qrm-m0mth6sk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/chunks/1w6t1jjk6ywz4.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"exam-scheduling","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":64,"c":"$Q2"}]]
-0:{"b":"CLsqlTlWutotQB7RnIV66","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"hL3ueSYX9VOU1yjBZ09ZJ","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
