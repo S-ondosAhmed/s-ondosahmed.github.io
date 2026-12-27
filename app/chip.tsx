@@ -55,7 +55,7 @@ const Drawing=memo(function Drawing(){return (
                 const route = "M"+x+" 120V"+d+"L"+end+" "+(d+25)+"V"+y;
                 return <g key={x}>
                   <path d={route} stroke="#ae93c0" strokeWidth="1.5"/>
-                  <path d={route} className="current" pathLength="1" strokeWidth="3" stroke="#724091" style={{animationDelay:i*80+"ms"}}/>
+                  <path d={route} className="current" pathLength="1" strokeWidth="3" stroke="#724091" style={{animationDelay:"calc(var(--power-delay, 0ms) + "+i*70+"ms)"}}/>
                   <circle cx={end} cy={y} r="3.6" fill="#faf9f6" stroke="#87659f" strokeWidth="1.6"/>
                 </g>;
               })}

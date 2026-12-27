@@ -12,6 +12,26 @@ const fs=require("node:fs");
     const visit=async route=>{await page.goto(route,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready)};
     await visit("/");
     await capture("mobile");
+    assert.equal(await page.locator(".launch-rail").isVisible(),false);
+    for(const width of [390,1360]){
+      await page.setViewportSize({width,height:844});
+      await page.emulateMedia({reducedMotion:"no-preference"});
+      const positions=await page.evaluate(()=>{
+        const wave=document.querySelector(".wave-run svg");
+        const motion=wave.getAnimations().find(a=>a.animationName==="propagate");
+        motion.pause();
+        return [680,1050].map(ms=>{
+          motion.currentTime=ms;
+          return wave.getBoundingClientRect().left;
+        });
+      });
+      assert(positions[1]>positions[0]+50,"Opening wave travels across the header");
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await capture("opening-"+width);
+      await page.emulateMedia({reducedMotion:"reduce"});
+    }
+    console.log("Desktop and mobile startup wave passed");
+    await page.setViewportSize({width:390,height:844});
     console.log("Review: mobile work starts at",await page.locator("#work").evaluate(e=>e.offsetTop));
     for(const link of await page.locator(".highlights a").all()){
       const url=await link.getAttribute("href");

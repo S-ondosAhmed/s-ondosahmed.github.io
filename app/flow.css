@@ -24,7 +24,10 @@
   @keyframes send-again{0%{stroke-dashoffset:.23}15%,85%{opacity:1}100%{stroke-dashoffset:-1}}
   @keyframes respond{45%{opacity:1}}
   @keyframes respond-again{45%{opacity:1}}
-  .chip .current{animation:signal-flow 1.65s ease-in-out}
+  .intro .chip{--power-delay:1150ms}
+  .chip .current{animation:signal-flow 1.1s ease-in-out}
+  .intro .chip .routes{animation:power-up 1.1s ease-out backwards}
+  @keyframes power-up{0%,85%{opacity:.5}}
   .engraving path,.signal-divider.in-view path{
     animation:field-rise 1.4s ease-in-out 2;
     transform-box:fill-box;transform-origin:center
@@ -38,4 +41,38 @@
   .case-plate[data-step="2"] .blueprint>g:nth-child(3) .shade{fill:color-mix(in srgb,var(--tone) 22%,var(--tint))}
   .certificate .scan img{transition:transform .32s ease}
   .certificate:is(:hover,:focus-visible) .scan img{transform:scale(1.035)}
+}
+header .wrap{position:relative;--terminal:73px}
+.launch-rail{display:none}
+@media(max-width:760px){
+  .signature{width:60px}
+  header .wrap{--terminal:58px}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  :where(body:has(.hero.intro):not(:has(:target))) .signature path{
+    stroke-dasharray:1;animation:sign-mark .38s ease-out backwards;
+  }
+  .signature path:nth-child(2){animation-delay:.1s}
+  .signature path:nth-child(3){animation-delay:.2s}
+  :where(body:has(.hero.intro):not(:has(:target))) .launch-rail{
+    position:absolute;display:block;inset:0 0 0 var(--terminal);pointer-events:none;
+    color:#8256a5;fill:none;stroke:currentColor;stroke-width:2;
+    animation:disconnect .24s ease 1.65s forwards
+  }
+  .lead-wire{position:absolute;top:calc(50% + 2px);height:calc(50% - 1px);width:52px}
+  .lead-wire path{stroke-dasharray:1;animation:sign-mark .28s .45s ease-out backwards}
+  .wave-run{position:absolute;left:51px;right:0;bottom:-25px;height:50px;overflow:hidden}
+  .wave-run svg{position:absolute;width:clamp(134px,23vw,256px);height:100%;animation:propagate 1.25s .54s cubic-bezier(.27,.52,.65,1) both}
+  .intro .identity>*{animation:wake .5s ease-out backwards}
+  .intro .identity h1{animation-delay:.09s}
+  .intro .identity p{animation-delay:.16s}
+  .intro .identity .actions,.intro .identity .social{animation-delay:.24s}
+  .intro .chip .silicon-stack{animation:seat .75s .42s cubic-bezier(.21,.8,.22,1) backwards}
+  .intro .chip .wires{animation:bond .42s .98s ease-out backwards}
+  @keyframes sign-mark{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes disconnect{to{opacity:0;visibility:hidden}}
+  @keyframes propagate{from{left:0;transform:translateX(-100%)}to{left:100%;transform:translateX(0)}}
+  @keyframes wake{from{opacity:.36;translate:0 10px}}
+  @keyframes seat{from{transform:translateY(-34px);opacity:.45}}
+  @keyframes bond{from{opacity:0;transform:translateY(-10px)}}
 }

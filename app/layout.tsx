@@ -5,7 +5,7 @@ import "./editorial.css";
 import "./flow.css";
 import localFont from "next/font/local";
 import Link from "next/link";
-import Image from "next/image";
+import { Signature } from "./signature";
 import { Download, ArrowUpRight, ArrowUp } from "lucide-react";
 import { CopyEmail, Navigation } from "./interactive";
 import { name, github, email, linkedin, degree } from "./content";
@@ -43,7 +43,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <header id="top">
           <div className="wrap flex items-center justify-between">
             <Link prefetch={false} href="/" aria-label="Sondos Ahmed home">
-              <Image src="/sa.svg" width={76} height={40} alt="SA" priority />
+              <Signature />
             </Link>
             <Navigation>
               <Link prefetch={false} href="/projects">
