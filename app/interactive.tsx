@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef, useSyncExternalStore } from "react";
-import { Menu, X, RotateCcw, Copy, Check } from "lucide-react";
+import { LayoutGrid, CircuitBoard, Binary, AudioWaveform, CodeXml, Cpu, Radio, Shapes, Menu, X, RotateCcw, Copy, Check } from "lucide-react";
 
 import {usePathname} from "next/navigation";
 import {amplifier} from "./models";
@@ -90,6 +90,11 @@ function selectCategory(category: string) {
   history.replaceState(null, "", url);
   window.dispatchEvent(new Event("categorychange"));
 }
+const categoryIcons = {
+  All: LayoutGrid, Electronics: CircuitBoard, "Digital Design": Binary,
+  "Signal Processing": AudioWaveform, Computing: CodeXml, "Embedded Systems": Cpu,
+  Communications: Radio, Other: Shapes,
+};
 export function Filters({
   items,
 }: {
@@ -98,16 +103,20 @@ export function Filters({
   const filter = useSyncExternalStore(subscribe, filterName, () => "All");
   return (
     <>
-      <div className="filters">
-        {categories.map((c) => (
+      <div className="filters" role="group" aria-label="Filter projects by category">
+        {categories.map((c) => {
+          const Icon = categoryIcons[c];
+          return (
           <button
             key={c}
             aria-pressed={c === filter}
             onClick={() => selectCategory(c)}
           >
+            <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
             {c}
           </button>
-        ))}
+          );
+        })}
       </div>
       <div className="sr-only" role="status">{items.filter(i=>filter==="All"||i.category===filter).length} projects in {filter}</div>
       <div className="cards">

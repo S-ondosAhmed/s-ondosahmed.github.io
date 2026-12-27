@@ -60,6 +60,14 @@ const fs=require("node:fs");
     assert.match(await page.locator(".verification").innerText(),/6 of 6/);
     await page.setViewportSize({width:1360,height:930});
     await visit("/projects"); await capture("projects-wide");
+    for(const width of [320,375,390,576,768,1024,1241,1440,1920]){
+      await page.setViewportSize({width,height:844});
+      await page.evaluate(()=>document.fonts.ready);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Overflow at "+width);
+      assert(await page.locator(".filters button").evaluateAll(nodes=>nodes.every(b=>b.clientHeight>=44 && b.scrollWidth<=b.clientWidth)),"Filter layout at "+width);
+      if([320,390,768,1241].includes(width))await capture("atlas-"+width);
+    }
+    await page.setViewportSize({width:1360,height:930});
     await visit("/"); await page.locator("#contact").evaluate(el=>el.scrollIntoView()); await capture("footer");
     await visit("/about"); await capture("about-wide");
     await visit("/overview"); await capture("brief-wide");
