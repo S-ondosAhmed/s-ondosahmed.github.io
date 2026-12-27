@@ -121,7 +121,8 @@ header .wrap{position:relative;--terminal:73px}
  header .toggle[aria-expanded=true]{background:#eae0f3}
 }
 @media screen and (min-width:761px){
- html:has(:target){scroll-padding-top:92px}
+ html:has(:target){scroll-padding-top:108px}
+ #experience{scroll-margin-top:22px}
  main :focus-visible{scroll-margin-top:82px}
  #links{position:relative}
  #links::after{

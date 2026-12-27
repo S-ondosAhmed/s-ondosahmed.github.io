@@ -20,7 +20,7 @@ export function trackNavigation(nav:HTMLElement,path:string){
    const atEnd=window.scrollY+innerHeight>=document.documentElement.scrollHeight-3;
    const section=[...links].reverse().find(link=>{
      const el=link.hash&&document.getElementById(link.hash.slice(1));
-     return el&&(el.id==="contact"?atEnd:el.getBoundingClientRect().top<=innerHeight*.32);
+     return el&&(el.id==="contact"?atEnd:el.getBoundingClientRect().top<=Math.max(145,innerHeight*.32));
    });
    const current=section??links.find(a=>!a.hash&&path.split("/")[1]===a.pathname.split("/")[1]);
    if(active!==current){
@@ -60,7 +60,8 @@ export function trackNavigation(nav:HTMLElement,path:string){
      dest.tabIndex=-1;
      dest.focus({preventScroll:true});
      const edge=document.querySelector("header")?.getBoundingClientRect().bottom??0;
-     const offset=window.scrollY+dest.getBoundingClientRect().top-edge-8;
+     const heading=dest.querySelector("h2")??dest;
+     const offset=window.scrollY+heading.getBoundingClientRect().top-edge-40;
      window.scrollTo({top:Math.max(0,offset),behavior:media.matches?"instant":"smooth"});
      settle();
    },{signal});
