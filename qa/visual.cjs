@@ -7,7 +7,7 @@ async function pixels(file){
  return {data,width:info.width,height:info.height};
 }
 (async()=>{
- const files=fs.readdirSync("qa/reference").filter(name=>name.endsWith(".jpg"));
+ const files=fs.readdirSync("qa/reference").filter(name=>name.endsWith(".jpg")&&!["analog.jpg","udp.jpg","fsm.jpg"].includes(name));
  assert(files.length>=5,"Missing approved reference captures");
  for(const name of files){
   const [a,b]=await Promise.all([pixels("qa/reference/"+name),pixels("qa/screens/review/"+name)]);

@@ -63,6 +63,20 @@ const fs=require("node:fs");
     await visit("/"); await page.locator("#contact").evaluate(el=>el.scrollIntoView()); await capture("footer");
     await visit("/about"); await capture("about-wide");
     await visit("/overview"); await capture("brief-wide");
+    await page.setViewportSize({width:1280,height:800});
+    await visit("/projects");
+    const urls=await page.locator("a.project").evaluateAll(links=>links.map(link=>link.href));
+    for(const url of urls){
+      await visit(url);
+      const slug=new URL(url).pathname.split("/").filter(Boolean).pop();
+      await capture("case-"+slug);
+      const plate=page.locator(".case-plate");
+      assert.equal(await plate.locator("button").count(),3);
+      for(const i of [1,2,0]){
+        await plate.locator("button").nth(i).click();
+        assert.equal(await plate.getAttribute("data-step"),String(i));
+      }
+    }
     await page.setViewportSize({width:920,height:1050});
     await visit("/overview");
     await page.emulateMedia({media:"print"});

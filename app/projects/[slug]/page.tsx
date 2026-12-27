@@ -1,3 +1,7 @@
+import type {CSSProperties} from "react";
+import {plates} from "../plates";
+import {Stages} from "../stages";
+import "./study.css";
 import {Scenarios} from "../../scenarios";
 import {Diagram} from "../../diagram";
 import { Lab } from "../../labs";
@@ -41,22 +45,28 @@ export default async function Detail(props: Props) {
   const p = await get(props),
     i = projects.indexOf(p);
   const note = notes[p.slug];
+  const [ink,paper,caption,steps]=plates[p.slug];
   const prev = projects[(i + projects.length - 1) % projects.length],
     next = projects[(i + 1) % projects.length];
   const related = p.related
     .map((slug) => projects.find((item) => item.slug === slug))
     .filter((item) => item !== undefined);
   return (
-    <article className="inside study">
+    <article className="inside study case-study" data-project={p.slug} style={{"--tone":ink,"--tint":paper} as CSSProperties}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify([
         {"@context":"https://schema.org","@type":"CreativeWork",name:p.title,description:p.summary,author:{"@type":"Person",name:"Sondos Ahmed Abdullah Ali"},url:base+"/projects/"+p.slug+"/"},
         {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:["Home","Projects",p.title].map((name,i)=>({"@type":"ListItem",position:i+1,name,item:base+["/","/projects/","/projects/"+p.slug+"/"][i]}))}
       ])}}/>
       <Link href="/projects">← All projects</Link>
-      <small>{p.category}</small>
+      <div className="case-intro"><div>
+      <small>Study {String(i+1).padStart(2,"0")} / {p.category}</small>
       <h1>{p.title}</h1>
       <p className="lead">{p.summary}</p>
       <div className="tools">{p.tools}</div>
+      </div>
+      <Stages key={p.slug} steps={steps.map(([title,description])=>[title,description])} caption={caption}>
+        <svg className="blueprint" viewBox="0 0 440 256" role="img" aria-label={caption+". "+steps.map(x=>x[1]).join(" ")}>{steps.map(([title,,art])=><g key={title}>{art}</g>)}</svg>
+      </Stages></div>
       <nav className="study-nav" aria-label="Case study">
         <a href="#contribution">My contribution</a>
         <a href="#checks">Results</a>
@@ -64,6 +74,7 @@ export default async function Detail(props: Props) {
         <a href="#verify">Verification</a>
         {note && <a href="#note">Project note ↓</a>}
       </nav>
+      <div className="study-body">
       {p.slug === "protecto" && <div className="tools">NAID · Biomedical internship · 14 July – 8 September 2025</div>}
       {p.slug === "soda-controller" ? (
         <MockScreen p={p} />
@@ -189,6 +200,7 @@ export default async function Detail(props: Props) {
           Next →<br />
           {next.title}
         </Link>
+      </div>
       </div>
     </article>
   );
