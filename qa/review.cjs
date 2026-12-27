@@ -167,7 +167,8 @@ const fs=require("node:fs");
         const samples=[];
         wave.pause();
         for(let i=0;i<=10;i++){
-          wave.currentTime=duration*i/10;
+          // At the exact end the transparent strip returns to its resting position.
+          wave.currentTime=Math.min(duration-1,duration*i/10);
           samples.push([strip.getBoundingClientRect().left,Number(getComputedStyle(strip).opacity)]);
         }
         wave.finish();
